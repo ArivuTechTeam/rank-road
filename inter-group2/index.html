@@ -259,6 +259,26 @@ tr.subjrow td{background:var(--surface-2);font-family:var(--display);font-weight
 .pp-actions button{flex:1;padding:12px;border-radius:12px;font-size:15px;font-weight:700;border:none;cursor:pointer}
 .pp-confirm{background:var(--warn);color:#fff}
 .pp-cancel{background:var(--surface-2);color:var(--ink)}
+.tour-sheet{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:all}
+.tour-backdrop{position:absolute;inset:0;background:rgba(10,20,14,.6)}
+.tour-box{position:relative;background:var(--surface);border-radius:20px 20px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));max-width:480px;width:100%;margin:0 auto;box-shadow:0 -4px 32px rgba(0,0,0,.22)}
+.tour-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:color-mix(in srgb,var(--brand) 15%,var(--surface));color:var(--brand);border-radius:6px;padding:3px 9px;margin-bottom:14px}
+.tour-step-label{font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:.04em;margin-bottom:10px;display:block}
+.tour-box h3{font-size:20px;font-family:var(--display);margin:0 0 10px;line-height:1.3}
+.tour-box p{font-size:14px;color:var(--ink-2);margin:0 0 20px;line-height:1.65}
+.tour-dots{display:flex;gap:6px;justify-content:center;margin-bottom:18px}
+.tour-dot{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s}
+.tour-dot.on{background:var(--brand)}
+.tour-actions{display:flex;gap:8px}
+.tour-next{flex:2;padding:13px;border-radius:12px;font-size:15px;font-weight:800;border:none;cursor:pointer;background:var(--brand);color:var(--brand-ink)}
+.tour-skip{flex:1;padding:13px;border-radius:12px;font-size:14px;font-weight:600;border:none;cursor:pointer;background:var(--surface-2);color:var(--ink-2)}
+.tour-tip{position:fixed;z-index:65;background:var(--ink);color:var(--ground);border-radius:12px;padding:12px 14px;max-width:240px;font-size:13px;line-height:1.5;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.tour-tip b{display:block;font-size:13.5px;margin-bottom:3px;color:#fff}
+.tour-tip-arrow{position:absolute;width:10px;height:10px;background:var(--ink);transform:rotate(45deg)}
+.tour-tip-actions{display:flex;gap:6px;margin-top:10px}
+.tour-tip-actions button{flex:1;padding:7px 10px;border-radius:8px;font-size:12.5px;font-weight:700;border:none;cursor:pointer}
+.tour-tip-next{background:var(--brand);color:var(--brand-ink)}
+.tour-tip-skip{background:rgba(255,255,255,.12);color:var(--ground)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:40;width:100%;height:100%}
 .modal{position:fixed;inset:0;background:rgba(10,20,14,.55);display:grid;place-items:center;z-index:60;padding:16px}
 .modal .panel{max-width:440px;width:100%;box-shadow:var(--shadow)}
@@ -1734,6 +1754,7 @@ function applyPlan(settings){
   }
   save(); flush(); regen(); prevBadges=new Set(badgeList().filter(b=>b[3]).map(b=>b[1]));
   selDay=defaultDay(); refreshHeader(); renderPlan(); toast(started()?"Plan updated from today":"Your "+ATT.label+" plan is ready");
+  setTimeout(showWhatNewTour, 600);
 }
 
 /* ---------- roadmap journey ---------- */
@@ -2639,8 +2660,88 @@ const ACC = (() => {
   return {boot, changed, headerBtn, open: openModal, loggedIn: () => !!user, _merge: merge, _phoneCheck: phoneCheck, _suggest: suggest};
 })();
 
+const TOUR_KEY="arivupro-rankroad-tour-v2";
+function tourSeen(){try{return localStorage.getItem(TOUR_KEY)==="1";}catch(e){return true;}}
+function markTourSeen(){try{localStorage.setItem(TOUR_KEY,"1");}catch(e){}}
+
+function startTourSpotlights(){
+  const steps=[
+    {sel:"button[data-tab='plan'],a[data-tab='plan'],nav button:last-child",title:"My Plan tab",body:"Edit your plan, change chapter difficulty or switch groups anytime here."},
+    {sel:".task-postpone",title:"Postpone a chapter",body:"Hover any task on today's list to see the ↷ button — tap it to push that chapter to a later date."},
+    {sel:".el-panel",title:"Error Log",body:"Log mistakes here as you study. From Revision 1 onwards, these become your highest-priority review chapters."}
+  ];
+  let si=0;
+  function showTip(){
+    document.querySelectorAll(".tour-tip").forEach(t=>t.remove());
+    if(si>=steps.length){markTourSeen();return;}
+    const s=steps[si];
+    const el=document.querySelector(s.sel);
+    const tip=document.createElement("div"); tip.className="tour-tip";
+    tip.innerHTML=`<b>${esc(s.title)}</b>${esc(s.body)}<div class="tour-tip-actions"><button class="tour-tip-skip">Skip all</button><button class="tour-tip-next">${si===steps.length-1?"Got it 🎉":"Next →"}</button></div>`;
+    document.body.appendChild(tip);
+    if(el){
+      const r=el.getBoundingClientRect();
+      const tipH=tip.offsetHeight||100;
+      let top=r.top-tipH-14; if(top<10) top=r.bottom+14;
+      let left=Math.min(Math.max(8,r.left),window.innerWidth-tip.offsetWidth-8);
+      tip.style.top=top+"px"; tip.style.left=left+"px";
+      el.style.outline="2px solid var(--brand)"; el.style.borderRadius="6px";
+      el.style.transition="outline .2s";
+    } else {
+      tip.style.bottom="calc(80px + env(safe-area-inset-bottom,0px))"; tip.style.left="50%"; tip.style.transform="translateX(-50%)";
+    }
+    tip.querySelector(".tour-tip-next").onclick=()=>{
+      if(el){el.style.outline="";el.style.borderRadius="";}
+      si++; showTip();
+    };
+    tip.querySelector(".tour-tip-skip").onclick=()=>{
+      document.querySelectorAll(".tour-tip").forEach(t=>t.remove());
+      if(el){el.style.outline="";el.style.borderRadius="";}
+      markTourSeen();
+    };
+  }
+  showTip();
+}
+
+function showWhatNewTour(){
+  if(tourSeen()) return;
+  const slides=[
+    {title:"Your roadmap, built around your subjects",body:"We've added subject-level personalisation. In the Personalise step, you now choose how much time each subject needs — and rate every chapter as Easy, Normal, or Hard. Your daily schedule adjusts accordingly."},
+    {title:"Changed your mind about groups?",body:"If you started on Both Groups and want to switch to Group I or Group II (or the other way), you can do that now from your plan settings. Completed chapters carry over — nothing is lost."},
+    {title:"New here? Your plan starts before anything else.",body:"When you sign up, you'll go through a short setup — attempt, start date, your routine, and your hours. Takes about 2 minutes. After that, your roadmap is ready to go."}
+  ];
+  let si=0;
+  const sheet=document.createElement("div"); sheet.className="tour-sheet";
+  function render(){
+    const s=slides[si];
+    sheet.innerHTML=`<div class="tour-backdrop"></div><div class="tour-box">
+      <span class="tour-badge">Updated</span>
+      <span class="tour-step-label">${si+1} of ${slides.length}</span>
+      <h3>${esc(s.title)}</h3>
+      <p>${esc(s.body)}</p>
+      <div class="tour-dots">${slides.map((_,i)=>`<div class="tour-dot${i===si?" on":""}"></div>`).join("")}</div>
+      <div class="tour-actions">
+        <button class="tour-skip">${si===0?"Skip":"← Back"}</button>
+        <button class="tour-next">${si===slides.length-1?"Done":"Next →"}</button>
+      </div>
+    </div>`;
+    sheet.querySelector(".tour-next").onclick=()=>{
+      if(si<slides.length-1){si++;render();}
+      else{sheet.remove();startTourSpotlights();}
+    };
+    sheet.querySelector(".tour-skip").onclick=()=>{
+      if(si>0){si--;render();}
+      else{sheet.remove();markTourSeen();}
+    };
+    sheet.querySelector(".tour-backdrop").onclick=()=>{sheet.remove();markTourSeen();};
+  }
+  render();
+  document.body.appendChild(sheet);
+}
+
 let startTab="today"; try{ startTab=sessionStorage.getItem(KEY+"-tab")||"today"; }catch(e){}
 refreshHeader(); show(S.plan?(VIEWS[startTab]?startTab:"today"):"plan"); ACC.boot(); sendProgress(false);
+if(S.plan && !tourSeen()) setTimeout(showWhatNewTour, 800);
 </script>
 
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("../sw.js").catch(()=>{}));}</script>
