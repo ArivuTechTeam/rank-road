@@ -259,9 +259,15 @@ tr.subjrow td{background:var(--surface-2);font-family:var(--display);font-weight
 .pp-actions button{flex:1;padding:12px;border-radius:12px;font-size:15px;font-weight:700;border:none;cursor:pointer}
 .pp-confirm{background:var(--warn);color:#fff}
 .pp-cancel{background:var(--surface-2);color:var(--ink)}
-.tour-sheet{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:all}
+.nudge-card{background:color-mix(in srgb,var(--brand) 7%,var(--surface));border:1.5px solid color-mix(in srgb,var(--brand) 30%,var(--line));border-radius:var(--r);padding:14px 16px;margin-bottom:14px;display:flex;gap:12px;align-items:flex-start}
+.nudge-card-body{flex:1;min-width:0}
+.nudge-card-body b{display:block;font-size:14px;margin-bottom:4px}
+.nudge-card-body p{font-size:13px;color:var(--ink-2);margin:0 0 10px;line-height:1.5}
+.nudge-card-actions{display:flex;gap:8px;flex-wrap:wrap}
+.nudge-card-actions .btn{font-size:13px;padding:7px 14px}
+.tour-sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;pointer-events:all;padding:16px}
 .tour-backdrop{position:absolute;inset:0;background:rgba(10,20,14,.6)}
-.tour-box{position:relative;background:var(--surface);border-radius:20px 20px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));max-width:480px;width:100%;margin:0 auto;box-shadow:0 -4px 32px rgba(0,0,0,.22)}
+.tour-box{position:relative;background:var(--surface);border-radius:16px;padding:28px 24px;max-width:420px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,.28)}
 .tour-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:color-mix(in srgb,var(--brand) 15%,var(--surface));color:var(--brand);border-radius:6px;padding:3px 9px;margin-bottom:14px}
 .tour-step-label{font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:.04em;margin-bottom:10px;display:block}
 .tour-box h3{font-size:20px;font-family:var(--display);margin:0 0 10px;line-height:1.3}
@@ -1099,6 +1105,22 @@ function taskHTML(date,t){
   </div>`;
 }
 
+const NUDGE_KEY="arivupro-rankroad-personalise-nudge-done";
+function nudgeDone(){try{return localStorage.getItem(NUDGE_KEY)==="1";}catch(e){return true;}}
+function markNudgeDone(){try{localStorage.setItem(NUDGE_KEY,"1");}catch(e){}}
+function nudgeEligible(){
+  if(!S.plan || !started()) return false;
+  if(nudgeDone()) return false;
+  if(S.plan.settings && S.plan.settings.chWeights && Object.keys(S.plan.settings.chWeights).length>0) return false;
+  return true;
+}
+function remainingChapterCount(){
+  const remain=S.plan&&S.plan.remain||{};
+  const syl=PLAN.syl;
+  let count=0;
+  for(const s of CFG.subjects){ for(const c of (syl[s]||[])){ if(/^PYQ/.test(c.n)) continue; const uid="P1|"+s+" Ch "+c.no+":"; if((remain[uid]??1)>0.05) count++; } }
+  return count;
+}
 function renderToday(){
   const day=DAYS[IDX[selDay]], tasks=TASKS[selDay], log=S.days[selDay]||{};
   const pct=dayPct(selDay), i=IDX[selDay];
@@ -1112,7 +1134,11 @@ function renderToday(){
   const otherGroup=(CFG.id==="g1"||CFG.id==="g2") && otherCoursePlans().some(o=>o.id===(CFG.id==="g1"?"g2":"g1"));
   const banners = (mm?`<div class="panel attbanner"><div><b>Check your attempt.</b> Your <b>${esc(mm.name)}</b> plan is set to <b>${esc(attLabel(mm.attempt))}</b>, but this plan is set to <b>${esc(ATT.label)}</b>.</div><div class="row" style="margin-top:10px"><button class="btn" id="mmfix" data-att="${mm.attempt}">Switch this plan to ${esc(attLabel(mm.attempt))}</button><button class="btn ghost" id="mmok" data-k="arivupro-rankroad-attok-${CFG.id}-${ATT.id}-${mm.attempt}">I'm writing them in different attempts</button></div></div>`:"")
     + (otherGroup && !okKey("arivupro-rankroad-bothtip-ok")?`<div class="panel attbanner tip"><div><b>Preparing Group I and Group II together?</b> The <a href="../inter-both/">CA Inter — Both Groups</a> plan schedules all six papers in one timetable, so your hours, mocks and revisions are not double-booked.</div><div class="row" style="margin-top:10px"><a class="btn" href="../inter-both/">Open Both Groups</a><button class="btn ghost" id="bothok">Got it</button></div></div>`:"");
-  $("#view").innerHTML = welcome + banners + countdownHTML() + `
+  const nudgeHtml = nudgeEligible() ? (()=>{
+    const cnt = remainingChapterCount();
+    return `<div class="nudge-card"><div class="nudge-card-body"><b>Your plan has ${cnt} chapter${cnt!==1?"s":""} left — rate their difficulty</b><p>Tell us which chapters feel Easy, Normal or Hard. We'll adjust how much time each gets, so you spend more time where it matters.</p><div class="nudge-card-actions"><button class="btn" id="nudge-cta">Personalise my plan</button><button class="btn ghost" id="nudge-later">Maybe later</button></div></div></div>`;
+  })() : "";
+  $("#view").innerHTML = welcome + banners + nudgeHtml + countdownHTML() + `
   <div class="daynav">
     <button class="iconbtn" id="prev" aria-label="Previous day" ${i===0?"disabled":""}>‹</button>
     <div><div class="eyebrow">${selDay===TODAY?"Today":selDay<TODAY?"Past day":"Upcoming"}</div><h2>${fmt(selDay)}</h2></div>
@@ -1170,6 +1196,8 @@ function renderToday(){
   if($("#mmfix")) $("#mmfix").onclick=e=>{ const a=e.target.dataset.att; show("plan"); openWizard(1,a); };
   if($("#mmok")) $("#mmok").onclick=e=>{ try{ localStorage.setItem(e.target.dataset.k,"1"); }catch(x){} renderToday(); };
   if($("#bothok")) $("#bothok").onclick=()=>{ try{ localStorage.setItem("arivupro-rankroad-bothtip-ok","1"); }catch(x){} renderToday(); };
+  if($("#nudge-cta")) $("#nudge-cta").onclick=()=>{ markNudgeDone(); openWizard(4); };
+  if($("#nudge-later")) $("#nudge-later").onclick=()=>{ markNudgeDone(); renderToday(); };
   $("#prev").onclick=()=>{selDay=DAYS[i-1].d;renderToday();};
   $("#next").onclick=()=>{selDay=DAYS[i+1].d;renderToday();};
   if($("#jump")) $("#jump").onclick=()=>{selDay=defaultDay();renderToday();};
