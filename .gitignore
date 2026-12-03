@@ -1,3 +1,19 @@
 __pycache__/
 *.pyc
 .DS_Store
+Downloads/
+.env
+node_modules/
+package-lock.json
+package.json
+playwright-report/
+test-results/
+tests/
+playwright.config.js
+CLAUDE.md
+Claude outputs/
+site/foundation/_node_test2.js
+site/foundation/_test_script.js
+site/foundation/diag.html
+site/foundation/diag2.html
+site/foundation/test.html
