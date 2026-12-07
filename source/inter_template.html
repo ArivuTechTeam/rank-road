@@ -1697,7 +1697,7 @@ function postponeChapter(uid, chKey, chName){
 
 function showPostponeSheet(uid, chKey, chName){
   const existing = document.querySelector(".pp-sheet"); if(existing) existing.remove();
-  const label = chName.replace(/ — .*$/,"");
+  const label = (chName || chKey || "this chapter").replace(/ — .*$/,"");
   const el = document.createElement("div"); el.className="pp-sheet";
   el.innerHTML=`<div class="pp-backdrop"></div><div class="pp-box">
     <h3>Postpone chapter?</h3>
@@ -2085,7 +2085,7 @@ function renderPlan(){
   let body="", nextLbl="Next";
   if(step===1){
     body=`<h2 class="wq">Which attempt are you writing?</h2><p class="muted wsub">Pick the exam you are preparing for. You can switch later without losing completed work.</p>
-    <div class="bigchoices">${CFG.attempts.map(x=>{ const ps=ENGINE.papersOf(CFG,x); return `<button class="choice ${x.id===DRAFT.attempt?"on":""}" data-a="${x.id}" aria-pressed="${x.id===DRAFT.attempt}"><b>${esc(x.label)}</b><span class="num">${fdS(ps[0].date)} – ${fdS(ps.at(-1).date)}</span><em class="${x.confirmed?"ok":"exp"}">${x.confirmed?"Dates confirmed by ICAI":"Expected dates"}</em></button>`;}).join("")}</div>
+    <div class="bigchoices">${CFG.attempts.filter(x => ENGINE.papersOf(CFG,x)[0].date >= TODAY).map(x=>{ const ps=ENGINE.papersOf(CFG,x); return `<button class="choice ${x.id===DRAFT.attempt?"on":""}" data-a="${x.id}" aria-pressed="${x.id===DRAFT.attempt}"><b>${esc(x.label)}</b><span class="num">${fdS(ps[0].date)} – ${fdS(ps.at(-1).date)}</span><em class="${x.confirmed?"ok":"exp"}">${x.confirmed?"Dates confirmed by ICAI":"Expected dates"}</em></button>`;}).join("")}</div>
     ${DRAFT.attempt?attemptNotes():`<p class="muted" style="font-size:13.5px;margin:12px 0 0">Tap the attempt you are writing to continue.</p>`}${bothTip()}${switchPlanUI()}`;
   } else if(step===2){
     const first=ENGINE.papersOf(CFG,a)[0].date, latest=ENGINE.addD(first,-21);
@@ -2352,7 +2352,7 @@ function renderRoadmap(){
   });
 }
 
-const VIEWS={plan:renderPlan,today:renderToday,calendar:renderCalendar,chapters:renderChapters,scores:renderScores,badges:renderBadges,roadmap:renderRoadmap,board:renderBoard};
+const VIEWS={plan:renderPlan,today:renderToday,calendar:renderCalendar,chapters:renderChapters,scores:renderScores,badges:renderBadges,roadmap:renderRoadmap,board:renderBoard,settings:renderSettings};
 function show(tab){
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
   const fn=VIEWS[tab]; if(fn) fn(); window.scrollTo({top:0});
@@ -2419,7 +2419,7 @@ function postponeChapter(uid, chKey, chName){
 
 function showPostponeSheet(uid, chKey, chName){
   const existing = document.querySelector(".pp-sheet"); if(existing) existing.remove();
-  const label = chName.replace(/ — .*$/,"");
+  const label = (chName || chKey || "this chapter").replace(/ — .*$/,"");
   const el = document.createElement("div"); el.className="pp-sheet";
   el.innerHTML=`<div class="pp-backdrop"></div><div class="pp-box">
     <h3>Postpone chapter?</h3>
@@ -2922,6 +2922,7 @@ const ACC = (() => {
           <button type="button" class="acc-row" data-act="mode" data-m="chgemail">Change email<span>›</span></button>
           <button type="button" class="acc-row" data-act="mode" data-m="chgpw">Change password<span>›</span></button>
           ${IN_APP ? `<button type="button" class="acc-row" data-act="mode" data-m="clear">Clear my progress<span>›</span></button>` : ""}
+          ${IN_APP ? `<button type="button" class="acc-row" data-act="backup">Backup &amp; restore<span>›</span></button>` : ""}
           <button type="button" class="acc-row acc-out" data-act="logout">Log out<span>›</span></button>
         </div>`;
       go = null;
@@ -2984,6 +2985,7 @@ const ACC = (() => {
     else if (a === "eye") { M.showPw = !M.showPw; render(); const i = document.getElementById("acc-" + (b.dataset.for || "pw")); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
     else if (a === "later") { try { sessionStorage.setItem(LATER, "1"); } catch (x) {} closeModal(); }
     else if (a === "close") closeModal();
+    else if (a === "backup") { closeModal(); show("settings"); }
     else if (a === "change") setMode(M.prev === "login" ? "login" : M.prev);
     else if (a === "sugg-yes") { M.email = b.dataset.v; M.err.email = ""; render(); }
     else if (a === "sugg-no") { M.noSugg = M.email; M.err.email = ""; render(); }
