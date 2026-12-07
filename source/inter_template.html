@@ -1288,7 +1288,7 @@ async function fetchYTVideo(channelId, query, fallbackQuery){
   const cacheKey = "yt-v3-"+channelId+"-"+query.slice(0,40);
   const cached = sessionStorage.getItem(cacheKey);
   if(cached){ try{ return JSON.parse(cached); }catch(e){} }
-  if(!YT_KEY || YT_KEY==="__YT_KEY__") return null;
+  if(!YT_KEY) return null;
   async function doSearch(q){
     try{
       const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${channelId}&q=${encodeURIComponent(q)}&order=relevance&maxResults=5&type=video&key=${YT_KEY}`;
