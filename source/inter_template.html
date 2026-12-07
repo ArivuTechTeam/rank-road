@@ -1056,7 +1056,9 @@ function badgeList(){
 /* ---------- UI helpers ---------- */
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function toast(msg,ms){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove("show"),ms||2400); }
+toast._q=[];
+function toast(msg,ms=2400){ toast._q.push({msg,ms}); if(toast._q.length===1) _nextToast(); }
+function _nextToast(){ if(!toast._q.length) return; const {msg,ms}=toast._q[0]; const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>{ t.classList.remove("show"); toast._q.shift(); setTimeout(_nextToast,300); },ms); }
 function ringSVG(p,color,size=92,stroke=10,label=""){
   const r=(size-stroke)/2, c=2*Math.PI*r;
   return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="${stroke}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 ${size/2} ${size/2})" style="transition:stroke-dashoffset .5s"/>${label?`<text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" style="font-family:var(--mono);font-size:${size/5.2}px;font-weight:600;fill:var(--ink)">${label}</text>`:""}</svg>`;
@@ -2238,7 +2240,7 @@ function applyPlan(settings){
   }
   save(); flush(); ACC.changed(); regen(); prevBadges=new Set(badgeList().filter(b=>b[3]).map(b=>b[1]));
   selDay=defaultDay(); refreshHeader(); renderPlan(); toast(started()?"Plan updated from today":"Your "+ATT.label+" plan is ready");
-  if(typeof orphaned!=="undefined" && orphaned>0) setTimeout(()=>toast("Note: "+orphaned+" future tick"+(orphaned===1?"":"s")+" cleared by replan"),2600);
+  if(typeof orphaned!=="undefined" && orphaned>0) toast("Note: "+orphaned+" future tick"+(orphaned===1?"":"s")+" cleared by replan");
   setTimeout(showWhatNewTour, 600);
 }
 
