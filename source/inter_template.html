@@ -2486,29 +2486,29 @@ const ACC = (() => {
   const COURSE = IN_APP ? CFG.id : null;
   const ASSETS = IN_APP ? "../assets/" : "assets/";
   const FOLDER = {
-    foundation: "foundation/",
-    g1: "inter-group1/", g2: "inter-group2/", both: "inter-both/",
+    "ca-foundation": "foundation/",
+    "ca-inter-g1": "inter-group1/", "ca-inter-g2": "inter-group2/", "ca-inter-both": "inter-both/",
     "ca-final-g1": "ca-final-group1/", "ca-final-g2": "ca-final-group2/", "ca-final-both": "ca-final-both/",
     cseet: "cseet/",
-    "cs-executive-g1": "cs-executive-group1/", "cs-executive-g2": "cs-executive-group2/", "cs-executive-both": "cs-executive-both/",
-    "cs-professional-g1": "cs-professional-group1/", "cs-professional-g2": "cs-professional-group2/", "cs-professional-both": "cs-professional-both/"
+    g1: "cs-executive-group1/", g2: "cs-executive-group2/", both: "cs-executive-both/",
+    "cspro-g1": "cs-professional-group1/", "cspro-g2": "cs-professional-group2/", "cspro-both": "cs-professional-both/"
   };
   const COURSE_NAME = {
-    foundation: "CA Foundation",
-    g1: "CA Inter Group I", g2: "CA Inter Group II", both: "CA Inter Both Groups",
+    "ca-foundation": "CA Foundation",
+    "ca-inter-g1": "CA Inter Group I", "ca-inter-g2": "CA Inter Group II", "ca-inter-both": "CA Inter Both Groups",
     "ca-final-g1": "CA Final Group I", "ca-final-g2": "CA Final Group II", "ca-final-both": "CA Final Both Groups",
     cseet: "CS CSEET",
-    "cs-executive-g1": "CS Executive Group I", "cs-executive-g2": "CS Executive Group II", "cs-executive-both": "CS Executive Both Groups",
-    "cs-professional-g1": "CS Professional Group I", "cs-professional-g2": "CS Professional Group II", "cs-professional-both": "CS Professional Both Groups"
+    g1: "CS Executive Group I", g2: "CS Executive Group II", both: "CS Executive Both Groups",
+    "cspro-g1": "CS Professional Group I", "cspro-g2": "CS Professional Group II", "cspro-both": "CS Professional Both Groups"
   };
   const SB_URL = "https://kwrtajyhifvlasqierkf.supabase.co";
   const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3cnRhanloaWZ2bGFzcWllcmtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyNDAzMTgsImV4cCI6MjEwNTgxNjMxOH0.-JGBHqcLVLDv2XG70E16a0P3G9s7cZQJwEeoFjsopmw";
   const SB_SESSION = "sb-kwrtajyhifvlasqierkf-auth-token";
   const LIB_SB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js";
   const LIB_PHONE = "https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.14/bundle/libphonenumber-min.js";
-  const COURSES = ["foundation", "g1", "g2", "both", "ca-final-g1", "ca-final-g2", "ca-final-both", "cseet", "cs-executive-g1", "cs-executive-g2", "cs-executive-both", "cs-professional-g1", "cs-professional-g2", "cs-professional-both"];
+  const COURSES = ["ca-foundation","ca-inter-g1","ca-inter-g2","ca-inter-both","ca-final-g1","ca-final-g2","ca-final-both","cseet","g1","g2","both","cspro-g1","cspro-g2","cspro-both"];
   const keyOf = c => "arivupro-rankroad-" + c + "-jan27-v2";
-  const oldKeyOf = c => c === "foundation" ? "arivupro-rankroad-jan27-v1" : "arivupro-rankroad-" + c + "-jan27-v1";
+  const oldKeyOf = c => c === "ca-foundation" ? "arivupro-rankroad-jan27-v1" : "arivupro-rankroad-" + c + "-jan27-v1";
   const metaKey = c => keyOf(c) + "-sync";
   const LATER = "arivupro-rankroad-acct-later";
   const MIN_PW = 8;
