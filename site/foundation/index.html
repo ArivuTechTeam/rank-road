@@ -415,8 +415,14 @@ ul.tl li b{font-size:12.5px;text-align:right;min-width:0;overflow-wrap:anywhere}
 .qz-result p{font-size:14px;color:var(--ink-2);margin:0 0 18px;line-height:1.5}
 .qz-result-actions{display:flex;gap:8px}
 .qz-result-actions button{flex:1;padding:12px;border-radius:12px;font-size:15px;font-weight:700;border:none;cursor:pointer}
+/* ---- pre-test banner ---- */
+.pretest-banner{background:linear-gradient(135deg,var(--law) 0%,color-mix(in srgb,var(--law) 70%,#000) 100%);border-radius:var(--r);padding:16px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden}
+.pretest-banner::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.pretest-eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.pretest-title{font-size:17px;font-weight:800;font-family:var(--display);line-height:1.25;margin-bottom:4px}
+.pretest-sub{font-size:13px;opacity:.85;margin-bottom:12px;line-height:1.4}
 /* ---- marathon video card ---- */
-.yt-card{background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:14px}
+.yt-card{background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-top:10px}
 .yt-thumb{position:relative;width:100%;aspect-ratio:16/9;background:#111;display:block}
 .yt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .yt-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
@@ -425,7 +431,19 @@ ul.tl li b{font-size:12.5px;text-align:right;min-width:0;overflow-wrap:anywhere}
 .yt-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--brand);margin-bottom:4px}
 .yt-title{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .yt-meta{font-size:12px;color:var(--ink-2)}
-.yt-card-loading{background:var(--surface-2);border-radius:14px;height:80px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);margin-bottom:14px}
+.yt-card-loading{background:rgba(255,255,255,.12);border-radius:10px;height:70px;display:flex;align-items:center;justify-content:center;font-size:13px;color:rgba(255,255,255,.8);margin-top:8px}
+/* ---- test-complete popup ---- */
+.tc-modal{position:fixed;inset:0;background:rgba(10,20,14,.7);display:grid;place-items:center;z-index:65;padding:16px}
+.tc-box{background:var(--surface);border-radius:20px;padding:28px 24px;max-width:420px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,.3);text-align:center;position:relative;overflow:hidden}
+.tc-box::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--law) 8%,var(--surface)) 0%,var(--surface) 100%);pointer-events:none}
+.tc-emoji{font-size:52px;line-height:1;margin-bottom:14px;position:relative}
+.tc-title{font-size:22px;font-weight:800;font-family:var(--display);margin:0 0 8px;position:relative;color:var(--law)}
+.tc-msg{font-size:14px;color:var(--ink-2);margin:0 0 20px;line-height:1.6;position:relative}
+.tc-subjects{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:16px;position:relative}
+.tc-subject{background:var(--law-soft);color:var(--law);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700}
+.tc-actions{display:flex;gap:8px;position:relative}
+.tc-watch{flex:2;padding:12px;border-radius:12px;border:none;background:var(--law);color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.tc-close{flex:1;padding:12px;border-radius:12px;border:none;background:var(--surface-2);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
 .board-wrap{max-width:560px;margin:0 auto}
 .board-title{font-size:20px;font-weight:800;font-family:var(--display);margin:0 0 4px}
 .board-sub{font-size:13px;color:var(--ink-2);margin:0 0 18px}
@@ -1134,7 +1152,7 @@ function taskHTML(date,t){
   else if(t.recap){ head=`<span class="tag">Morning recap · ${t.h*60} min</span>`; body=esc(t.t.replace(/^MORNING RECAP[^:]*:\s*/,"")); }
   const future=date>TODAY;
   const ppBtn=t.uid&&date===TODAY?`<button class="task-postpone" data-ppuid="${esc(t.uid)}" data-ppch="${esc(t.k||"")}" data-ppname="${esc(t.key||"")}" title="Postpone this chapter" aria-label="Postpone">↷</button>`:"";
-  return `<div class="task s-${t.s} ${on?"on":""}" data-id="${t.id}"${t.uid&&!future?` data-uid="${esc(t.uid)}" data-ch="${esc(t.k||"")}" data-chname="${esc(t.key||"")}"`:""}  role="checkbox" aria-checked="${on}" tabindex="0">
+  return `<div class="task s-${t.s} ${on?"on":""}" data-id="${t.id}"${t.uid?` data-uid="${esc(t.uid)}" data-ch="${esc(t.k||"")}" data-chname="${esc(t.key||"")}"`:""}  role="checkbox" aria-checked="${on}" tabindex="0">
     <span class="box">${CHECK}</span>
     <div style="min-width:0;flex:1">${head?`<div class="tk">${head}</div>`:""}<div class="tt">${body}${t.sub?`<small>${esc(t.sub)}</small>`:""}</div></div>
     ${t.h?`<span class="th">${t.recap?"":t.h+" h"}</span>`:""}
@@ -1224,73 +1242,176 @@ function papersForMock(mockN){
   return cycle.flat();
 }
 
-// Build a focused search query from paper codes
-function ytSearchQuery(paperCodes){
+// Extract chapter names from a test session's item text
+// e.g. "WEEKLY TEST (timed): Acc Ch 2, Acc Ch 3, QA Ch 4, ..." → ["Accounting Process","Ratio & Proportion"...]
+function testChapterNames(nextDay){
+  const testSess = (nextDay.sess||[]).find(s=>s.s==="Test"||s.s==="Mock");
+  if(!testSess) return [];
+  const itemText = (testSess.items||[])[0]?.t || "";
+  // Parse "Subj Ch N" refs from the item text
+  const refs = [];
+  let m; const re = /([A-Za-z]+)\s+Ch\s+(\d+)/g;
+  while((m=re.exec(itemText))!==null) refs.push({s:m[1],no:+m[2]});
+  if(!refs.length) return [];
+  // Look up chapter names from PLAN.syl
+  const names = [];
+  const seen = new Set();
+  for(const {s,no} of refs){
+    const ch = (PLAN.syl[s]||[]).find(c=>c.no===no);
+    const label = ch ? ch.n : null;
+    if(label && !seen.has(label)){ seen.add(label); names.push({s, name:label, pr:ch?.pr||"Medium"}); }
+  }
+  return names;
+}
+
+// Get dominant subjects (most chapters) from a test day
+function testDominantSubjects(nextDay){
+  const testSess = (nextDay.sess||[]).find(s=>s.s==="Test"||s.s==="Mock");
+  if(!testSess) return [];
+  const itemText = (testSess.items||[])[0]?.t || "";
+  const counts = {};
+  let m; const re = /([A-Za-z]+)\s+Ch\s+(\d+)/g;
+  while((m=re.exec(itemText))!==null) counts[m[1]] = (counts[m[1]]||0)+1;
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([s])=>s);
+}
+
+// Build a smart search query using actual chapter names from tomorrow's test syllabus
+function ytSearchQuery(paperCodes, nextDay){
+  if(nextDay){
+    const chapters = testChapterNames(nextDay);
+    if(chapters.length){
+      // Use top 2 High-priority chapter names, or first 2 if none are High
+      const high = chapters.filter(c=>c.pr==="High");
+      const pick = (high.length ? high : chapters).slice(0,2);
+      const subj = YT_SUBJECT_KEYWORDS[pick[0].s] || pick[0].s;
+      const chNames = pick.map(c=>c.name).join(" ");
+      return subj + " " + chNames + " revision marathon";
+    }
+    // Fall back to dominant subjects
+    const doms = testDominantSubjects(nextDay);
+    if(doms.length){
+      const kw = (YT_SUBJECT_KEYWORDS[doms[0]] || doms[0]) + (doms[1] ? " "+doms[1] : "");
+      return kw + " revision marathon";
+    }
+  }
   const keywords = paperCodes
     .map(c => YT_SUBJECT_KEYWORDS[c] || c)
-    .slice(0,2) // use first 2 papers to keep query tight
+    .slice(0,2)
     .join(" ");
   return keywords + " revision marathon";
 }
 
-// Fetch subject-relevant video, cache by query
-async function fetchYTVideo(channelId, query){
-  const cacheKey = "yt-v2-"+channelId+"-"+query.slice(0,30);
+// Fetch video — tries query, falls back to broader subject query if no results
+async function fetchYTVideo(channelId, query, fallbackQuery){
+  const cacheKey = "yt-v3-"+channelId+"-"+query.slice(0,40);
   const cached = sessionStorage.getItem(cacheKey);
   if(cached){ try{ return JSON.parse(cached); }catch(e){} }
   if(!YT_KEY || YT_KEY==="AIzaSyC474Kuiq_A_6r_T_5Ffgr68sGoAZyomEQ") return null;
-  try{
-    const q = encodeURIComponent(query);
-    const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${channelId}&q=${q}&order=relevance&maxResults=5&type=video&key=${YT_KEY}`;
-    const r = await fetch(url);
-    if(!r.ok) return null;
-    const data = await r.json();
-    const item = (data.items||[]).find(it=>it.id&&it.id.videoId);
-    if(!item) return null;
-    const vid = {
-      id: item.id.videoId,
-      title: item.snippet.title,
-      thumb: item.snippet.thumbnails?.medium?.url||item.snippet.thumbnails?.default?.url,
-      channel: item.snippet.channelTitle,
-    };
-    sessionStorage.setItem(cacheKey, JSON.stringify(vid));
-    return vid;
-  }catch(e){ return null; }
+  async function doSearch(q){
+    try{
+      const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${channelId}&q=${encodeURIComponent(q)}&order=relevance&maxResults=5&type=video&key=${YT_KEY}`;
+      const r = await fetch(url, {headers:{"Referer": location.origin}});
+      if(!r.ok) return null;
+      const data = await r.json();
+      const item = (data.items||[]).find(it=>it.id&&it.id.videoId);
+      if(!item) return null;
+      return {
+        id: item.id.videoId,
+        title: item.snippet.title,
+        thumb: item.snippet.thumbnails?.medium?.url||item.snippet.thumbnails?.default?.url,
+        channel: item.snippet.channelTitle,
+      };
+    }catch(e){ return null; }
+  }
+  let vid = await doSearch(query);
+  if(!vid && fallbackQuery && fallbackQuery !== query) vid = await doSearch(fallbackQuery);
+  if(vid) sessionStorage.setItem(cacheKey, JSON.stringify(vid));
+  return vid;
 }
 
-function ytCardHTML(vid, mockLabel){
-  if(!vid) return "";
+function ytCardHTML(vid, mockLabel, searchQuery){
+  if(!vid){
+    const q = encodeURIComponent(searchQuery||mockLabel+" revision ArivuPro");
+    const ch = (CFG.id||"").startsWith("cs-") ? "@ArivuProCompanySecretary" : "@ArivuProAcademy";
+    return `<a href="https://www.youtube.com/${ch}/search?query=${q}" target="_blank" rel="noopener" style="display:block;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.12);text-decoration:none;color:#fff;font-size:14px;font-weight:700;line-height:1.4">Top rankers revise the night before — are you? →</a>`;
+  }
   const watchUrl = `https://www.youtube.com/watch?v=${vid.id}`;
-  return `<div class="yt-card">
-    <a class="yt-thumb" href="${watchUrl}" target="_blank" rel="noopener" aria-label="Watch ${esc(vid.title)}">
-      <img src="${esc(vid.thumb)}" alt="" loading="lazy">
-      <div class="yt-play"><svg viewBox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><rect width="68" height="48" rx="12" fill="rgba(0,0,0,.7)"/><polygon points="27,15 51,24 27,33" fill="#fff"/></svg></div>
-    </a>
-    <div class="yt-info">
-      <div class="yt-label">🏃 Marathon prep · ${esc(mockLabel)}</div>
-      <div class="yt-title">${esc(vid.title)}</div>
-      <div class="yt-meta">${esc(vid.channel)}</div>
+  return `<a href="${watchUrl}" target="_blank" rel="noopener" aria-label="Watch ${esc(vid.title)}" style="display:block;border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;margin-top:0">
+    <div style="position:relative;width:100%;aspect-ratio:16/9;background:#111">
+      <img src="${esc(vid.thumb)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><svg width="52" height="37" viewBox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><rect width="68" height="48" rx="12" fill="rgba(0,0,0,.7)"/><polygon points="27,15 51,24 27,33" fill="#fff"/></svg></div>
     </div>
+    <div style="padding:9px 0 2px"><div style="font-size:13px;font-weight:700;color:#fff;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(vid.title)}</div><div style="font-size:11.5px;opacity:.7;color:#fff;margin-top:2px">${esc(vid.channel)}</div></div>
+  </a>`;
+}
+
+// Build pre-test banner HTML with subjects shown as chips
+function pretestBannerHTML(nextDay, loadingCard){
+  const isMock = (nextDay.sess||[]).some(s=>s.s==="Mock") || nextDay.p.startsWith("Mock");
+  const isTest = (nextDay.sess||[]).some(s=>s.s==="Test");
+  const label = isMock ? nextDay.p : "Tomorrow's test";
+  const doms = testDominantSubjects(nextDay);
+  const subjects = doms.length ? doms : (nextDay.sess||[]).map(s=>s.s).filter(s=>!["Test","Review","Rest","Recap","All","Mock"].includes(s));
+  const chaps = testChapterNames(nextDay);
+  const subDesc = chaps.length ? chaps.slice(0,4).map(c=>c.name).join(", ")+(chaps.length>4?" and more":"") : subjects.map(s=>YT_SUBJECT_KEYWORDS[s]||s).join(", ");
+  const chips = subjects.slice(0,4).map(s=>`<span class="tc-subject">${esc(YT_SUBJECT_KEYWORDS[s]||s)}</span>`).join("");
+  return `<div class="pretest-banner" id="pretest-banner">
+    <div class="pretest-eyebrow">📋 ${isMock?"Mock exam":"Test"} tomorrow</div>
+    <div class="pretest-title">Revise tonight — ${esc(label)}</div>
+    <div class="pretest-sub">${esc(subDesc)}</div>
+    ${chips?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px">${chips}</div>`:""}
+    <div id="yt-card-slot">${loadingCard}</div>
   </div>`;
 }
 
-// Called from renderToday — injects card async after render
+// Show day-complete popup when user finishes all tasks on a pre-test day
+function showTestCompletePopup(date){
+  const existing = document.querySelector(".tc-modal"); if(existing) existing.remove();
+  const idx = IDX[date]; if(idx===undefined||idx>=DAYS.length-1) return;
+  const nextDay = DAYS[idx+1];
+  const isMock = (nextDay.sess||[]).some(s=>s.s==="Mock") || nextDay.p.startsWith("Mock");
+  const label = isMock ? nextDay.p : "Tomorrow's test";
+  const doms = testDominantSubjects(nextDay);
+  const subjects = doms.length ? doms : (nextDay.sess||[]).map(s=>s.s).filter(s=>!["Test","Review","Rest","Recap","All","Mock"].includes(s));
+  const chips = subjects.slice(0,4).map(s=>`<span class="tc-subject">${esc(YT_SUBJECT_KEYWORDS[s]||s)}</span>`).join("");
+  const ch = (CFG.id||"").startsWith("cs-") ? "@ArivuProCompanySecretary" : "@ArivuProAcademy";
+  const q = encodeURIComponent(label+" revision marathon ArivuPro");
+  const watchHref = `https://www.youtube.com/${ch}/search?query=${q}`;
+  const m = document.createElement("div"); m.className="tc-modal";
+  m.innerHTML=`<div class="tc-box">
+    <div class="tc-emoji">🎯</div>
+    <div class="tc-title">Day complete!</div>
+    <div class="tc-msg">Great work today. Tomorrow is <strong>${esc(label)}</strong>.<br>Watch a quick revision marathon tonight to stay sharp.</div>
+    ${chips?`<div class="tc-subjects">${chips}</div>`:""}
+    <div class="tc-actions">
+      <button class="tc-watch" id="tc-watch">▶ Watch marathon</button>
+      <button class="tc-close" id="tc-close">Got it</button>
+    </div>
+  </div>`;
+  document.body.appendChild(m);
+  m.querySelector(".tc-box").addEventListener("click",e=>e.stopPropagation());
+  m.addEventListener("click",()=>m.remove());
+  m.querySelector("#tc-close").onclick=()=>m.remove();
+  m.querySelector("#tc-watch").onclick=()=>{ window.open(watchHref,"_blank","noopener"); m.remove(); };
+}
+
+// Called from renderToday — injects video card async into the pretest banner
 async function injectYTCard(date){
   const el = document.getElementById("yt-card-slot");
   if(!el) return;
   const idx = IDX[date];
   if(idx===undefined||idx>=DAYS.length-1) return;
   const nextDay = DAYS[idx+1];
-  // Get subjects from tomorrow's sessions (exclude Test/Review/Rest/Recap meta sessions)
-  const META = new Set(["Test","Review","Rest","Recap","All"]);
+  const META = new Set(["Test","Review","Rest","Recap","All","Mock"]);
   const subjects = (nextDay.sess||[]).map(s=>s.s).filter(s=>!META.has(s));
-  // Fall back to mockCycle papers if no study subjects tomorrow
   const papers = subjects.length ? subjects : papersForMock(mockNumberAfter(date)||1);
-  const label = nextDay.sess.some(s=>s.s==="Test") ? "Tomorrow's test" : (nextDay.p||"Test day");
-  const query = ytSearchQuery(papers);
+  const label = (nextDay.sess||[]).some(s=>s.s==="Test"||s.s==="Mock") ? (nextDay.p.startsWith("Mock")?nextDay.p:"Tomorrow's test") : (nextDay.p||"Test day");
+  const query = ytSearchQuery(papers, nextDay);
+  // Fallback: just the main subject keyword
+  const fallback = (YT_SUBJECT_KEYWORDS[papers[0]] || papers[0]) + " revision marathon";
   const channelId = ytChannelFor();
-  const vid = await fetchYTVideo(channelId, query);
-  el.innerHTML = ytCardHTML(vid, label);
+  const vid = await fetchYTVideo(channelId, query, fallback);
+  el.innerHTML = ytCardHTML(vid, label, query);
 }
 
 function renderToday(){
@@ -1340,7 +1461,7 @@ function renderToday(){
       <div class="panel"><div class="ring">${ringSVG(pct,pct===1?"var(--good)":"var(--brand)",92,10,Math.round(pct*100)+"%")}<div><div class="big">${pct===1?"Day done":pct>=.8?"Streak safe":"Keep going"}</div><div class="muted">${tasks.filter(t=>isDone(selDay,t.id)).length} of ${tasks.length} tasks · <span class="num">+${earned} XP</span></div></div></div>
         ${pct<1&&tasks.length?`<div class="muted" style="font-size:13px;margin-top:10px">${pct>=.8?"Finish the last few for the +40 XP day bonus.":"Reach 80% to keep your streak alive."}</div>`:""}
       </div>
-      ${isPreMockDay(selDay)?`<div id="yt-card-slot"><div class="yt-card-loading">Loading marathon video…</div></div>`:""}
+      ${isPreMockDay(selDay)?pretestBannerHTML(DAYS[IDX[selDay]+1],`<div class="yt-card-loading">Finding best marathon video…</div>`):""}
       ${surfHtml+logHtml}
       <div class="panel">
         <div class="eyebrow">End-of-day log</div>
@@ -1446,7 +1567,10 @@ function toggleTask(date,id){
       const d=S.days[date]=S.days[date]||{}; d.t=d.t||{}; d.t[id]=1;
       save();
       const after=dayPct(date);
-      if(after===1&&before<1){ burst(); toast("Day complete — +40 XP bonus"); }
+      if(after===1&&before<1){
+        burst(); toast("Day complete — +40 XP bonus");
+        if(isPreMockDay(date)) setTimeout(()=>showTestCompletePopup(date), 900);
+      }
       syncXP();
       renderToday(); refreshHeader();
     };
@@ -1457,7 +1581,10 @@ function toggleTask(date,id){
   if(d.t[id]) delete d.t[id]; else d.t[id]=1;
   save();
   const after=dayPct(date);
-  if(after===1 && before<1){ burst(); toast("Day complete — +40 XP bonus"); }
+  if(after===1 && before<1){
+    burst(); toast("Day complete — +40 XP bonus");
+    if(isPreMockDay(date)) setTimeout(()=>showTestCompletePopup(date), 900);
+  }
   else if(after>=.8 && before<.8) toast("80% done — streak secured");
   syncXP();
   renderToday(); refreshHeader();
@@ -1743,6 +1870,10 @@ async function renderBoard(){
     if(cached && Date.now()-cached.ts < BOARD_TTL){ renderBoardRows(cached.rows); return; }
   }catch(e){}
 
+  if(!SB_ANON || SB_ANON.endsWith(".placeholder")){
+    renderBoardRows([]);
+    return;
+  }
   try{
     const params = new URLSearchParams({
       course: `eq.${CFG.id}`,
@@ -1753,11 +1884,12 @@ async function renderBoard(){
     const res = await fetch(`${SB_URL}/rest/v1/leaderboard?${params}`,{
       headers:{ apikey: SB_ANON, Authorization:"Bearer "+SB_ANON }
     });
-    const rows = await res.json();
+    const data = await res.json();
+    const rows = Array.isArray(data) ? data : [];
     try{ sessionStorage.setItem(BOARD_CACHE_KEY, JSON.stringify({ts:Date.now(), rows})); }catch(e){}
     renderBoardRows(rows);
   }catch(e){
-    v.innerHTML=`<div class="board-wrap"><p class="board-empty">Could not load leaderboard. Check your connection.</p></div>`;
+    renderBoardRows([]);
   }
 }
 
