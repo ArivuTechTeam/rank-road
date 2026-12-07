@@ -2206,14 +2206,16 @@ function applyPlan(settings){
   settings=JSON.parse(JSON.stringify(settings));
   if(started()){
     const o=replanOpts(TODAY, settings.attempt);
-    for(const d in S.days) if(d>=TODAY && S.days[d].t) delete S.days[d].t;
+    let orphaned=0;
+    for(const d in S.days) if(d>TODAY && S.days[d].t){ orphaned+=Object.keys(S.days[d].t).length; delete S.days[d].t; }
     S.plan={settings, from:o.from, remain:o.remain, mocksDone:o.mocksDone, frozen:o.frozen, attemptFrom:o.attemptFrom};
   } else {
     S.plan = {settings, from:null, remain:{}, mocksDone:0, frozen:[]};
     for(const d in S.days) if(S.days[d].t) delete S.days[d].t;
   }
-  save(); flush(); regen(); prevBadges=new Set(badgeList().filter(b=>b[3]).map(b=>b[1]));
+  save(); flush(); ACC.changed(); regen(); prevBadges=new Set(badgeList().filter(b=>b[3]).map(b=>b[1]));
   selDay=defaultDay(); refreshHeader(); renderPlan(); toast(started()?"Plan updated from today":"Your "+ATT.label+" plan is ready");
+  if(typeof orphaned!=="undefined" && orphaned>0) setTimeout(()=>toast("Note: "+orphaned+" future tick"+(orphaned===1?"":"s")+" cleared by replan"),2600);
   setTimeout(showWhatNewTour, 600);
 }
 
