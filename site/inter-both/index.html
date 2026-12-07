@@ -2027,11 +2027,25 @@ function attemptNotes(){
   return (WIZ.matched && WIZ.matched.attempt===DRAFT.attempt ? `<p class="note good">Pre-selected to match your ${esc(WIZ.matched.name)} plan (${esc(attLabel(WIZ.matched.attempt))}).</p>` : "")
     + other.map(o=>`<p class="note warn">Your <b>${esc(o.name)}</b> plan is set to <b>${esc(attLabel(o.attempt))}</b>. Choose the same attempt unless you are writing them in different attempts.</p>`).join("");
 }
-const bothTip=()=> (CFG.id==="g1"||CFG.id==="g2") ? `<p class="note">Writing Group I and Group II in the same attempt? Use the <a href="../inter-both/">CA Inter — Both Groups</a> plan instead — one timetable for all six papers.</p>` : "";
-
-const COURSE_SUBJECTS={g1:CFG.subjects,g2:CFG.subjects,both:CFG.subjects};
-const COURSE_URLS={g1:"../cs-executive-group1/",g2:"../cs-executive-group2/",both:"../cs-executive-both/"};
-const COURSE_NAMES={g1:"Group I",g2:"Group II",both:"Both Groups"};
+const _SIBLING_MAP={
+  "ca-inter-g1":  {g1:"ca-inter-g1",  g2:"ca-inter-g2",  both:"ca-inter-both",  urlG1:"../inter-group1/",          urlG2:"../inter-group2/",          urlBoth:"../inter-both/",              label:"CA Inter"},
+  "ca-inter-g2":  {g1:"ca-inter-g1",  g2:"ca-inter-g2",  both:"ca-inter-both",  urlG1:"../inter-group1/",          urlG2:"../inter-group2/",          urlBoth:"../inter-both/",              label:"CA Inter"},
+  "ca-inter-both":{g1:"ca-inter-g1",  g2:"ca-inter-g2",  both:"ca-inter-both",  urlG1:"../inter-group1/",          urlG2:"../inter-group2/",          urlBoth:"../inter-both/",              label:"CA Inter"},
+  "ca-final-g1":  {g1:"ca-final-g1",  g2:"ca-final-g2",  both:"ca-final-both",  urlG1:"../ca-final-group1/",       urlG2:"../ca-final-group2/",       urlBoth:"../ca-final-both/",           label:"CA Final"},
+  "ca-final-g2":  {g1:"ca-final-g1",  g2:"ca-final-g2",  both:"ca-final-both",  urlG1:"../ca-final-group1/",       urlG2:"../ca-final-group2/",       urlBoth:"../ca-final-both/",           label:"CA Final"},
+  "ca-final-both":{g1:"ca-final-g1",  g2:"ca-final-g2",  both:"ca-final-both",  urlG1:"../ca-final-group1/",       urlG2:"../ca-final-group2/",       urlBoth:"../ca-final-both/",           label:"CA Final"},
+  "g1":           {g1:"g1",           g2:"g2",           both:"both",           urlG1:"../cs-executive-group1/",   urlG2:"../cs-executive-group2/",   urlBoth:"../cs-executive-both/",       label:"CS Executive"},
+  "g2":           {g1:"g1",           g2:"g2",           both:"both",           urlG1:"../cs-executive-group1/",   urlG2:"../cs-executive-group2/",   urlBoth:"../cs-executive-both/",       label:"CS Executive"},
+  "both":         {g1:"g1",           g2:"g2",           both:"both",           urlG1:"../cs-executive-group1/",   urlG2:"../cs-executive-group2/",   urlBoth:"../cs-executive-both/",       label:"CS Executive"},
+  "cspro-g1":     {g1:"cspro-g1",     g2:"cspro-g2",     both:"cspro-both",     urlG1:"../cs-professional-group1/",urlG2:"../cs-professional-group2/",urlBoth:"../cs-professional-both/",   label:"CS Professional"},
+  "cspro-g2":     {g1:"cspro-g1",     g2:"cspro-g2",     both:"cspro-both",     urlG1:"../cs-professional-group1/",urlG2:"../cs-professional-group2/",urlBoth:"../cs-professional-both/",   label:"CS Professional"},
+  "cspro-both":   {g1:"cspro-g1",     g2:"cspro-g2",     both:"cspro-both",     urlG1:"../cs-professional-group1/",urlG2:"../cs-professional-group2/",urlBoth:"../cs-professional-both/",   label:"CS Professional"},
+};
+const _SIB=_SIBLING_MAP[CFG.id]||null;
+const bothTip=()=>_SIB&&(CFG.id===_SIB.g1||CFG.id===_SIB.g2)?`<p class="note">Writing both groups in the same attempt? Use the <a href="${_SIB.urlBoth}">${_SIB.label} — Both Groups</a> plan — one timetable for all papers.</p>`:"";
+const COURSE_SUBJECTS={[_SIB&&_SIB.g1]:CFG.subjects,[_SIB&&_SIB.g2]:CFG.subjects,[_SIB&&_SIB.both]:CFG.subjects};
+const COURSE_URLS=_SIB?{[_SIB.g1]:_SIB.urlG1,[_SIB.g2]:_SIB.urlG2,[_SIB.both]:_SIB.urlBoth}:{};
+const COURSE_NAMES={[_SIB&&_SIB.g1]:"Group I",[_SIB&&_SIB.g2]:"Group II",[_SIB&&_SIB.both]:"Both Groups"};
 function switchCoursePlan(targetId){
   const targetSubjects=COURSE_SUBJECTS[targetId]||[];
   const targetKey="arivupro-rankroad-"+targetId+"-"+_ek+"-v2";
@@ -2053,7 +2067,8 @@ function switchCoursePlan(targetId){
   setTimeout(()=>{ location.href=COURSE_URLS[targetId]; },900);
 }
 function switchPlanUI(){
-  if(CFG.id==="both"){
+  if(!_SIB) return "";
+  if(CFG.id===_SIB.both){
     return `<div style="margin-top:18px;padding:14px 16px;background:var(--surface-2);border-radius:var(--r);border:1px solid var(--line)">
       <div class="eyebrow" style="margin-bottom:6px">Switching to a single group?</div>
       <p class="muted" style="font-size:13px;margin:0 0 10px">If you're giving only one group, switch your plan. Your study progress for those subjects carries over.</p>
@@ -2063,7 +2078,7 @@ function switchPlanUI(){
       </div>
     </div>`;
   }
-  if(CFG.id==="g1"||CFG.id==="g2"){
+  if(CFG.id===_SIB.g1||CFG.id===_SIB.g2){
     return `<div style="margin-top:18px;padding:14px 16px;background:var(--surface-2);border-radius:var(--r);border:1px solid var(--line)">
       <div class="eyebrow" style="margin-bottom:6px">Switching to Both Groups?</div>
       <p class="muted" style="font-size:13px;margin:0 0 10px">Decided to give both groups together? Switch to the Both Groups plan — your progress carries over.</p>
@@ -2199,6 +2214,11 @@ function renderPlan(){
   }
   $("#wback").onclick=()=>{ if(step>1){ WIZ.step = (step===3 && started())? 1 : step-1; renderPlan(); } else { if(!S.plan) return; WIZ=null; renderPlan(); } };
   $("#wnext").onclick=()=>{ if(step===1 && !DRAFT.attempt) return; if(step<6){ WIZ.step = (step===1 && started())? 3 : step+1; renderPlan(); } else { DRAFT.preset=DRAFT_PRESET; WIZ=null; applyPlan(DRAFT); } };
+  if(_SIB){
+    if($("#sw-g1"))   $("#sw-g1").onclick=()=>switchCoursePlan(_SIB.g1);
+    if($("#sw-g2"))   $("#sw-g2").onclick=()=>switchCoursePlan(_SIB.g2);
+    if($("#sw-both")) $("#sw-both").onclick=()=>switchCoursePlan(_SIB.both);
+  }
 }
 function renderPlanSummary(){
   const st=currentSettings(), a=ENGINE.attemptOf(CFG,st.attempt), res=PLANINFO;
