@@ -1547,7 +1547,7 @@ function toggleTask(date,id){
       el.remove();
       const before=dayPct(date);
       const d=S.days[date]=S.days[date]||{}; d.t=d.t||{}; d.t[id]=1;
-      save();
+      save(); ACC.changed();
       const after=dayPct(date);
       if(after===1&&before<1){
         burst(); toast("Day complete — +40 XP bonus");
@@ -1561,7 +1561,7 @@ function toggleTask(date,id){
   const before=dayPct(date);
   const d=S.days[date]=S.days[date]||{}; d.t=d.t||{};
   if(d.t[id]) delete d.t[id]; else d.t[id]=1;
-  save();
+  save(); ACC.changed();
   const after=dayPct(date);
   if(after===1 && before<1){
     burst(); toast("Day complete — +40 XP bonus");
