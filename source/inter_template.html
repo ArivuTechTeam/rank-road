@@ -1607,7 +1607,10 @@ function showQuiz(date, taskId, uid, unitLabel){
     toggleTask(date, taskId);
     return;
   }
-  const shuffled = [...pool].sort(()=>Math.random()-.5).slice(0,4);
+  const shuffled = [...pool].sort(()=>Math.random()-.5).slice(0,4).map(q=>{
+    const order=[0,1,2,3].sort(()=>Math.random()-.5);
+    return {...q, opts:order.map(i=>q.opts[i]), ans:order.indexOf(q.ans)};
+  });
   let cur=0, correct=0, answered=[];
 
   const existing=document.querySelector(".qz-sheet"); if(existing) existing.remove();
