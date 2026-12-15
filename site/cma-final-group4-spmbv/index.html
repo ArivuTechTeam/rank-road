@@ -1296,29 +1296,29 @@ function testDominantSubjects(nextDay){
 }
 
 // Build a smart search query using actual chapter names from tomorrow's test syllabus
+// ArivuPro is always prepended so YouTube API results come from our channel first
 function ytSearchQuery(paperCodes, nextDay){
+  const brand = (CFG.id||"").startsWith("cs-") ? "ArivuPro Company Secretary" : (CFG.id||"").startsWith("cma-") ? "ArivuPro CMA India" : "ArivuPro Academy";
   if(nextDay){
     const chapters = testChapterNames(nextDay);
     if(chapters.length){
-      // Use top 2 High-priority chapter names, or first 2 if none are High
       const high = chapters.filter(c=>c.pr==="High");
       const pick = (high.length ? high : chapters).slice(0,2);
       const subj = YT_SUBJECT_KEYWORDS[pick[0].s] || pick[0].s;
       const chNames = pick.map(c=>c.name).join(" ");
-      return subj + " " + chNames + " revision marathon";
+      return brand + " " + subj + " " + chNames + " revision";
     }
-    // Fall back to dominant subjects
     const doms = testDominantSubjects(nextDay);
     if(doms.length){
       const kw = (YT_SUBJECT_KEYWORDS[doms[0]] || doms[0]) + (doms[1] ? " "+doms[1] : "");
-      return kw + " revision marathon";
+      return brand + " " + kw + " revision";
     }
   }
   const keywords = paperCodes
     .map(c => YT_SUBJECT_KEYWORDS[c] || c)
     .slice(0,2)
     .join(" ");
-  return keywords + " revision marathon";
+  return brand + " " + keywords + " revision";
 }
 
 // Fetch video — tries query, falls back to broader subject query if no results
@@ -1351,9 +1351,10 @@ async function fetchYTVideo(channelId, query, fallbackQuery){
 
 function ytCardHTML(vid, mockLabel, searchQuery){
   if(!vid){
-    const q = encodeURIComponent(searchQuery||mockLabel+" revision ArivuPro");
-    const ch = (CFG.id||"").startsWith("cs-") ? "@ArivuProCompanySecretary" : (CFG.id||"").startsWith("cma-") ? "@ArivuProCMAINDIA" : "@ArivuProAcademy";
-    return `<a href="https://www.youtube.com/${ch}/search?query=${q}" target="_blank" rel="noopener" style="display:block;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.12);text-decoration:none;color:#fff;font-size:14px;font-weight:700;line-height:1.4">Top rankers revise the night before — are you? →</a>`;
+    const base = searchQuery||mockLabel+" revision ArivuPro";
+    const brand = (CFG.id||"").startsWith("cs-") ? "ArivuPro Company Secretary" : (CFG.id||"").startsWith("cma-") ? "ArivuPro CMA India" : "ArivuPro";
+    const q = encodeURIComponent(base + " " + brand);
+    return `<a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener" style="display:block;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.12);text-decoration:none;color:#fff;font-size:14px;font-weight:700;line-height:1.4">Top rankers revise the night before — are you? →</a>`;
   }
   const watchUrl = `https://www.youtube.com/watch?v=${vid.id}`;
   return `<a href="${watchUrl}" target="_blank" rel="noopener" aria-label="Watch ${esc(vid.title)}" style="display:block;border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;margin-top:0">
@@ -1394,9 +1395,9 @@ function showTestCompletePopup(date){
   const doms = testDominantSubjects(nextDay);
   const subjects = doms.length ? doms : (nextDay.sess||[]).map(s=>s.s).filter(s=>!["Test","Review","Rest","Recap","All","Mock"].includes(s));
   const chips = subjects.slice(0,4).map(s=>`<span class="tc-subject">${esc(YT_SUBJECT_KEYWORDS[s]||s)}</span>`).join("");
-  const ch = (CFG.id||"").startsWith("cs-") ? "@ArivuProCompanySecretary" : (CFG.id||"").startsWith("cma-") ? "@ArivuProCMAINDIA" : "@ArivuProAcademy";
-  const q = encodeURIComponent(label+" revision marathon ArivuPro");
-  const watchHref = `https://www.youtube.com/${ch}/search?query=${q}`;
+  const brand = (CFG.id||"").startsWith("cs-") ? "ArivuPro Company Secretary" : (CFG.id||"").startsWith("cma-") ? "ArivuPro CMA India" : "ArivuPro";
+  const q = encodeURIComponent(label+" revision marathon "+brand);
+  const watchHref = `https://www.youtube.com/results?search_query=${q}`;
   const m = document.createElement("div"); m.className="tc-modal";
   m.innerHTML=`<div class="tc-box">
     <div class="tc-emoji">🎯</div>
@@ -1428,7 +1429,8 @@ async function injectYTCard(date){
   const label = (nextDay.sess||[]).some(s=>s.s==="Test"||s.s==="Mock") ? (nextDay.p.startsWith("Mock")?nextDay.p:"Tomorrow's test") : (nextDay.p||"Test day");
   const query = ytSearchQuery(papers, nextDay);
   // Fallback: just the main subject keyword
-  const fallback = (YT_SUBJECT_KEYWORDS[papers[0]] || papers[0]) + " revision marathon";
+  const _brand = (CFG.id||"").startsWith("cs-") ? "ArivuPro Company Secretary" : (CFG.id||"").startsWith("cma-") ? "ArivuPro CMA India" : "ArivuPro Academy";
+  const fallback = _brand + " " + (YT_SUBJECT_KEYWORDS[papers[0]] || papers[0]) + " revision";
   const channelId = ytChannelFor();
   const vid = await fetchYTVideo(channelId, query, fallback);
   el.innerHTML = ytCardHTML(vid, label, query);

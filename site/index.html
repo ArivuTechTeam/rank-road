@@ -3,64 +3,264 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1F4E3D">
-<title>Rank Road – ArivuPro</title>
-<meta name="description" content="Day-wise study trackers for CA Foundation, CA Intermediate, CA Final, CS Executive, CS Professional and CSEET — 2027 attempts.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rank Road | Your day-by-day roadmap to rank | ArivuPro</title>
+<meta name="description" content="Pick your exam and get a day-by-day study roadmap to your attempt date. CA, CS and more, from ArivuPro Academy.">
+<meta name="theme-color" content="#0A1411">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icon-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23032C2E'/%3E%3Cpath d='M13 35 L18.5 14 H21.5 L27 35Z' fill='%232E8857'/%3E%3Ccircle cx='20' cy='9' r='3.2' fill='%23FEDE6D'/%3E%3C/svg%3E">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/files/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--ground:#F3F6F2;--surface:#fff;--surface-2:#E8EFE9;--ink:#000000;--ink2:#010101;--ink-2:#010101;--line:#D3DED6;--brand:#2E8857;--brand-ink:#fff;--gold:#D9981E;
-  --btn-grad:linear-gradient(140deg,#35a066,#14512c);--btn2-bg:#f4f8f6;--law-soft:#F8E4DC;--acc-soft:#E1F0E7;--good:#2E8B57;--bad:#B8402E;
-  --shadow:0 1px 2px rgba(21,35,27,.06),0 6px 20px rgba(21,35,27,.06);--r:14px;
-  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--ground:#0F1713;--surface:#16211B;--surface-2:#1E2C24;--ink:#E6EEE8;--ink2:#A2B4A8;--ink-2:#A2B4A8;--line:#2A3A31;--brand:#6FBF95;--brand-ink:#0F1713;--gold:#F0B444;
-  --law-soft:#3A241C;--acc-soft:#1D3328;--good:#5BC98A;--bad:#E57560;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}}
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/manrope/files/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/manrope/files/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/manrope/files/manrope-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+
+:root{
+  --ink:#F2F9F6; --mut:rgba(242,249,246,.7); --dim:rgba(242,249,246,.45);
+  --green:#2E8857; --mint:#9FFFCB; --lime:#B1DC67; --leaf:#7AE582; --amber:#E59101; --gold:#FEDE6D;
+  --card:rgba(3,44,46,.86); --line:rgba(159,255,203,.2);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 var(--body);padding:50px 16px 48px}
-main{max-width:880px;margin:0 auto}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.brandmark{display:inline-block;background:#fff;padding:8px 16px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.brandmark img{height:28px;width:auto;display:block}
-h1{font:800 clamp(32px,6vw,52px)/1.05 var(--display);margin:8px 0 10px;letter-spacing:-.02em}
-h2,h3{font-family:var(--display);margin:0;letter-spacing:-.01em}
-.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);font-weight:600}
-.muted{color:var(--ink-2)}
-p.lead{color:var(--ink2);max-width:60ch;margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;scroll-margin-top:16px}
-a.card{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .15s,transform .15s}
-a.card:hover,a.card:focus-visible{border-color:var(--brand);transform:translateY(-2px)}
-a.card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.card h2{font:700 21px/1.2 var(--display);margin:6px 0}
-.card p{margin:0;color:var(--ink2);font-size:14.5px}
-.dates{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--brand);margin-top:12px}
-footer{margin-top:32px;color:var(--ink2);font-size:13px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.logo{width:36px;height:36px;border-radius:10px;object-fit:cover;display:block}
-.btn{border:none;background:var(--btn-grad);color:#fff;font-weight:700;border-radius:10px;padding:9px 14px;text-decoration:none;display:inline-block}
-.btn.ghost{background:var(--btn2-bg);color:var(--brand)}
-.btn.gold{background:var(--gold);color:#241A05}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.linkbtn{border:none;background:none;color:var(--brand);font-weight:600;padding:0;text-decoration:underline;text-underline-offset:3px}
-label.fld{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin:12px 0 4px}
-input[type=text],input[type=tel],input[type=email],input[type=password],select{width:100%;border:1px solid var(--line);background:var(--ground);border-radius:10px;padding:8px 10px}
-.modal{position:fixed;inset:0;background:rgba(10,20,14,.55);display:grid;place-items:center;z-index:60;padding:16px}
-.modal .panel{max-width:440px;width:100%;box-shadow:var(--shadow)}
-.modal h2{font-size:24px;margin-bottom:6px}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--ground);padding:10px 16px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:70;max-width:calc(100% - 32px)}
-.toast.show{transform:translateX(-50%) translateY(0)}
-.leadgate{text-align:center;padding:30px 28px}
-.leadgate .logo{width:44px;height:44px;font-size:17px;margin:0 auto 14px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#0A1411;color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-weight:500}
+button{font-family:inherit}
+
+/* ---------- background layers ---------- */
+#sky{position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(70% 45% at 64% 58%,rgba(229,145,1,.30) 0%,rgba(229,145,1,.08) 45%,transparent 70%),
+    radial-gradient(120% 60% at 50% 100%,rgba(46,136,87,.40) 0%,transparent 60%),
+    linear-gradient(180deg,#0A1411 0%,#121C18 38%,#032C2E 68%,#0b4a3b 100%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:none}
+#fallback{position:fixed;inset:0;z-index:1;display:none;pointer-events:none}
+.no-gl #fallback{display:block}
+.no-gl #gl{display:none}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,56px)}
+.nav::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,17,.9),rgba(10,20,17,0));pointer-events:none}
+.brand{position:relative;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brand svg{width:36px;height:36px;flex:none}
+.brand b{display:block;font-weight:800;font-size:18px;letter-spacing:-.01em;line-height:1.05}
+.brand small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:600;margin-top:2px}
+.navr{position:relative;display:flex;align-items:center;gap:24px}
+.navr a.l{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px}
+.navr a.l:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn-pri{background:linear-gradient(135deg,#7AE582,#2E8857);color:#121C18;box-shadow:0 10px 30px -10px rgba(122,229,130,.6)}
+.btn-pri:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(122,229,130,.8)}
+.btn-gold{background:linear-gradient(135deg,#FEDE6D,#E59101);color:#2a1700;box-shadow:0 12px 34px -10px rgba(229,145,1,.7);font-size:16px;padding:15px 26px}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line)}
+
+/* ---------- layout ---------- */
+main{position:relative;z-index:3}
+.stage{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px clamp(18px,5vw,72px) 56px}
+.hero-in{width:min(740px,100%)}
+
+/* ---------- hero ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(3,44,46,.78);font-size:11px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(177,220,103,.7)}70%,100%{box-shadow:0 0 0 9px rgba(177,220,103,0)}}
+h1{font-weight:800;font-size:clamp(36px,min(4.7vw,7.6vh),70px);line-height:1;letter-spacing:-.04em;margin:18px 0 16px;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+h1 .w{display:inline-block;opacity:0;transform:translateY(.55em);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.15s + var(--i)*.08s)}
+h1 em{font-style:normal;background:linear-gradient(100deg,#FEDE6D,#E59101 55%,#FEDE6D);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes rise{to{opacity:1;transform:none}}
+.lede{font-size:clamp(15px,1.25vw,18px);line-height:1.55;color:var(--mut);max-width:540px;margin:0 0 20px;opacity:0;animation:rise .9s .75s cubic-bezier(.2,.8,.2,1) forwards}
+.hero .picker{opacity:0;animation:rise 1s .95s cubic-bezier(.2,.8,.2,1) forwards}
+
+/* ---------- picker ---------- */
+.picker{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;max-width:560px;box-shadow:0 40px 90px -40px #000,inset 0 1px 0 rgba(255,255,255,.06)}
+.pk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.pk-title{font-weight:800;font-size:16px;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.06);padding:4px;border-radius:999px}
+.tabs button{border:0;background:transparent;color:var(--mut);font-weight:800;font-size:12.5px;padding:7px 14px;border-radius:999px;cursor:pointer;letter-spacing:.02em}
+.tabs button[aria-selected=true]{background:var(--mint);color:#121C18}
+.tabs button i{font-style:normal;font-size:9px;margin-left:6px;padding:2px 5px;border-radius:4px;background:rgba(229,145,1,.28);color:var(--gold)}
+.pk-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:12px 0 7px}
+.pk-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-weight:800;font-size:13.5px;padding:9px 15px;border-radius:12px;cursor:pointer;transition:border-color .18s,background .18s}
+.chip:hover{border-color:rgba(159,255,203,.55)}
+.chip[aria-pressed=true]{background:rgba(122,229,130,.16);border-color:var(--mint);color:var(--mint);box-shadow:0 0 0 3px rgba(159,255,203,.08)}
+.pk-result{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-top:14px;padding:15px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(46,136,87,.40),rgba(3,44,46,.65));border:1px solid rgba(159,255,203,.3);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+a.pk-result:hover{transform:translateY(-2px);border-color:var(--mint)}
+.pk-result h3{margin:0 0 4px;font-size:19px;letter-spacing:-.015em}
+.pk-result p{margin:0;color:var(--mut);font-size:13px;line-height:1.5}
+.pk-result .meta{margin-top:9px;font-size:11.5px;color:var(--lime)}
+.go{width:46px;height:46px;border-radius:50%;background:var(--lime);color:#121C18;display:grid;place-items:center;font-weight:800;font-size:20px;transition:transform .2s}
+a.pk-result:hover .go{transform:translateX(3px)}
+.pk-result.soon{opacity:.85}
+.pk-result.soon .go{background:rgba(255,255,255,.12);color:var(--gold);font-size:11px;font-weight:800;border-radius:12px;width:auto;padding:0 12px;height:34px}
+
+.scrolled .scrollcue{opacity:0!important;transition:opacity .3s}
+.scrollcue{position:absolute;left:clamp(18px,5vw,72px);bottom:26px;display:flex;align-items:center;gap:12px;color:var(--dim);font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:0;animation:rise 1s 1.6s forwards}
+.scrollcue i{width:22px;height:34px;border:1.5px solid var(--dim);border-radius:12px;position:relative}
+.scrollcue i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--mint);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* ---------- floating hero cards (DOM) ---------- */
+.hero-art{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fc{position:absolute;background:var(--card);border:1px solid rgba(159,255,203,.28);border-radius:16px;padding:12px 14px;box-shadow:0 28px 60px -26px #000;
+  translate:calc(var(--px,0)*var(--d,10)*1px) calc(var(--py,0)*var(--d,10)*1px);
+  animation:bob var(--t,7s) ease-in-out infinite alternate;opacity:0}
+.hero-art.on .fc{opacity:1;transition:opacity 1s var(--dl,1.2s)}
+@keyframes bob{from{transform:translateY(-8px) rotate(var(--r0,-1.2deg))}to{transform:translateY(8px) rotate(var(--r1,1.2deg))}}
+.fc .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.fc-a{right:7vw;bottom:8vh;width:250px;--d:14;--t:7.5s;--dl:1.3s}
+.fc-a ul{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:7px;font-size:13px;font-weight:700}
+.fc-a li{display:flex;align-items:center;gap:9px}
+.fc-a li b{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;background:var(--mint);color:#121C18;flex:none}
+.fc-a li.o b{background:transparent;border:1.5px solid rgba(255,255,255,.3)}
+.fc-a li.o{color:var(--mut)}
+.fc-b{right:27vw;top:9vh;display:flex;align-items:center;gap:12px;--d:22;--t:6.2s;--r0:1.4deg;--r1:-1deg;--dl:1.5s}
+.fc-b svg{width:58px;height:58px;transform:rotate(-90deg)}
+.fc-b circle{fill:none;stroke-width:9}
+.fc-b .bg{stroke:rgba(255,255,255,.1)}
+.fc-b .fg{stroke:var(--leaf);stroke-linecap:round;stroke-dasharray:68 100;animation:fill 2.4s 1.6s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes fill{from{stroke-dasharray:0 100}}
+.fc-b b{display:block;font-size:22px;letter-spacing:-.02em;line-height:1}
+.fc-c{right:6.5vw;top:15vh;--d:9;--t:8.5s;--dl:1.7s;display:flex;align-items:center;gap:10px}
+.fc-c .dot{width:9px;height:9px;border-radius:50%;background:var(--leaf);box-shadow:0 0 14px var(--leaf)}
+.fc-c b{font-size:14px}
+.fc-c small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+.fc-d{right:6.5vw;top:42vh;--d:18;--t:6.8s;--r0:2deg;--r1:-2deg;--dl:1.9s;border-color:rgba(254,222,109,.5);display:flex;align-items:center;gap:10px}
+.fc-d .st{width:30px;height:30px;color:var(--gold);flex:none}
+.fc-d b{font-size:13.5px;color:var(--gold)}
+.fc-d small{display:block;color:var(--dim);font-size:11px}
+
+/* ---------- 3D labels ---------- */
+.gate{position:fixed;left:0;top:0;z-index:2;pointer-events:none;opacity:0;will-change:transform,opacity;transform:translate3d(-999px,-999px,0)}
+.gate>div{transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:7px 12px;border-radius:999px;background:rgba(3,44,46,.88);border:1px solid rgba(159,255,203,.4);font-weight:800;font-size:12.5px}
+.gate b{font-size:10px;color:var(--lime);letter-spacing:.1em}
+.gate.c .nm{display:none}
+.gate.c>div{padding:6px 9px;gap:0}
+.gate.sum>div{border-color:rgba(254,222,109,.7);color:var(--gold);font-size:13px}
+.gate.sum b{color:var(--amber)}
+
+/* ---------- rail ---------- */
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:16px}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;justify-content:flex-end;color:rgba(242,249,246,.4);font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.rail button span{opacity:0;transform:translateX(6px);transition:.2s}
+.rail button:hover span,.rail button.on span{opacity:1;transform:none}
+.rail button::after{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;transition:.2s}
+.rail button.on{color:var(--lime)}
+.rail button.on::after{background:var(--lime);box-shadow:0 0 12px var(--lime)}
+.rail button:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:6px}
+
+/* ---------- stations ---------- */
+.station[data-side=right]{justify-content:flex-end}
+.station[data-side=center]{justify-content:center;text-align:center}
+.panel{width:min(540px,100%);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,2.4vw,34px);box-shadow:0 40px 90px -40px #000}
+.kick{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.station h2{font-size:clamp(28px,3.3vw,46px);line-height:1.03;letter-spacing:-.035em;margin:12px 0 12px;font-weight:800}
+.station h2 em{font-style:normal;color:var(--gold)}
+.station p.t{color:var(--mut);line-height:1.65;margin:0 0 20px;font-size:16px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.in .reveal{opacity:1;transform:none}
+.in .reveal.d1{transition-delay:.12s}.in .reveal.d2{transition-delay:.24s}
+
+.days{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.days li{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);font-size:14px;font-weight:800;opacity:.38;transition:opacity .6s,border-color .6s,box-shadow .6s}
+.days li span{font-size:11px;color:var(--dim)}
+.days li em{font-style:normal;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:11px;color:transparent;transition:.5s}
+.in .days li{transition-delay:calc(var(--k)*.32s + .6s)}
+.in .days li.dn{opacity:1;border-color:rgba(159,255,203,.28)}
+.in .days li.dn em{background:var(--mint);border-color:var(--mint);color:#121C18}
+.in .days li.td{opacity:1;border-color:var(--gold);box-shadow:0 0 0 3px rgba(254,222,109,.1)}
+.in .days li.td em{border-color:var(--gold);color:var(--gold)}
+.cap{margin-top:12px;font-size:11px;color:var(--dim);letter-spacing:.06em}
+
+.trk{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.ring{position:relative;width:128px;height:128px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:rgba(255,255,255,.09)}
+.ring .fg{stroke:var(--leaf);stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1.8s .7s cubic-bezier(.2,.8,.2,1)}
+.in .ring .fg{stroke-dasharray:68 100}
+.ring .pct{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;padding-top:42px;font-weight:800;font-size:30px;letter-spacing:-.03em}
+.ring .pct small{font-size:14px;margin-left:2px;color:var(--mut)}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.heat i{aspect-ratio:1;border-radius:5px;background:rgba(255,255,255,.07);transition:background .5s}
+.in .heat i.f{background:rgba(122,229,130,.85);transition-delay:calc(var(--k)*.045s + .9s)}
+.in .heat i.f2{background:rgba(159,255,203,.45);transition-delay:calc(var(--k)*.045s + .9s)}
+.in .heat i.t{background:var(--gold);transition-delay:1.9s}
+.heat-k{margin-top:9px;font-size:10.5px;color:var(--dim);letter-spacing:.06em}
+
+.quiz{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+.quiz .qh{font-size:10.5px;letter-spacing:.14em;color:var(--lime)}
+.quiz p{margin:10px 0 12px;font-weight:800;font-size:16px;line-height:1.4}
+.quiz ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.quiz li{padding:11px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.1);font-weight:700;font-size:14px;transition:.5s}
+.in .quiz li.ok{transition-delay:1.6s;background:rgba(122,229,130,.18);border-color:var(--leaf);color:var(--leaf)}
+.quiz .qf{margin-top:12px;font-size:12px;font-weight:800;color:var(--leaf);opacity:0;transition:opacity .6s 2s}
+.in .quiz .qf{opacity:1}
+
+.summit{align-items:flex-end;padding-bottom:44px}
+.summit .panel{background:rgba(3,44,46,.82);padding:clamp(22px,2.6vw,38px);width:min(760px,100%)}
+.summit h2{font-size:clamp(28px,3.4vw,48px);margin:10px 0 10px}
+.summit p.t{margin-bottom:16px}
+.summit .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.foot{margin-top:22px;font-size:12px;color:var(--dim)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){.fc-b,.fc-d{display:none}.fc-a{right:3vw;top:auto;bottom:6vh}.fc-c{display:none}}
+@media (max-width:820px){
+  .navr a.l{display:none}
+  .hero-art,.gate{display:none}
+  .picker{background:rgba(3,44,46,.96)}
+  .panel{background:rgba(3,44,46,.95)}
+  .heat{max-width:300px}
+  .stage{padding-top:84px;align-items:flex-start}
+  .hero{padding-bottom:90px}
+  .rail{display:none}
+  .scrollcue{display:none}
+  .station{align-items:center}
+  .station[data-side=right]{justify-content:flex-start}
+  .trk{grid-template-columns:1fr;justify-items:start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  h1 .w,.lede,.hero .picker,.scrollcue{opacity:1!important;transform:none!important}
+  .reveal{opacity:1;transform:none}
+  .fc{opacity:1}
+  .days li{opacity:1}
+}
+
+/* ---------- account sign-in (profile slot, modal, toast) ---------- */
+.dates-note{margin:14px auto 0;max-width:640px;font-size:11.5px;line-height:1.55;color:var(--dim)}
+.profslot{display:flex;gap:8px;align-items:center}
+.profslot .btn{padding:9px 15px;font-size:13.5px}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line)}
+.btn.gold{background:linear-gradient(135deg,#FEDE6D,#E59101);color:#2a1700}
+.profbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;padding:4px 14px 4px 4px;font-weight:800;font-size:13.5px;color:var(--ink);cursor:pointer}
+.profbtn .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#7AE582,#2E8857);color:#121C18;display:grid;place-items:center;font-weight:800;font-size:14px}
+.profbtn:hover{border-color:var(--mint)}
+.modal{position:fixed;inset:0;background:rgba(3,12,10,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:60;padding:16px}
+.modal .panel{max-width:440px;width:100%;background:#06282a;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 40px 90px -30px #000}
+.modal h2{font-size:24px;margin:0 0 6px;letter-spacing:-.02em;font-weight:800}
+.modal .eyebrow{display:block;padding:0;border:0;background:none;border-radius:0;font-size:12px;letter-spacing:.08em;color:var(--lime)}
+.modal .eyebrow i{display:none}
+.modal .muted{color:var(--mut)}
+.modal :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.modal label.fld{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12px 0 4px}
+.modal input[type=text],.modal input[type=tel],.modal input[type=email],.modal input[type=password],.modal select{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);border-radius:10px;padding:9px 11px;font:inherit}
+.modal select option{background:#06282a;color:var(--ink)}
+.modal .btn{background:linear-gradient(135deg,#7AE582,#2E8857);color:#121C18;justify-content:center;border-radius:12px}
+.modal .btn.ghost{background:rgba(255,255,255,.06);color:var(--mint);border:1px solid var(--line)}
+.modal .btn.gold{background:linear-gradient(135deg,#FEDE6D,#E59101);color:#2a1700}
+.modal .btn.danger{background:#E57560;color:#fff}
+.modal .btn[disabled]{opacity:.45;cursor:not-allowed}
+.linkbtn{border:none;background:none;color:var(--mint);font-weight:700;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}
+.leadgate{text-align:center;padding:30px 28px!important}
+.leadgate .logo{width:44px;height:44px;margin:0 auto 14px;border-radius:12px;object-fit:cover;display:block}
 .leadgate .eyebrow{margin-bottom:2px}
 .leadgate p.muted{margin:0 0 22px}
 .leadgate form{text-align:left}
 .leadgate .fld{margin:14px 0 4px}
 .leadgate .fld:first-of-type{margin-top:0}
-.leadgate .lead-err{font-size:12px;color:var(--bad);min-height:16px;margin-top:4px;text-align:left}
+.leadgate .lead-err{font-size:12px;color:#FF9A86;min-height:16px;margin-top:4px;text-align:left}
 .leadgate .btn{width:100%;padding:12px 14px;font-size:15.5px;margin-top:18px}
 .acctmodal{overflow-y:auto;align-items:start}
 .acctmodal .panel{margin:24px auto}
@@ -68,88 +268,627 @@ input[type=text],input[type=tel],input[type=email],input[type=password],select{w
 .acct form>p.muted{margin:0 0 18px;text-align:center}
 .acct .lead-err,.acct .acc-hint,.acct .acc-top{text-align:left}
 .acct form .acc-f{margin-bottom:2px}
-.acc-tabs{display:flex;gap:4px;background:var(--surface-2);border-radius:12px;padding:4px;margin:14px 0 18px}
-.acc-tabs button{flex:1;border:none;background:none;border-radius:9px;padding:9px 6px;font-weight:700;font-size:13.5px;color:var(--ink-2)}
-.acc-tabs button[aria-selected="true"]{background:var(--surface);color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.acc-hint{font-size:12.5px;color:var(--ink-2);margin-top:4px;text-align:left}
+.acc-tabs{display:flex;gap:4px;background:rgba(255,255,255,.06);border-radius:12px;padding:4px;margin:14px 0 18px}
+.acc-tabs button{flex:1;border:none;background:none;border-radius:9px;padding:9px 6px;font-weight:800;font-size:13.5px;color:var(--mut);cursor:pointer}
+.acc-tabs button[aria-selected="true"]{background:var(--mint);color:#121C18}
+.acc-hint{font-size:12.5px;color:var(--mut);margin-top:4px;text-align:left}
 .acc-pw{display:flex;gap:6px}
 .acc-pw input{flex:1;min-width:0}
-.acc-eye{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:0 12px;font-weight:700;font-size:13px;color:var(--brand)}
+.acc-eye{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:10px;padding:0 12px;font-weight:800;font-size:13px;color:var(--mint);cursor:pointer}
 .acc-phone{display:flex;gap:6px}
-.acc-phone select{flex:0 0 42%;min-width:0;border:1px solid var(--line);background:var(--ground);border-radius:10px;padding:8px 6px;font-size:13.5px}
+.acc-phone select{flex:0 0 42%;min-width:0;border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:10px;padding:8px 6px;font-size:13.5px}
 .acc-phone input{flex:1;min-width:0}
-.acc-f.has-err input,.acc-f.has-err select{border-color:var(--bad)}
+.acc-f.has-err input,.acc-f.has-err select{border-color:#FF9A86}
 .acc-sugg{display:inline-flex;gap:12px;flex-wrap:wrap;margin-top:4px}
 .acc-sugg .linkbtn{font-size:12.5px}
-input.acc-code{font-family:var(--mono);font-size:24px;letter-spacing:8px;text-align:center;padding:10px}
-input.acc-code:placeholder-shown{font-family:var(--body);font-size:16px;letter-spacing:normal}
-.acc-top{font-size:13.5px;text-align:left;margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--law-soft);color:var(--bad)}
-.acc-top.info{background:var(--acc-soft);color:var(--good)}
+input.acc-code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:24px;letter-spacing:8px;text-align:center;padding:10px}
+input.acc-code:placeholder-shown{font-family:inherit;font-size:16px;letter-spacing:normal}
+.acc-top{font-size:13.5px;text-align:left;margin-top:14px;padding:10px 12px;border-radius:10px;background:rgba(229,117,96,.16);color:#FFB3A3}
+.acc-top.info{background:rgba(122,229,130,.14);color:var(--leaf)}
 .acc-top .linkbtn{font-size:13.5px}
-.acc-small{font-size:13.5px;color:var(--ink-2);margin:12px 0 0}
+.acc-small{font-size:13.5px;color:var(--mut);margin:12px 0 0}
 .acc-small .linkbtn{font-size:13.5px}
-.acc-ok{font-size:13.5px;color:var(--good);font-weight:600;margin:14px 0 0}
+.acc-ok{font-size:13.5px;color:var(--leaf);font-weight:700;margin:14px 0 0}
 .acct p.muted.acc-sub{margin:-2px 0 16px;text-align:center}
-.acc-av{width:64px;height:64px;border-radius:50%;background:var(--btn-grad);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:28px;margin:6px auto 10px}
-.acc-status{font-size:13px;color:var(--good);background:var(--acc-soft);border-radius:10px;padding:8px 10px;margin:0 0 14px;text-align:center}
+.acc-av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#7AE582,#2E8857);color:#121C18;display:grid;place-items:center;font-weight:800;font-size:28px;margin:6px auto 10px}
+.acc-status{font-size:13px;color:var(--leaf);background:rgba(122,229,130,.14);border-radius:10px;padding:8px 10px;margin:0 0 14px;text-align:center}
 .acc-menu{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left}
-.acc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:none;border-top:1px solid var(--line);background:var(--surface);padding:13px 14px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;cursor:pointer}
+.acc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:none;border-top:1px solid var(--line);background:rgba(255,255,255,.04);padding:13px 14px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;cursor:pointer}
 .acc-row:first-child{border-top:none}
-.acc-row:hover{background:var(--surface-2)}
-.acc-row span{color:var(--ink-2);font-size:18px;line-height:1}
-.acc-row.acc-go{color:var(--brand)}
-.acc-row.acc-out{color:var(--bad)}
-.btn.danger{background:var(--bad);color:#fff}
-.profslot{display:flex;gap:8px;align-items:center}
-.profbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px 4px 4px;font-weight:700;font-size:14px;color:var(--ink)}
-.profbtn .av{width:30px;height:30px;border-radius:50%;background:var(--btn-grad);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:14px}
-.profbtn:hover{border-color:var(--brand)}
-@media (max-width:600px){.profbtn .pn{display:none}.profbtn{padding:4px}}
-
-@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+.acc-row:hover{background:rgba(255,255,255,.09)}
+.acc-row span{color:var(--mut);font-size:18px;line-height:1}
+.acc-row.acc-go{color:var(--mint)}
+.acc-row.acc-out{color:#FF9A86}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(120px);background:#F2F9F6;color:#121C18;padding:10px 16px;border-radius:12px;font-weight:800;transition:transform .3s;z-index:70;max-width:calc(100% - 32px)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media (max-width:600px){.profbtn .pn{display:none}.profbtn{padding:4px}#profsignup{display:none}.nav .btn-pri{display:none}}
+.nav .btn,.brand span{white-space:nowrap}
 </style>
-
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","y7vd9a7zc9");</script>
-
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
 </head>
 <body>
-<main>
-  <header class="topbar">
-    <div class="brandmark"><img src="assets/arivupro-logo.webp" alt="ArivuPro Academy"></div>
+<div id="sky"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true">
+  <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+    <defs><linearGradient id="fr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7AE582" stop-opacity=".9"/><stop offset="1" stop-color="#2E8857" stop-opacity=".1"/></linearGradient></defs>
+    <path d="M300 600 C420 430 520 380 560 300 S 600 190 610 150 L 622 150 C 632 190 650 300 640 330 S 760 440 900 600 Z" fill="url(#fr)" opacity=".5"/>
+    <path d="M610 150 L616 120" stroke="#FEDE6D" stroke-width="3"/><circle cx="616" cy="112" r="8" fill="#FEDE6D"/>
+  </svg>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Rank Road home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#032C2E"/><path d="M13 35 L18.5 14 H21.5 L27 35 Z" fill="#2E8857"/><path d="M20 33 V28 M20 24 V20 M20 17 V14" stroke="#FEDE6D" stroke-width="1.8" stroke-linecap="round"/><path d="M20 12.5 l1.6 3.2 3.5.5-2.5 2.4.6 3.4-3.2-1.7-3.2 1.7.6-3.4-2.5-2.4 3.5-.5z" transform="translate(0 -8) scale(1)" fill="#FEDE6D" opacity="0"/><circle cx="20" cy="9" r="3.2" fill="#FEDE6D"/></svg>
+    <span><b>Rank Road</b><small>by ArivuPro</small></span>
+  </a>
+  <nav class="navr" aria-label="Primary">
+    <a class="l" href="#plan">How it works</a>
+    <a class="l" href="#picker" data-focus-picker>All roadmaps</a>
+    <a class="btn btn-pri" href="#picker" data-focus-picker>Find my roadmap</a>
     <div class="profslot" id="profslot"></div>
-  </header>
-  <div class="eyebrow">ArivuPro Academy · 2027 attempts</div>
-  <h1>Rank Road</h1>
-  <p class="lead">Pick your course, then your attempt, start date and hours. Every day of your plan is laid out — chapters, recaps, weekly tests, revisions and mocks — and you tick it off as you go. With a free account, your progress is saved and opens on any phone or laptop.</p>
+  </nav>
+</header>
 
-  <h2 style="font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);font-weight:700;margin:0 0 10px;font-family:var(--body)">CA — Chartered Accountancy</h2>
-  <div class="grid" id="courses" style="margin-bottom:8px">
-    <a class="card" href="foundation/"><div class="eyebrow">4 papers</div><h2>CA Foundation</h2><p>Accounting, Business Laws, Quantitative Aptitude, Business Economics.</p><div class="dates">Jan · May · Sept 2027</div></a>
-    <a class="card" href="inter-group1/"><div class="eyebrow">3 papers</div><h2>CA Inter — Group I</h2><p>Advanced Accounting, Corporate &amp; Other Laws, Taxation.</p><div class="dates">Jan · May · Sept 2027</div></a>
-    <a class="card" href="inter-group2/"><div class="eyebrow">3 papers</div><h2>CA Inter — Group II</h2><p>Cost &amp; Management Accounting, Auditing &amp; Ethics, FM &amp; SM.</p><div class="dates">Jan · May · Sept 2027</div></a>
-    <a class="card" href="inter-both/"><div class="eyebrow">6 papers</div><h2>CA Inter — Both Groups</h2><p>All six Intermediate papers on one plan.</p><div class="dates">Jan · May · Sept 2027</div></a>
-  </div>
+<nav class="rail" aria-label="Page sections">
+  <button data-go="0" class="on"><span>Start</span></button>
+  <button data-go="1"><span>Plan</span></button>
+  <button data-go="2"><span>Track</span></button>
+  <button data-go="3"><span>Test</span></button>
+  <button data-go="4"><span>Summit</span></button>
+</nav>
 
-  <h2 style="font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);font-weight:700;margin:16px 0 10px;font-family:var(--body)">CA Final</h2>
-  <div class="grid" id="ca-final-courses" style="margin-bottom:24px">
-    <a class="card" href="ca-final-group1/"><div class="eyebrow">3 papers · Group 1</div><h2>CA Final — Group I</h2><p>Financial Reporting, Advanced FM &amp; Economics, Auditing &amp; Ethics.</p><div class="dates">May · Nov 2027</div></a>
-    <a class="card" href="ca-final-group2/"><div class="eyebrow">3 papers · Group 2</div><h2>CA Final — Group II</h2><p>Direct Tax Laws &amp; International Tax, Indirect Tax Laws, Integrated Business Solutions.</p><div class="dates">May · Nov 2027</div></a>
-    <a class="card" href="ca-final-both/"><div class="eyebrow">6 papers</div><h2>CA Final — Both Groups</h2><p>All six Final papers on one integrated plan — eligible for ICAI All-India Rank.</p><div class="dates">May · Nov 2027</div></a>
-  </div>
+<div class="gate" data-g="0"><div><b>01</b><span class="nm">&nbsp;&nbsp;Foundation</span></div></div>
+<div class="gate" data-g="1"><div><b>02</b><span class="nm">&nbsp;&nbsp;Intermediate</span></div></div>
+<div class="gate" data-g="2"><div><b>03</b><span class="nm">&nbsp;&nbsp;Final</span></div></div>
+<div class="gate sum" data-g="3"><div><b>THE SUMMIT</b>Your rank</div></div>
 
-  <h2 style="font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);font-weight:700;margin:0 0 10px;font-family:var(--body)">CS — Company Secretary</h2>
-  <div class="grid" id="cs-courses" style="margin-bottom:24px">
-    <a class="card" href="cseet/"><div class="eyebrow">4 papers</div><h2>CS CSEET</h2><p>Business Communication, Legal Aptitude, Economic &amp; Business Environment, Current Affairs.</p><div class="dates">Feb 2027</div></a>
-    <a class="card" href="cs-executive-group1/"><div class="eyebrow">4 papers</div><h2>CS Executive — Module I</h2><p>Jurisprudence, Company Law, Setting up of Business, Financial &amp; Strategic Management.</p><div class="dates">Jun 2027</div></a>
-    <a class="card" href="cs-executive-group2/"><div class="eyebrow">4 papers</div><h2>CS Executive — Module II</h2><p>Corporate &amp; Mgmt Accounting, Securities Laws, Economic, Commercial &amp; Intellectual Property Laws, Tax Laws.</p><div class="dates">Jun 2027</div></a>
-    <a class="card" href="cs-executive-both/"><div class="eyebrow">8 papers</div><h2>CS Executive — Both Modules</h2><p>All eight Executive papers on one plan.</p><div class="dates">Jun 2027</div></a>
-    <a class="card" href="cs-professional-group1/"><div class="eyebrow">3 papers</div><h2>CS Professional — Module I</h2><p>Governance, Risk &amp; Compliance, Advanced Tax Laws, Drafting, Pleadings &amp; Appearances.</p><div class="dates">Jun 2027</div></a>
-    <a class="card" href="cs-professional-group2/"><div class="eyebrow">3 papers</div><h2>CS Professional — Module II</h2><p>Corporate Restructuring, Resolution of Corporate Disputes, Corporate Funding &amp; Listings.</p><div class="dates">Jun 2027</div></a>
-    <a class="card" href="cs-professional-both/"><div class="eyebrow">6 papers</div><h2>CS Professional — Both Modules</h2><p>All six Professional papers on one plan.</p><div class="dates">Jun 2027</div></a>
-  </div>
+<main id="top">
+  <!-- 0 · HERO -->
+  <section class="stage hero in" data-side="left" id="hero">
+    <div class="hero-in">
+      <span class="eyebrow mono"><i></i>Day-wise study roadmaps</span>
+      <h1 aria-label="Your road to rank, mapped day by day.">
+        <span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">road</span> <span class="w" style="--i:2">to</span> <span class="w" style="--i:3"><em>rank,</em></span><br>
+        <span class="w" style="--i:4">mapped</span> <span class="w" style="--i:5">day</span> <span class="w" style="--i:6">by</span> <span class="w" style="--i:7">day.</span>
+      </h1>
+      <p class="lede">Pick your exam and get a dated plan to your attempt, chapter by chapter. Tick off each card, take the quiz, and watch the road behind you light up.</p>
 
-  <footer>CA January 2027 dates as per ICAI Announcement No. 13-CA(EXAM)/JANUARY/2027 dated 23 September 2026. May and September 2027 CA Inter/Final dates are estimates — verify at icai.org. CS June 2027 dates are tentative — verify at icsi.edu.</footer>
+      <section class="picker" id="picker" aria-label="Choose your roadmap">
+        <div class="pk-head">
+          <span class="pk-title">Where are you headed?</span>
+          <div class="tabs" role="tablist" aria-label="Programme">
+            <button role="tab" data-tab="CA" aria-selected="true">CA</button>
+            <button role="tab" data-tab="CS" aria-selected="false">CS</button>
+            <button role="tab" data-tab="CMA" aria-selected="false">CMA</button>
+          </div>
+        </div>
+        <div id="pkLevelsWrap"><div class="pk-lab mono" id="pkLevelLab">Level</div><div class="pk-row" id="pkLevels"></div></div>
+        <div id="pkGroupsWrap"><div class="pk-lab mono">Papers</div><div class="pk-row" id="pkGroups"></div></div>
+        <a class="pk-result" id="pkResult" href="#" aria-live="polite"></a>
+      </section>
+    </div>
+
+    <div class="hero-art" id="heroArt" aria-hidden="true">
+      <div class="fc fc-a"><div class="k mono">Today · Day 42</div>
+        <ul><li><b>✓</b>Ratio &amp; Proportion</li><li><b>✓</b>Indices &amp; Logarithms</li><li class="o"><b></b>Quiz · 10 questions</li></ul></div>
+      <div class="fc fc-b"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26" pathLength="100"/><circle class="fg" cx="32" cy="32" r="26" pathLength="100"/></svg><div><div class="k mono">Syllabus covered</div><b>68%</b></div></div>
+      <div class="fc fc-c"><span class="dot"></span><div><b>On track</b><small class="mono">Day 42 of 180</small></div></div>
+      <div class="fc fc-d"><svg class="st" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.1 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><div><b>Rank-ready</b><small class="mono">keep the streak</small></div></div>
+    </div>
+    <div class="scrollcue mono"><i></i>Scroll to walk the road</div>
+  </section>
+
+  <!-- 1 · PLAN -->
+  <section class="stage station" id="plan" data-side="right">
+    <div class="panel">
+      <div class="kick mono reveal">01 · Map</div>
+      <h2 class="reveal d1">A plan with a <em>date</em> on it.</h2>
+      <p class="t reveal d1">Your syllabus is cut into daily cards, counted back from your attempt. No more "where do I start today?"</p>
+      <ol class="days reveal d2" aria-label="Sample plan">
+        <li class="dn" style="--k:0"><span class="mono">Day 1</span>Ratio &amp; Proportion<em>✓</em></li>
+        <li class="dn" style="--k:1"><span class="mono">Day 2</span>Indices &amp; Logarithms<em>✓</em></li>
+        <li class="dn" style="--k:2"><span class="mono">Day 3</span>Equations<em>✓</em></li>
+        <li class="td" style="--k:3"><span class="mono">Day 4</span>Linear Inequalities<em>▶</em></li>
+        <li style="--k:4"><span class="mono">Day 5</span>Time Value of Money<em></em></li>
+      </ol>
+      <div class="cap mono reveal d2">SAMPLE · CA FOUNDATION · QUANTITATIVE APTITUDE</div>
+    </div>
+  </section>
+
+  <!-- 2 · TRACK -->
+  <section class="stage station" id="track" data-side="left">
+    <div class="panel">
+      <div class="kick mono reveal">02 · Track</div>
+      <h2 class="reveal d1">Tick it off. See the road <em>light up.</em></h2>
+      <p class="t reveal d1">Every finished card moves you forward. Your progress, your streak and your next step are always one glance away.</p>
+      <div class="trk reveal d2">
+        <div class="ring"><svg viewBox="0 0 128 128"><circle class="bg" cx="64" cy="64" r="54" pathLength="100"/><circle class="fg" cx="64" cy="64" r="54" pathLength="100"/></svg><div class="pct">68<small>%</small></div></div>
+        <div>
+          <div class="heat" id="heat" aria-hidden="true"></div>
+          <div class="heat-k mono">LAST 28 DAYS · EVERY SQUARE IS A STUDY DAY</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · TEST -->
+  <section class="stage station" id="test" data-side="right">
+    <div class="panel">
+      <div class="kick mono reveal">03 · Test</div>
+      <h2 class="reveal d1">Finish a card. Face the <em>quiz.</em></h2>
+      <p class="t reveal d1">A short MCQ check after your study card tells you what stuck, before the exam does.</p>
+      <div class="quiz reveal d2">
+        <div class="qh mono">QUICK CHECK · RATIO &amp; PROPORTION</div>
+        <p>If a : b = 2 : 3 and b : c = 4 : 5, then a : b : c is…</p>
+        <ul><li>6 : 9 : 10</li><li class="ok">8 : 12 : 15</li><li>2 : 3 : 5</li></ul>
+        <div class="qf mono">CORRECT · CARD COMPLETE</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · SUMMIT -->
+  <section class="stage station summit" id="summit" data-side="center">
+    <div class="panel">
+      <div class="kick mono reveal">04 · Summit</div>
+      <h2 class="reveal d1">A rank isn't one lucky day.<br>It's a road you <em>walk daily.</em></h2>
+      <p class="t reveal d1">Choose your exam and take the first step. Day 1 starts when you do.</p>
+      <div class="row reveal d2">
+        <a class="btn btn-gold" href="#picker" data-focus-picker>Choose my roadmap →</a>
+        <a class="btn btn-ghost" href="#top">Back to the start</a>
+      </div>
+      <div class="foot mono reveal d2">RANK ROAD · ARIVUPRO ACADEMY</div>
+      <p class="dates-note reveal d2">CA January 2027 dates as per ICAI Announcement No. 13-CA(EXAM)/JANUARY/2027 dated 23 September 2026. May and September 2027 CA Inter/Final dates are estimates — verify at icai.org. CS June 2027 dates are tentative — verify at icsi.edu. CMA June 2027 dates are tentative and December 2027 / June 2028 are estimates — verify at icmai.in.</p>
+    </div>
+  </section>
 </main>
+
+<script type="module">
+/* =====================================================================
+   1) DATA + COURSE PICKER  (works before the 3D scene loads)
+   ---------------------------------------------------------------------
+   hrefs are the real roadmap folders (relative, so they work under any base path).
+   ===================================================================== */
+const ATT = {ca:'Jan · May · Sept 2027', caf:'May · Nov 2027', cma:'Jun · Dec 2027 · Jun 2028'};
+const DATA = {
+  CA:{label:'Level', levels:[
+    {name:'Foundation', groups:[{g:'All 4 papers', t:'CA Foundation', n:4, d:'Accounting, Business Laws, Quantitative Aptitude, Business Economics.', a:ATT.ca, h:'foundation/'}]},
+    {name:'Intermediate', groups:[
+      {g:'Group I', t:'CA Inter · Group I', n:3, d:'Advanced Accounting, Corporate & Other Laws, Taxation.', a:ATT.ca, h:'inter-group1/'},
+      {g:'Group II', t:'CA Inter · Group II', n:3, d:'Cost & Management Accounting, Auditing & Ethics, FM & SM.', a:ATT.ca, h:'inter-group2/'},
+      {g:'Both groups', t:'CA Inter · Both Groups', n:6, d:'All six Intermediate papers on one plan.', a:ATT.ca, h:'inter-both/'}]},
+    {name:'Final', groups:[
+      {g:'Group I', t:'CA Final · Group I', n:3, d:'Financial Reporting, Advanced FM & Economics, Auditing & Ethics.', a:ATT.caf, h:'ca-final-group1/'},
+      {g:'Group II', t:'CA Final · Group II', n:3, d:'Direct Tax Laws & International Tax, Indirect Tax Laws, Integrated Business Solutions.', a:ATT.caf, h:'ca-final-group2/'},
+      {g:'Both groups', t:'CA Final · Both Groups', n:6, d:'All six Final papers on one integrated plan, eligible for ICAI All-India Rank.', a:ATT.caf, h:'ca-final-both/'}]}
+  ], def:[1,2]},
+  CS:{label:'Level', levels:[
+    {name:'CSEET', groups:[{g:'All 4 papers', t:'CS · CSEET', n:4, d:'Business Communication, Legal Aptitude, Economic & Business Environment, Current Affairs.', a:'Feb 2027', h:'cseet/'}]},
+    {name:'Executive', groups:[
+      {g:'Module I', t:'CS Executive · Module I', n:4, d:'Jurisprudence, Company Law, Setting up of Business, Financial & Strategic Management.', a:'Jun 2027', h:'cs-executive-group1/'},
+      {g:'Module II', t:'CS Executive · Module II', n:4, d:'Corporate & Mgmt Accounting, Securities Laws, Economic, Commercial & IP Laws, Tax Laws.', a:'Jun 2027', h:'cs-executive-group2/'},
+      {g:'Both modules', t:'CS Executive · Both Modules', n:8, d:'All eight Executive papers on one plan.', a:'Jun 2027', h:'cs-executive-both/'}]},
+    {name:'Professional', groups:[
+      {g:'Module I', t:'CS Professional · Module I', n:3, d:'Governance, Risk & Compliance, Advanced Tax Laws, Drafting, Pleadings & Appearances.', a:'Jun 2027', h:'cs-professional-group1/'},
+      {g:'Module II', t:'CS Professional · Module II', n:3, d:'Corporate Restructuring, Resolution of Corporate Disputes, Corporate Funding & Listings.', a:'Jun 2027', h:'cs-professional-group2/'},
+      {g:'Both modules', t:'CS Professional · Both Modules', n:6, d:'All six Professional papers on one plan.', a:'Jun 2027', h:'cs-professional-both/'}]}
+  ], def:[1,2]},
+  CMA:{label:'Level', levels:[
+    {name:'Foundation', groups:[{g:'All 4 papers', t:'CMA Foundation', n:4, d:'Business Laws & Communication, Financial & Cost Accounting, Business Maths & Statistics, Business Economics & Management.', a:ATT.cma, h:'cma-foundation/'}]},
+    {name:'Intermediate', groups:[
+      {g:'Group I', t:'CMA Inter · Group I', n:4, d:'Business Laws & Ethics, Financial Accounting, Direct & Indirect Taxation, Cost Accounting.', a:ATT.cma, h:'cma-inter-group1/'},
+      {g:'Group II', t:'CMA Inter · Group II', n:4, d:'Operations & Strategic Management, Corporate Accounting & Auditing, Financial Management & Data Analytics, Management Accounting.', a:ATT.cma, h:'cma-inter-group2/'},
+      {g:'Both groups', t:'CMA Inter · Both Groups', n:8, d:'All eight Intermediate papers on one plan.', a:ATT.cma, h:'cma-inter-both/'}]},
+    {name:'Final', groups:[
+      {g:'Group III', t:'CMA Final · Group III', n:4, d:'Corporate & Economic Laws, Strategic Financial Management, Direct Tax & International Taxation, Strategic Cost Management.', a:ATT.cma, h:'cma-final-group3/'},
+      {g:'Group IV', t:'CMA Final · Group IV', n:4, d:'Cost & Management Audit, Corporate Financial Reporting, Indirect Tax Laws & Practice, plus your elective (20A, 20B or 20C).', a:ATT.cma, h:'cma-final-group4-spmbv/'},
+      {g:'Both groups', t:'CMA Final · Both Groups', n:8, d:'All eight Final papers on one integrated plan, with your elective.', a:ATT.cma, h:'cma-final-both-spmbv/'}]}
+  ], def:[1,2]}
+};
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const st = {tab:'CA', lv:DATA.CA.def[0], gp:DATA.CA.def[1]};
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function chips(host, items, active, onPick){
+  host.innerHTML = items.map((x,i)=>`<button type="button" class="chip" aria-pressed="${i===active}" data-i="${i}">${esc(x)}</button>`).join('');
+  $$('.chip',host).forEach(b=>b.addEventListener('click',()=>onPick(+b.dataset.i)));
+}
+function renderPicker(){
+  const prog = DATA[st.tab], res = $('#pkResult');
+  $$('.tabs button').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===st.tab)));
+  const lvW=$('#pkLevelsWrap'), gpW=$('#pkGroupsWrap');
+  if(prog.soon){
+    lvW.hidden = gpW.hidden = true;
+    res.className='pk-result soon'; res.removeAttribute('href'); res.setAttribute('aria-disabled','true');
+    res.innerHTML=`<div><h3>CMA India · coming soon</h3><p>${esc(prog.msg)}</p></div><div class="go mono">SOON</div>`;
+    return;
+  }
+  lvW.hidden=false;
+  const lv = prog.levels[st.lv];
+  chips($('#pkLevels'), prog.levels.map(l=>l.name), st.lv, i=>{ st.lv=i; st.gp=prog.levels[i].groups.length>1?prog.levels[i].groups.length-1:0; renderPicker(); });
+  gpW.hidden = lv.groups.length<2;
+  if(lv.groups.length>1) chips($('#pkGroups'), lv.groups.map(g=>g.g), st.gp, i=>{ st.gp=i; renderPicker(); });
+  const g = lv.groups[Math.min(st.gp, lv.groups.length-1)];
+  res.className='pk-result'; res.removeAttribute('aria-disabled'); res.href=g.h;
+  const meta = [g.n?`${g.n} papers`:'', g.a].filter(Boolean).join('  ·  ');
+  res.innerHTML=`<div><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p>${meta?`<div class="meta mono">${esc(meta)}</div>`:''}</div><div class="go" aria-hidden="true">→</div>`;
+}
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  st.tab=b.dataset.tab; const p=DATA[st.tab]; if(!p.soon){ st.lv=p.def[0]; st.gp=p.def[1]; } renderPicker();
+}));
+renderPicker();
+$$('[data-focus-picker]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault(); scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>{ const c=$('#pkLevels .chip[aria-pressed=true]')||$('.tabs button[aria-selected=true]'); c&&c.focus({preventScroll:true}); },650);
+}));
+
+/* heat strip (28 days) */
+(function(){
+  const h=$('#heat'); if(!h) return;
+  const pattern='ffxfff2ffxfffffxf2ffffxffff2t'.split('');
+  const cls={f:'f',x:'',2:'f2',t:'t'};
+  h.innerHTML = Array.from({length:28},(_,i)=>`<i class="${cls[pattern[i]]||''}" style="--k:${i}"></i>`).join('');
+})();
+
+/* =====================================================================
+   2) SCROLL UI: reveal, rail, shared state for the 3D scene
+   ===================================================================== */
+const S = {mx:0,my:0,side:'left',idx:0};
+const stages = $$('.stage');
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); }),{threshold:.3});
+stages.forEach(s=>io.observe(s));
+requestAnimationFrame(()=>$('#heroArt')?.classList.add('on'));
+
+const railBtns = $$('.rail button');
+railBtns.forEach(b=>b.addEventListener('click',()=>{ stages[+b.dataset.go].scrollIntoView({behavior:'smooth',block:'start'}); }));
+let ticking=false;
+function onScroll(){
+  if(ticking) return; ticking=true;
+  requestAnimationFrame(()=>{
+    ticking=false;
+    const mid = innerHeight*0.5; let best=0, bd=1e9;
+    stages.forEach((s,i)=>{ const r=s.getBoundingClientRect(); const d=Math.abs((r.top+r.bottom)/2-mid); if(d<bd){bd=d;best=i;} });
+    document.body.classList.toggle('scrolled',scrollY>40);
+    S.idx=best; S.side=stages[best].dataset.side||'left';
+    railBtns.forEach((b,i)=>b.classList.toggle('on',i===best));
+  });
+}
+addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
+addEventListener('pointermove',e=>{ S.mx=(e.clientX/innerWidth-.5)*2; S.my=(e.clientY/innerHeight-.5)*2; },{passive:true});
+
+/* =====================================================================
+   3) THREE.JS SCENE (lazy, light: ~10 draw calls, no post-processing)
+   ===================================================================== */
+const idle = window.requestIdleCallback || (f=>setTimeout(f,80));
+if (document.readyState==='complete') idle(start3D); else addEventListener('load',()=>idle(start3D),{once:true});
+
+async function start3D(){
+  const root=document.documentElement;
+  let THREE;
+  try{ THREE = await import('three'); }catch(err){ console.warn('three.js failed to load',err); root.classList.add('no-gl'); return; }
+  const canvas=$('#gl'); let renderer;
+  try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'}); }
+  catch(err){ console.warn('WebGL unavailable',err); root.classList.add('no-gl'); return; }
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DPR_MAX = Math.min(devicePixelRatio||1, 1.5);
+  let dpr = DPR_MAX; renderer.setPixelRatio(dpr); renderer.setClearColor(0x000000,0);
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.Fog(0x0b4a3b,70,360);
+  const camera=new THREE.PerspectiveCamera(56,1,0.5,900);
+
+  /* ---- world functions (twin of the GLSL below) ---- */
+  const pathX=z=>14*Math.sin(z*0.011)+7*Math.sin(z*0.027+1.3);
+  const ramp=(z,a,b)=>Math.min(1,Math.max(0,(z-a)/(b-a)));
+  const gH=z=>{let t=ramp(z,-210,-372); t=t*t*(3-2*t); return 48*t;};
+  const clamp01=x=>Math.min(1,Math.max(0,x));
+  const sstep=(a,b,x)=>{const t=clamp01((x-a)/(b-a)); return t*t*(3-2*t);};
+  const SUM={x:pathX(-372),y:gH(-372),z:-372};
+  const COMMON=`
+    float pathX(float z){ return 14.0*sin(z*0.011)+7.0*sin(z*0.027+1.3); }
+    float ramp(float z,float a,float b){ return clamp((z-a)/(b-a),0.0,1.0); }
+    float gH(float z){ float t=ramp(z,-210.0,-372.0); t=t*t*(3.0-2.0*t); return 48.0*t; }`;
+
+  /* ---- terrain: topographic contour map ---- */
+  const tg=new THREE.PlaneGeometry(420,440,168,200); tg.rotateX(-Math.PI/2); tg.translate(0,0,-205);
+  const terrain=new THREE.Mesh(tg,new THREE.ShaderMaterial({
+    transparent:true,depthWrite:true,
+    vertexShader:COMMON+`
+      varying float vH; varying vec3 vW; varying float vDist;
+      float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+      float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);
+        return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y); }
+      float fbm(vec2 p){ float a=0.5,s=0.0; for(int i=0;i<4;i++){ s+=a*vn(p); p*=2.03; a*=0.5; } return s; }
+      void main(){
+        vec3 p=position;
+        float d=abs(p.x-pathX(p.z));
+        float valley=smoothstep(5.0,34.0,d);
+        float side=smoothstep(16.0,95.0,d);
+        float n=fbm(p.xz*0.035);
+        float rg=1.0-abs(2.0*fbm(p.xz*0.021+7.3)-1.0);
+        float calm=1.0-ramp(p.z,-230.0,-350.0)*0.85;
+        float h=gH(p.z)*(0.22+0.78*exp(-d*d/4600.0))+valley*n*7.0+side*(10.0+26.0*rg*rg)*calm;
+        h=mix(h,6.0+10.0*n,ramp(p.z,-376.0,-408.0));
+        p.y=h; vH=h; vW=p;
+        vec4 mv=modelViewMatrix*vec4(p,1.0); vDist=length(mv.xyz);
+        gl_Position=projectionMatrix*mv;
+      }`,
+    fragmentShader:`
+      varying float vH; varying vec3 vW; varying float vDist;
+      void main(){
+        float c=vH*0.5+0.27, fw=max(fwidth(c),1e-4);
+        float l1=1.0-min(abs(fract(c-0.5)-0.5)/(fw*1.3),1.0);
+        float c5=vH*0.1+0.31, fw5=max(fwidth(c5),1e-4);
+        float l5=1.0-min(abs(fract(c5-0.5)-0.5)/(fw5*1.5),1.0);
+        vec2 gp=vW.xz/24.0, gf=max(fwidth(gp),vec2(1e-4));
+        vec2 gl=1.0-min(abs(fract(gp-0.5)-0.5)/(gf*1.2),vec2(1.0));
+        float grid=max(gl.x,gl.y);
+        float hk=clamp(vH/48.0,0.0,1.0);
+        float alias=1.0-smoothstep(0.35,0.9,fw);
+        vec3 base=mix(vec3(0.020,0.060,0.052),vec3(0.012,0.173,0.180),hk);
+        vec3 lc=mix(vec3(0.36,0.88,0.64),vec3(1.0,0.80,0.36),smoothstep(0.5,1.0,hk));
+        float a=(l1*0.30+l5*0.62+grid*0.07)*alias;
+        vec3 col=mix(base,lc,clamp(a,0.0,1.0));
+        float fog=smoothstep(170.0,520.0,vDist);
+        float edge=1.0-smoothstep(130.0,205.0,abs(vW.x));
+        gl_FragColor=vec4(col,(1.0-fog*0.92)*edge);
+      }`
+  }));
+  terrain.frustumCulled=false; scene.add(terrain);
+
+  /* ---- road ribbon (+ soft glow) ---- */
+  function ribbon(width,seg,yOff){
+    const pos=[],uv=[],idx=[], z0=22, z1=-372;
+    for(let i=0;i<=seg;i++){
+      const z=z0+(z1-z0)*i/seg, k=(pathX(z+0.5)-pathX(z-0.5)), n=Math.sqrt(1+k*k);
+      const rx=1/n, rz=-k/n, cx=pathX(z), y=gH(z)+yOff, hw=width/2;
+      pos.push(cx-rx*hw,y,z-rz*hw, cx+rx*hw,y,z+rz*hw);
+      uv.push(0,z,1,z);
+      if(i<seg){const a=i*2; idx.push(a,a+1,a+2,a+1,a+3,a+2);}
+    }
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    g.setIndex(idx); return g;
+  }
+  const roadVS=`varying vec2 vUv; varying float vZ; varying float vDist;
+    void main(){ vUv=uv; vZ=position.z; vec4 mv=modelViewMatrix*vec4(position,1.0); vDist=length(mv.xyz); gl_Position=projectionMatrix*mv; }`;
+  const uTime={value:0}, uOrb={value:30};
+  const road=new THREE.Mesh(ribbon(7,320,0.12),new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,
+    uniforms:{uTime,uOrb},vertexShader:roadVS,
+    fragmentShader:`
+      uniform float uTime,uOrb; varying vec2 vUv; varying float vZ; varying float vDist;
+      void main(){
+        float e=abs(vUv.x-0.5)*2.0;
+        float done=smoothstep(uOrb-2.0,uOrb+2.0,vZ);
+        float edge=smoothstep(0.84,0.90,e)*(1.0-smoothstep(0.95,1.0,e));
+        float dash=step(0.5,fract((vZ-uTime*3.0)*0.10))*(1.0-smoothstep(0.010,0.026,abs(vUv.x-0.5)));
+        float cv=fract(vZ*0.045+e*0.9-uTime*0.45);
+        float chev=smoothstep(0.0,0.05,cv)*(1.0-smoothstep(0.05,0.12,cv))*(1.0-smoothstep(0.55,0.8,e))*0.5;
+        vec3 col=mix(vec3(0.015,0.075,0.075),vec3(0.03,0.20,0.15),done);
+        col=mix(col,mix(vec3(0.18,0.62,0.40),vec3(0.62,1.0,0.80),done),edge);
+        col+=vec3(0.30,0.95,0.70)*chev*(0.25+0.5*done);
+        col=mix(col,mix(vec3(0.85,0.82,0.70),vec3(1.0,0.87,0.42),done),dash*0.95);
+        float fog=smoothstep(140.0,470.0,vDist);
+        gl_FragColor=vec4(col,0.97-fog*0.9);
+      }`
+  }));
+  road.renderOrder=2; road.frustumCulled=false; scene.add(road);
+  const glow=new THREE.Mesh(ribbon(19,160,0.08),new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    uniforms:{uOrb},vertexShader:roadVS,
+    fragmentShader:`
+      uniform float uOrb; varying vec2 vUv; varying float vZ; varying float vDist;
+      void main(){
+        float e=abs(vUv.x-0.5)*2.0, done=smoothstep(uOrb-2.0,uOrb+2.0,vZ);
+        float g=pow(1.0-e,2.2);
+        vec3 col=mix(vec3(0.16,0.55,0.35),vec3(0.55,1.0,0.75),done)*g*(0.16+0.34*done);
+        gl_FragColor=vec4(col*(1.0-smoothstep(140.0,420.0,vDist)),1.0);
+      }`
+  }));
+  glow.renderOrder=1; glow.frustumCulled=false; scene.add(glow);
+
+  /* ---- glow sprite helper (billboard, additive) ---- */
+  function glowQuad(size,r,g,b,alpha,pow){
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShaderMaterial({
+      transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+      uniforms:{uC:{value:new THREE.Vector3(r,g,b)},uA:{value:alpha},uP:{value:pow}},
+      vertexShader:`varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+      fragmentShader:`uniform vec3 uC; uniform float uA,uP; varying vec2 vUv;
+        void main(){ float r=length(vUv-0.5)*2.0; float a=pow(max(1.0-r,0.0),uP)*uA; gl_FragColor=vec4(uC,a); }`
+    }));
+    m.frustumCulled=false; return m;
+  }
+
+  /* ---- you (orb) ---- */
+  const orb=new THREE.Group();
+  orb.add(new THREE.Mesh(new THREE.SphereGeometry(0.34,16,12),new THREE.MeshBasicMaterial({color:0xFEDE6D})));
+  const orbGlow=glowQuad(6,1.0,0.78,0.30,0.9,2.0); orb.add(orbGlow); scene.add(orb);
+
+  /* ---- checkpoint rings ---- */
+  const RZ=[-70,-155,-240];
+  const rings=RZ.map(z=>{
+    const grp=new THREE.Group();
+    const tm=new THREE.MeshBasicMaterial({color:0x9FFFCB});
+    grp.add(new THREE.Mesh(new THREE.TorusGeometry(6.2,0.12,10,72),tm));
+    const dm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+      uniforms:{uC:{value:new THREE.Color(0.3,1.0,0.7)}},
+      vertexShader:`varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+      fragmentShader:`uniform vec3 uC; varying vec2 vUv; void main(){ float r=length(vUv-0.5)*2.0; float a=0.035+0.20*smoothstep(0.55,1.0,r); gl_FragColor=vec4(uC,a*(1.0-step(1.0,r))); }`});
+    const disc=new THREE.Mesh(new THREE.CircleGeometry(6.1,40),dm); grp.add(disc);
+    const k=pathX(z+0.5)-pathX(z-0.5);
+    grp.position.set(pathX(z),gH(z)+4.4,z); grp.rotation.y=Math.atan2(k,1);
+    scene.add(grp); return {grp,tm,dm,z};
+  });
+  const MINT=new THREE.Color(0x9FFFCB), GOLD=new THREE.Color(0xFEDE6D), DMINT=new THREE.Color(0.3,1.0,0.7), DGOLD=new THREE.Color(1.0,0.8,0.3);
+
+  /* ---- summit: beacon, flag, crown ---- */
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(0.2,1.8,110,20,1,true),new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{uTime},
+    vertexShader:`varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader:`uniform float uTime; varying vec2 vUv; void main(){ float a=pow(1.0-vUv.y,1.5)*(0.42+0.08*sin(uTime*2.0)); gl_FragColor=vec4(mix(vec3(1.0,0.80,0.35),vec3(0.55,1.0,0.8),vUv.y),a); }`}));
+  beam.position.set(SUM.x,SUM.y+55,SUM.z); scene.add(beam);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,10,6),new THREE.MeshBasicMaterial({color:0xF9EDD7}));
+  pole.position.set(SUM.x,SUM.y+5,SUM.z); scene.add(pole);
+  const flag=new THREE.Mesh(new THREE.PlaneGeometry(4.4,2.6,12,1),new THREE.ShaderMaterial({
+    side:THREE.DoubleSide,uniforms:{uTime},
+    vertexShader:`uniform float uTime; varying float vX; void main(){ vec3 p=position; float w=(p.x+2.2)/4.4; p.y+=sin(p.x*2.0-uTime*4.0)*0.18*w; p.z+=sin(p.x*1.6-uTime*3.0)*0.22*w; vX=w; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0); }`,
+    fragmentShader:`varying float vX; void main(){ gl_FragColor=vec4(mix(vec3(1.0,0.87,0.42),vec3(0.9,0.57,0.02),vX),1.0); }`}));
+  flag.position.set(SUM.x+2.2,SUM.y+8.6,SUM.z); scene.add(flag);
+  const crown=new THREE.Mesh(new THREE.OctahedronGeometry(1,0),new THREE.MeshBasicMaterial({color:0xFEDE6D}));
+  crown.scale.set(1.5,2.6,1.5); crown.position.set(SUM.x,SUM.y+16,SUM.z); scene.add(crown);
+  const crownEdges=new THREE.LineSegments(new THREE.EdgesGeometry(crown.geometry),new THREE.LineBasicMaterial({color:0x8a4b00})); crown.add(crownEdges);
+  const halo=glowQuad(260,1.0,0.66,0.2,0.42,1.7); halo.position.set(SUM.x,SUM.y+22,SUM.z-30); scene.add(halo);
+  const crownGlow=glowQuad(26,1.0,0.85,0.4,0.55,2.4); crownGlow.position.copy(crown.position); scene.add(crownGlow);
+
+  /* ---- floating crystals (instanced) ---- */
+  scene.add(new THREE.AmbientLight(0xa8f0d8,1.0));
+  const sun=new THREE.DirectionalLight(0xffe0a8,2.6); sun.position.set(40,70,-120); scene.add(sun);
+  const NC=44, cr=new THREE.InstancedMesh(new THREE.OctahedronGeometry(1,0),new THREE.MeshLambertMaterial({flatShading:true}),NC);
+  const cd=[]; const pal=[0x9FFFCB,0xB1DC67,0x7AE582,0xFEDE6D,0xE59101,0xD7F4EA];
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  for(let i=0;i<NC;i++){
+    const z=rnd(10,-345), s=Math.random()<.5?-1:1, off=s*rnd(8,24);
+    cd.push({x:pathX(z)+off,y:gH(z)+rnd(2,15),z,sc:rnd(.3,.95),sp:rnd(.4,1.1),ph:rnd(0,6.28),rx:rnd(.2,.8),ry:rnd(.2,.8)});
+    cr.setColorAt(i,new THREE.Color(pal[i%pal.length]));
+  }
+  cr.instanceMatrix.setUsage(THREE.DynamicDrawUsage); cr.frustumCulled=false; scene.add(cr);
+
+  /* ---- floating study cards (instanced planes, canvas texture) ---- */
+  const cv=document.createElement('canvas'); cv.width=512; cv.height=340; const cx=cv.getContext('2d');
+  (function(){
+    const rr=(x,y,w,h,r)=>{cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();};
+    rr(6,6,500,328,34); cx.fillStyle='rgba(4,36,36,0.94)'; cx.fill(); cx.lineWidth=4; cx.strokeStyle='rgba(159,255,203,0.7)'; cx.stroke();
+    cx.fillStyle='rgba(159,255,203,0.9)'; rr(40,36,150,16,8); cx.fill();
+    for(let i=0;i<3;i++){
+      const y=96+i*70; cx.beginPath(); cx.arc(64,y+14,18,0,6.283);
+      if(i<2){cx.fillStyle='#9FFFCB';cx.fill(); cx.strokeStyle='#021a1c';cx.lineWidth=5;cx.beginPath();cx.moveTo(55,y+14);cx.lineTo(62,y+22);cx.lineTo(75,y+6);cx.stroke();}
+      else{cx.strokeStyle='rgba(255,255,255,0.4)';cx.lineWidth=4;cx.stroke();}
+      cx.fillStyle=i<2?'rgba(255,255,255,0.85)':'rgba(255,255,255,0.35)'; rr(100,y+4,[300,250,330][i],20,10); cx.fill();
+    }
+    cx.fillStyle='rgba(255,255,255,0.1)'; rr(40,304,432,10,5); cx.fill(); cx.fillStyle='#FEDE6D'; rr(40,304,290,10,5); cx.fill();
+  })();
+  const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=4;
+  const NK=14, cards=new THREE.InstancedMesh(new THREE.PlaneGeometry(3.0,2.0),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide}),NK);
+  const kd=[]; const tint=[0xffffff,0xd8fff0,0xfff2c8];
+  for(let i=0;i<NK;i++){
+    const z=12-i*(350/NK)-rnd(0,10), s=i%2?-1:1, off=s*rnd(9,22);
+    kd.push({x:pathX(z)+off,y:gH(z)+rnd(4,11),z,ph:rnd(0,6.28),s,sc:rnd(.9,1.5)});
+    cards.setColorAt(i,new THREE.Color(tint[i%3]));
+  }
+  cards.instanceMatrix.setUsage(THREE.DynamicDrawUsage); cards.frustumCulled=false; cards.renderOrder=3; scene.add(cards);
+
+  /* ---- stars + drifting light motes (Points) ---- */
+  const ptVS=(extra,body)=>`uniform float uTime,uScale; varying float vA; varying vec3 vC; ${extra} void main(){ ${body} }`;
+  const NS=650, sp=new Float32Array(NS*3), ss=new Float32Array(NS), sph=new Float32Array(NS);
+  for(let i=0;i<NS;i++){
+    const u=Math.random()*6.283, v=Math.pow(Math.random(),.7)*0.96+0.04, r=Math.sqrt(1-v*v)*700;
+    sp.set([Math.cos(u)*r,v*700,Math.sin(u)*r],i*3); ss[i]=rnd(1.2,3.0); sph[i]=Math.random();
+  }
+  const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.BufferAttribute(sp,3)); sg.setAttribute('aS',new THREE.BufferAttribute(ss,1)); sg.setAttribute('aP',new THREE.BufferAttribute(sph,1));
+  const uScale={value:dpr};
+  const stars=new THREE.Points(sg,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uTime,uScale},
+    vertexShader:ptVS('attribute float aS,aP;',`vec4 mv=modelViewMatrix*vec4(position,1.0); gl_Position=projectionMatrix*mv; gl_PointSize=aS*uScale; vA=(0.5+0.5*sin(uTime*(0.7+aP)+aP*40.0))*smoothstep(0.02,0.3,position.y/700.0); vC=vec3(0.8,1.0,0.92);`),
+    fragmentShader:`varying float vA; varying vec3 vC; void main(){ float r=length(gl_PointCoord-0.5)*2.0; gl_FragColor=vec4(vC,smoothstep(1.0,0.0,r)*vA); }`}));
+  stars.frustumCulled=false; stars.renderOrder=-1; scene.add(stars);
+
+  const NM=520, mp=new Float32Array(NM*3), md=new Float32Array(NM*4);
+  for(let i=0;i<NM;i++){
+    const z=rnd(24,-350), off=rnd(-34,34);
+    mp.set([pathX(z)+off,gH(z)+rnd(.5,16),z],i*3); md.set([Math.random(),rnd(.6,1.6),rnd(.8,2.2),rnd(.4,1.8)],i*4);
+  }
+  const mg=new THREE.BufferGeometry(); mg.setAttribute('position',new THREE.BufferAttribute(mp,3)); mg.setAttribute('aD',new THREE.BufferAttribute(md,4));
+  const motes=new THREE.Points(mg,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uTime,uScale},
+    vertexShader:ptVS('attribute vec4 aD;',`vec3 p=position; float cyc=fract(aD.x+uTime*aD.y*0.02); p.y+=cyc*9.0; p.x+=sin(uTime*0.4+aD.x*30.0)*aD.w; p.z+=cos(uTime*0.33+aD.x*20.0)*aD.w; vec4 mv=modelViewMatrix*vec4(p,1.0); gl_Position=projectionMatrix*mv; gl_PointSize=aD.z*uScale*(46.0/-mv.z); vA=sin(cyc*3.14159)*(1.0-smoothstep(110.0,300.0,-mv.z)); vC=aD.x>0.82?vec3(1.0,0.86,0.42):(aD.x>0.5?vec3(0.72,0.92,0.42):vec3(0.62,1.0,0.8));`),
+    fragmentShader:`varying float vA; varying vec3 vC; void main(){ float r=length(gl_PointCoord-0.5)*2.0; gl_FragColor=vec4(vC,pow(max(1.0-r,0.0),1.6)*vA); }`}));
+  motes.frustumCulled=false; scene.add(motes);
+
+  /* ---- DOM labels projected from 3D ---- */
+  const gates=$$('.gate'), v3=new THREE.Vector3();
+  function place(el,x,y,z,showNear,showFar){
+    v3.set(x,y,z); const d=camera.position.distanceTo(v3); v3.project(camera);
+    const behind=v3.z>1; let o=behind?0:(sstep(showNear,showNear*2.2,d)*(1-sstep(showFar*.75,showFar,d)));
+    const px=(v3.x*.5+.5)*innerWidth, py=(-v3.y*.5+.5)*innerHeight;
+    el.classList.toggle('c',d>115&&!el.classList.contains('sum')); el.style.opacity=o.toFixed(3); el.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0)`;
+  }
+
+  /* ---- sizing ---- */
+  let W=1,H=1, offX=0;
+  function resize(){
+    W=innerWidth; H=innerHeight; renderer.setSize(W,H,false);
+    camera.aspect=W/H; camera.setViewOffset(W,H,offX,0,W,H); camera.updateProjectionMatrix();
+  }
+  addEventListener('resize',resize); resize();
+
+  /* ---- frame ---- */
+  const dummy=new THREE.Object3D(), look=new THREE.Vector3();
+  let spr=0, orbZ=-12, last=performance.now(), avg=0.016, frames=0, running=true, raf=0;
+  const heroArt=$('#heroArt');
+  function update(dt,t){
+    const maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    const target=clamp01(scrollY/maxS);
+    spr = reduce ? target : spr+(target-spr)*(1-Math.exp(-dt*4.2));
+    const cz=12-spr*330, wide=W>820;
+    const sx=S.smx=(S.smx||0)+((S.mx)-(S.smx||0))*Math.min(1,dt*3), sy=S.smy=(S.smy||0)+((S.my)-(S.smy||0))*Math.min(1,dt*3);
+    camera.position.set(pathX(cz)*0.92+sx*1.5, gH(cz)+3.0+Math.sin(t*0.9)*0.07-sy*0.4, cz);
+    const lz=cz-30, rise=sstep(0.80,1.0,spr);
+    const ay=gH(lz)+1.8;
+    look.set(pathX(lz)*0.92+(SUM.x-pathX(lz)*0.92)*rise, ay+(SUM.y+4-ay)*rise, lz+(SUM.z-lz)*rise); camera.lookAt(look);
+    camera.rotateY(-sx*0.05); camera.rotateX(-sy*0.03);
+
+    const wantOff = wide ? (S.side==='left'?-0.15:S.side==='right'?0.15:0)*W : 0;
+    offX += (wantOff-offX)*(1-Math.exp(-dt*3));
+    camera.setViewOffset(W,H,offX,0,W,H);
+
+    uTime.value=t;
+    orbZ += ((cz-24)-orbZ)*(1-Math.exp(-dt*3)); uOrb.value=orbZ;
+    orb.position.set(pathX(orbZ),gH(orbZ)+1.0+Math.sin(t*2)*0.14,orbZ);
+    orbGlow.quaternion.copy(camera.quaternion);
+    for(const r of rings){
+      const passed=cz<r.z+4; const c=passed?GOLD:MINT;
+      r.tm.color.lerp(c,Math.min(1,dt*4)); r.dm.uniforms.uC.value.lerp(passed?DGOLD:DMINT,Math.min(1,dt*4));
+      const s=1+0.015*Math.sin(t*2+r.z); r.grp.scale.set(s,s,1);
+    }
+    beam.rotation.y=t*0.2; flag.visible=true; crown.rotation.y=t*0.9; crown.position.y=SUM.y+16+Math.sin(t*1.3)*0.5; crownGlow.position.y=crown.position.y;
+    halo.quaternion.copy(camera.quaternion); crownGlow.quaternion.copy(camera.quaternion);
+    stars.position.copy(camera.position);
+
+    for(let i=0;i<NC;i++){const c=cd[i]; dummy.position.set(c.x,c.y+Math.sin(t*c.sp+c.ph)*0.7,c.z); dummy.rotation.set(t*c.rx+c.ph,t*c.ry,0); dummy.scale.setScalar(c.sc); dummy.updateMatrix(); cr.setMatrixAt(i,dummy.matrix);}
+    cr.instanceMatrix.needsUpdate=true;
+    for(let i=0;i<NK;i++){const c=kd[i]; dummy.position.set(c.x,c.y+Math.sin(t*.8+c.ph)*0.5,c.z); dummy.rotation.set(0,Math.atan2(pathX(c.z)-c.x,6)*0.9+c.s*0.5+Math.sin(t*.4+c.ph)*0.18,Math.sin(t*.6+c.ph)*0.07); dummy.scale.setScalar(c.sc); dummy.updateMatrix(); cards.setMatrixAt(i,dummy.matrix);}
+    cards.instanceMatrix.needsUpdate=true;
+
+    place(gates[0],rings[0].grp.position.x,rings[0].grp.position.y+7.2,rings[0].z,10,330);
+    place(gates[1],rings[1].grp.position.x,rings[1].grp.position.y+7.2,rings[1].z,10,330);
+    place(gates[2],rings[2].grp.position.x,rings[2].grp.position.y+7.2,rings[2].z,10,330);
+    place(gates[3],SUM.x,SUM.y+30,SUM.z,12,520);
+
+    if(heroArt && scrollY<innerHeight*1.2 && !reduce){ heroArt.style.setProperty('--px',sx.toFixed(3)); heroArt.style.setProperty('--py',sy.toFixed(3)); }
+  }
+  function frame(now){
+    if(!running) return; raf=requestAnimationFrame(frame);
+    const dt=Math.min((now-last)/1000,0.05); last=now;
+    update(dt,reduce?3:now/1000); renderer.render(scene,camera);
+    avg=avg*0.95+dt*0.05; frames++;
+    if(frames>90 && frames%90===0){            /* adaptive resolution */
+      if(avg>0.028 && dpr>1){ dpr=1; renderer.setPixelRatio(dpr); uScale.value=dpr; resize(); }
+      else if(avg>0.040 && dpr>0.75){ dpr=0.75; renderer.setPixelRatio(dpr); uScale.value=dpr; resize(); }
+    }
+  }
+  if(reduce){
+    let pend=false; const rq=()=>{ if(pend) return; pend=true; requestAnimationFrame(()=>{pend=false; update(1,3); renderer.render(scene,camera);}); };
+    addEventListener('scroll',rq,{passive:true}); addEventListener('resize',rq); rq();
+  }else{
+    raf=requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden){running=false;cancelAnimationFrame(raf);} else if(!running){running=true;last=performance.now();raf=requestAnimationFrame(frame);} });
+  }
+  root.classList.add('gl-ready');
+  if(location.hash.includes('debug')) window.__rr={renderer,scene,camera,update,THREE};
+}
+</script>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const LEAD_KEY = "arivupro-rankroad-lead";
@@ -178,14 +917,14 @@ const ACC = (() => {
   const IN_APP = typeof CFG !== "undefined";
   const COURSE = IN_APP ? CFG.id : null;
   const ASSETS = IN_APP ? "../assets/" : "assets/";
-  const FOLDER = {foundation: "foundation/", g1: "inter-group1/", g2: "inter-group2/", both: "inter-both/", cfg1: "ca-final-group1/", cfg2: "ca-final-group2/", cfboth: "ca-final-both/", cseet: "cseet/", csg1: "cs-executive-group1/", csg2: "cs-executive-group2/", csboth: "cs-executive-both/", cspg1: "cs-professional-group1/", cspg2: "cs-professional-group2/", cspboth: "cs-professional-both/"};
-  const COURSE_NAME = {foundation: "CA Foundation", g1: "CA Inter Group I", g2: "CA Inter Group II", both: "CA Inter Both Groups", cfg1: "CA Final Group I", cfg2: "CA Final Group II", cfboth: "CA Final Both Groups", cseet: "CS CSEET", csg1: "CS Executive Module I", csg2: "CS Executive Module II", csboth: "CS Executive Both Modules", cspg1: "CS Professional Module I", cspg2: "CS Professional Module II", cspboth: "CS Professional Both Modules"};
+  const FOLDER = {foundation: "foundation/", g1: "inter-group1/", g2: "inter-group2/", both: "inter-both/", cfg1: "ca-final-group1/", cfg2: "ca-final-group2/", cfboth: "ca-final-both/", cseet: "cseet/", csg1: "cs-executive-group1/", csg2: "cs-executive-group2/", csboth: "cs-executive-both/", cspg1: "cs-professional-group1/", cspg2: "cs-professional-group2/", cspboth: "cs-professional-both/", "cma-foundation": "cma-foundation/", "cma-inter-g1": "cma-inter-group1/", "cma-inter-g2": "cma-inter-group2/", "cma-inter-both": "cma-inter-both/", "cma-final-g3": "cma-final-group3/", "cma-final-g4-spmbv": "cma-final-group4-spmbv/", "cma-final-both-spmbv": "cma-final-both-spmbv/", "cma-final-g4-rmbi": "cma-final-group4-rmbi/", "cma-final-both-rmbi": "cma-final-both-rmbi/", "cma-final-g4-ents": "cma-final-group4-ents/", "cma-final-both-ents": "cma-final-both-ents/"};
+  const COURSE_NAME = {foundation: "CA Foundation", g1: "CA Inter Group I", g2: "CA Inter Group II", both: "CA Inter Both Groups", cfg1: "CA Final Group I", cfg2: "CA Final Group II", cfboth: "CA Final Both Groups", cseet: "CS CSEET", csg1: "CS Executive Module I", csg2: "CS Executive Module II", csboth: "CS Executive Both Modules", cspg1: "CS Professional Module I", cspg2: "CS Professional Module II", cspboth: "CS Professional Both Modules", "cma-foundation": "CMA Foundation", "cma-inter-g1": "CMA Inter Group I", "cma-inter-g2": "CMA Inter Group II", "cma-inter-both": "CMA Inter Both Groups", "cma-final-g3": "CMA Final Group III", "cma-final-g4-spmbv": "CMA Final Group IV · SPMBV", "cma-final-both-spmbv": "CMA Final Both Groups · SPMBV", "cma-final-g4-rmbi": "CMA Final Group IV · RMBI", "cma-final-both-rmbi": "CMA Final Both Groups · RMBI", "cma-final-g4-ents": "CMA Final Group IV · ENTS", "cma-final-both-ents": "CMA Final Both Groups · ENTS"};
   const SB_URL = "https://kwrtajyhifvlasqierkf.supabase.co";
   const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3cnRhanloaWZ2bGFzcWllcmtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyNDAzMTgsImV4cCI6MjEwNTgxNjMxOH0.-JGBHqcLVLDv2XG70E16a0P3G9s7cZQJwEeoFjsopmw";
   const SB_SESSION = "sb-kwrtajyhifvlasqierkf-auth-token";
   const LIB_SB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js";
   const LIB_PHONE = "https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.14/bundle/libphonenumber-min.js";
-  const COURSES = ["foundation", "g1", "g2", "both", "cfg1", "cfg2", "cfboth", "cseet", "csg1", "csg2", "csboth", "cspg1", "cspg2", "cspboth"];
+  const COURSES = ["foundation", "g1", "g2", "both", "cfg1", "cfg2", "cfboth", "cseet", "csg1", "csg2", "csboth", "cspg1", "cspg2", "cspboth", "cma-foundation", "cma-inter-g1", "cma-inter-g2", "cma-inter-both", "cma-final-g3", "cma-final-g4-spmbv", "cma-final-both-spmbv", "cma-final-g4-rmbi", "cma-final-both-rmbi", "cma-final-g4-ents", "cma-final-both-ents"];
   const keyOf = c => "arivupro-rankroad-" + c + "-jan27-v2";
   const oldKeyOf = c => c === "foundation" ? "arivupro-rankroad-jan27-v1" : "arivupro-rankroad-" + c + "-jan27-v1";
   const metaKey = c => keyOf(c) + "-sync";
@@ -367,7 +1106,7 @@ const ACC = (() => {
     toast(msg || "Welcome back" + first + " — your progress is here.", 4000);
     if (typeof sendProgress === "function") sendProgress(false);
   }
-  function scrollToCourses() { const g = document.getElementById("courses"); if (g) g.scrollIntoView({behavior: "smooth", block: "start"}); }
+  function scrollToCourses() { const g = document.getElementById("picker"); if (g) g.scrollIntoView({behavior: "smooth", block: "start"}); }
   async function logout(force) {
     if (!force) {
       await syncDirty();
