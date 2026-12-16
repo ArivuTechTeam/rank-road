@@ -5,1645 +5,284 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rank Road | Your day-by-day roadmap to rank | ArivuPro</title>
-<meta name="description" content="Pick your exam and get a day-by-day study roadmap to your attempt date. CA, CS and more, from ArivuPro Academy.">
+<meta name="description" content="Pick your exam and get a day-by-day study roadmap to your attempt date. CA and CS, from ArivuPro Academy.">
 <meta name="theme-color" content="#0A1411">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23032C2E'/%3E%3Cpath d='M13 35 L18.5 14 H21.5 L27 35Z' fill='%232E8857'/%3E%3Ccircle cx='20' cy='9' r='3.2' fill='%23FEDE6D'/%3E%3C/svg%3E">
+<link rel="icon" href="https://arivupro.com/favicon.ico">
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/files/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/manrope/files/manrope-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/manrope/files/manrope-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Manrope";font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/manrope/files/manrope-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
 
 :root{
-  --ink:#F2F9F6; --mut:rgba(242,249,246,.7); --dim:rgba(242,249,246,.45);
-  --green:#2E8857; --mint:#9FFFCB; --lime:#B1DC67; --leaf:#7AE582; --amber:#E59101; --gold:#FEDE6D;
-  --card:rgba(3,44,46,.86); --line:rgba(159,255,203,.2);
+  --ink:#F2F9F6; --mut:rgba(242,249,246,.65); --dim:rgba(242,249,246,.4);
+  --mint:#9FFFCB; --lime:#B1DC67; --leaf:#7AE582; --gold:#FEDE6D; --amber:#E59101;
+  --card:rgba(3,44,46,.82); --line:rgba(159,255,203,.18);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:#0A1411;color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-weight:500}
-button{font-family:inherit}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Manrope",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background:#0A1411;
+  color:var(--ink);
+  overflow-x:hidden;
+  min-height:100vh;
+}
 
-/* ---------- background layers ---------- */
-#sky{position:fixed;inset:0;z-index:0;
+/* background */
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:0;
   background:
-    radial-gradient(70% 45% at 64% 58%,rgba(229,145,1,.30) 0%,rgba(229,145,1,.08) 45%,transparent 70%),
-    radial-gradient(120% 60% at 50% 100%,rgba(46,136,87,.40) 0%,transparent 60%),
-    linear-gradient(180deg,#0A1411 0%,#121C18 38%,#032C2E 68%,#0b4a3b 100%)}
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:none}
-#fallback{position:fixed;inset:0;z-index:1;display:none;pointer-events:none}
-.no-gl #fallback{display:block}
-.no-gl #gl{display:none}
+    radial-gradient(70% 50% at 60% 55%,rgba(229,145,1,.22) 0%,transparent 60%),
+    radial-gradient(100% 60% at 50% 100%,rgba(46,136,87,.35) 0%,transparent 55%),
+    linear-gradient(180deg,#0A1411 0%,#121C18 35%,#032C2E 65%,#0b4a3b 100%);
+  pointer-events:none;
+}
 
-/* ---------- nav ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,56px)}
-.nav::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,17,.9),rgba(10,20,17,0));pointer-events:none}
-.brand{position:relative;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+/* nav */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px clamp(18px,4vw,56px);
+}
+.nav::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,20,17,.88),transparent);
+  pointer-events:none;
+}
+.brand{
+  position:relative;display:flex;align-items:center;gap:10px;
+  color:var(--ink);text-decoration:none;
+}
 .brand svg{width:36px;height:36px;flex:none}
 .brand b{display:block;font-weight:800;font-size:18px;letter-spacing:-.01em;line-height:1.05}
 .brand small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:600;margin-top:2px}
-.navr{position:relative;display:flex;align-items:center;gap:24px}
-.navr a.l{color:var(--mut);text-decoration:none;font-weight:600;font-size:14px}
-.navr a.l:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
-.btn-pri{background:linear-gradient(135deg,#7AE582,#2E8857);color:#121C18;box-shadow:0 10px 30px -10px rgba(122,229,130,.6)}
-.btn-pri:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(122,229,130,.8)}
-.btn-gold{background:linear-gradient(135deg,#FEDE6D,#E59101);color:#2a1700;box-shadow:0 12px 34px -10px rgba(229,145,1,.7);font-size:16px;padding:15px 26px}
-.btn-gold:hover{transform:translateY(-2px)}
-.btn-ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line)}
-
-/* ---------- layout ---------- */
-main{position:relative;z-index:3}
-.stage{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px clamp(18px,5vw,72px) 56px}
-.hero-in{width:min(740px,100%)}
-
-/* ---------- hero ---------- */
-.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(3,44,46,.78);font-size:11px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:ping 2.2s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(177,220,103,.7)}70%,100%{box-shadow:0 0 0 9px rgba(177,220,103,0)}}
-h1{font-weight:800;font-size:clamp(36px,min(4.7vw,7.6vh),70px);line-height:1;letter-spacing:-.04em;margin:18px 0 16px;text-shadow:0 6px 40px rgba(0,0,0,.5)}
-h1 .w{display:inline-block;opacity:0;transform:translateY(.55em);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.15s + var(--i)*.08s)}
-h1 em{font-style:normal;background:linear-gradient(100deg,#FEDE6D,#E59101 55%,#FEDE6D);-webkit-background-clip:text;background-clip:text;color:transparent}
-@keyframes rise{to{opacity:1;transform:none}}
-.lede{font-size:clamp(15px,1.25vw,18px);line-height:1.55;color:var(--mut);max-width:540px;margin:0 0 20px;opacity:0;animation:rise .9s .75s cubic-bezier(.2,.8,.2,1) forwards}
-.hero .picker{opacity:0;animation:rise 1s .95s cubic-bezier(.2,.8,.2,1) forwards}
-
-/* ---------- picker ---------- */
-.picker{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;max-width:560px;box-shadow:0 40px 90px -40px #000,inset 0 1px 0 rgba(255,255,255,.06)}
-.pk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.pk-title{font-weight:800;font-size:16px;letter-spacing:-.01em}
-.tabs{display:flex;gap:4px;background:rgba(255,255,255,.06);padding:4px;border-radius:999px}
-.tabs button{border:0;background:transparent;color:var(--mut);font-weight:800;font-size:12.5px;padding:7px 14px;border-radius:999px;cursor:pointer;letter-spacing:.02em}
-.tabs button[aria-selected=true]{background:var(--mint);color:#121C18}
-.tabs button i{font-style:normal;font-size:9px;margin-left:6px;padding:2px 5px;border-radius:4px;background:rgba(229,145,1,.28);color:var(--gold)}
-.pk-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:12px 0 7px}
-.pk-row{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-weight:800;font-size:13.5px;padding:9px 15px;border-radius:12px;cursor:pointer;transition:border-color .18s,background .18s}
-.chip:hover{border-color:rgba(159,255,203,.55)}
-.chip[aria-pressed=true]{background:rgba(122,229,130,.16);border-color:var(--mint);color:var(--mint);box-shadow:0 0 0 3px rgba(159,255,203,.08)}
-.pk-result{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-top:14px;padding:15px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(46,136,87,.40),rgba(3,44,46,.65));border:1px solid rgba(159,255,203,.3);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
-a.pk-result:hover{transform:translateY(-2px);border-color:var(--mint)}
-.pk-result h3{margin:0 0 4px;font-size:19px;letter-spacing:-.015em}
-.pk-result p{margin:0;color:var(--mut);font-size:13px;line-height:1.5}
-.pk-result .meta{margin-top:9px;font-size:11.5px;color:var(--lime)}
-.go{width:46px;height:46px;border-radius:50%;background:var(--lime);color:#121C18;display:grid;place-items:center;font-weight:800;font-size:20px;transition:transform .2s}
-a.pk-result:hover .go{transform:translateX(3px)}
-.pk-result.soon{opacity:.85}
-.pk-result.soon .go{background:rgba(255,255,255,.12);color:var(--gold);font-size:11px;font-weight:800;border-radius:12px;width:auto;padding:0 12px;height:34px}
-
-.scrolled .scrollcue{opacity:0!important;transition:opacity .3s}
-.scrollcue{position:absolute;left:clamp(18px,5vw,72px);bottom:26px;display:flex;align-items:center;gap:12px;color:var(--dim);font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:0;animation:rise 1s 1.6s forwards}
-.scrollcue i{width:22px;height:34px;border:1.5px solid var(--dim);border-radius:12px;position:relative}
-.scrollcue i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--mint);animation:wheel 1.8s infinite}
-@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
-
-/* ---------- floating hero cards (DOM) ---------- */
-.hero-art{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.fc{position:absolute;background:var(--card);border:1px solid rgba(159,255,203,.28);border-radius:16px;padding:12px 14px;box-shadow:0 28px 60px -26px #000;
-  translate:calc(var(--px,0)*var(--d,10)*1px) calc(var(--py,0)*var(--d,10)*1px);
-  animation:bob var(--t,7s) ease-in-out infinite alternate;opacity:0}
-.hero-art.on .fc{opacity:1;transition:opacity 1s var(--dl,1.2s)}
-@keyframes bob{from{transform:translateY(-8px) rotate(var(--r0,-1.2deg))}to{transform:translateY(8px) rotate(var(--r1,1.2deg))}}
-.fc .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.fc-a{right:7vw;bottom:8vh;width:250px;--d:14;--t:7.5s;--dl:1.3s}
-.fc-a ul{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:7px;font-size:13px;font-weight:700}
-.fc-a li{display:flex;align-items:center;gap:9px}
-.fc-a li b{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;background:var(--mint);color:#121C18;flex:none}
-.fc-a li.o b{background:transparent;border:1.5px solid rgba(255,255,255,.3)}
-.fc-a li.o{color:var(--mut)}
-.fc-b{right:27vw;top:9vh;display:flex;align-items:center;gap:12px;--d:22;--t:6.2s;--r0:1.4deg;--r1:-1deg;--dl:1.5s}
-.fc-b svg{width:58px;height:58px;transform:rotate(-90deg)}
-.fc-b circle{fill:none;stroke-width:9}
-.fc-b .bg{stroke:rgba(255,255,255,.1)}
-.fc-b .fg{stroke:var(--leaf);stroke-linecap:round;stroke-dasharray:68 100;animation:fill 2.4s 1.6s cubic-bezier(.2,.8,.2,1) backwards}
-@keyframes fill{from{stroke-dasharray:0 100}}
-.fc-b b{display:block;font-size:22px;letter-spacing:-.02em;line-height:1}
-.fc-c{right:6.5vw;top:15vh;--d:9;--t:8.5s;--dl:1.7s;display:flex;align-items:center;gap:10px}
-.fc-c .dot{width:9px;height:9px;border-radius:50%;background:var(--leaf);box-shadow:0 0 14px var(--leaf)}
-.fc-c b{font-size:14px}
-.fc-c small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
-.fc-d{right:6.5vw;top:42vh;--d:18;--t:6.8s;--r0:2deg;--r1:-2deg;--dl:1.9s;border-color:rgba(254,222,109,.5);display:flex;align-items:center;gap:10px}
-.fc-d .st{width:30px;height:30px;color:var(--gold);flex:none}
-.fc-d b{font-size:13.5px;color:var(--gold)}
-.fc-d small{display:block;color:var(--dim);font-size:11px}
-
-/* ---------- 3D labels ---------- */
-.gate{position:fixed;left:0;top:0;z-index:2;pointer-events:none;opacity:0;will-change:transform,opacity;transform:translate3d(-999px,-999px,0)}
-.gate>div{transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:7px 12px;border-radius:999px;background:rgba(3,44,46,.88);border:1px solid rgba(159,255,203,.4);font-weight:800;font-size:12.5px}
-.gate b{font-size:10px;color:var(--lime);letter-spacing:.1em}
-.gate.c .nm{display:none}
-.gate.c>div{padding:6px 9px;gap:0}
-.gate.sum>div{border-color:rgba(254,222,109,.7);color:var(--gold);font-size:13px}
-.gate.sum b{color:var(--amber)}
-
-/* ---------- rail ---------- */
-.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:16px}
-.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;justify-content:flex-end;color:rgba(242,249,246,.4);font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
-.rail button span{opacity:0;transform:translateX(6px);transition:.2s}
-.rail button:hover span,.rail button.on span{opacity:1;transform:none}
-.rail button::after{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;transition:.2s}
-.rail button.on{color:var(--lime)}
-.rail button.on::after{background:var(--lime);box-shadow:0 0 12px var(--lime)}
-.rail button:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:6px}
-
-/* ---------- stations ---------- */
-.station[data-side=right]{justify-content:flex-end}
-.station[data-side=center]{justify-content:center;text-align:center}
-.panel{width:min(540px,100%);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,2.4vw,34px);box-shadow:0 40px 90px -40px #000}
-.kick{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
-.station h2{font-size:clamp(28px,3.3vw,46px);line-height:1.03;letter-spacing:-.035em;margin:12px 0 12px;font-weight:800}
-.station h2 em{font-style:normal;color:var(--gold)}
-.station p.t{color:var(--mut);line-height:1.65;margin:0 0 20px;font-size:16px}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
-.in .reveal{opacity:1;transform:none}
-.in .reveal.d1{transition-delay:.12s}.in .reveal.d2{transition-delay:.24s}
-
-.days{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.days li{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);font-size:14px;font-weight:800;opacity:.38;transition:opacity .6s,border-color .6s,box-shadow .6s}
-.days li span{font-size:11px;color:var(--dim)}
-.days li em{font-style:normal;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:11px;color:transparent;transition:.5s}
-.in .days li{transition-delay:calc(var(--k)*.32s + .6s)}
-.in .days li.dn{opacity:1;border-color:rgba(159,255,203,.28)}
-.in .days li.dn em{background:var(--mint);border-color:var(--mint);color:#121C18}
-.in .days li.td{opacity:1;border-color:var(--gold);box-shadow:0 0 0 3px rgba(254,222,109,.1)}
-.in .days li.td em{border-color:var(--gold);color:var(--gold)}
-.cap{margin-top:12px;font-size:11px;color:var(--dim);letter-spacing:.06em}
-
-.trk{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
-.ring{position:relative;width:128px;height:128px}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:9}
-.ring .bg{stroke:rgba(255,255,255,.09)}
-.ring .fg{stroke:var(--leaf);stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1.8s .7s cubic-bezier(.2,.8,.2,1)}
-.in .ring .fg{stroke-dasharray:68 100}
-.ring .pct{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;padding-top:42px;font-weight:800;font-size:30px;letter-spacing:-.03em}
-.ring .pct small{font-size:14px;margin-left:2px;color:var(--mut)}
-.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.heat i{aspect-ratio:1;border-radius:5px;background:rgba(255,255,255,.07);transition:background .5s}
-.in .heat i.f{background:rgba(122,229,130,.85);transition-delay:calc(var(--k)*.045s + .9s)}
-.in .heat i.f2{background:rgba(159,255,203,.45);transition-delay:calc(var(--k)*.045s + .9s)}
-.in .heat i.t{background:var(--gold);transition-delay:1.9s}
-.heat-k{margin-top:9px;font-size:10.5px;color:var(--dim);letter-spacing:.06em}
-
-.quiz{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
-.quiz .qh{font-size:10.5px;letter-spacing:.14em;color:var(--lime)}
-.quiz p{margin:10px 0 12px;font-weight:800;font-size:16px;line-height:1.4}
-.quiz ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.quiz li{padding:11px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.1);font-weight:700;font-size:14px;transition:.5s}
-.in .quiz li.ok{transition-delay:1.6s;background:rgba(122,229,130,.18);border-color:var(--leaf);color:var(--leaf)}
-.quiz .qf{margin-top:12px;font-size:12px;font-weight:800;color:var(--leaf);opacity:0;transition:opacity .6s 2s}
-.in .quiz .qf{opacity:1}
-
-.summit{align-items:flex-end;padding-bottom:44px}
-.summit .panel{background:rgba(3,44,46,.82);padding:clamp(22px,2.6vw,38px);width:min(760px,100%)}
-.summit h2{font-size:clamp(28px,3.4vw,48px);margin:10px 0 10px}
-.summit p.t{margin-bottom:16px}
-.summit .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
-.foot{margin-top:22px;font-size:12px;color:var(--dim)}
-
-/* ---------- responsive ---------- */
-@media (max-width:1100px){.fc-b,.fc-d{display:none}.fc-a{right:3vw;top:auto;bottom:6vh}.fc-c{display:none}}
-@media (max-width:820px){
-  .navr a.l{display:none}
-  .hero-art,.gate{display:none}
-  .picker{background:rgba(3,44,46,.96)}
-  .panel{background:rgba(3,44,46,.95)}
-  .heat{max-width:300px}
-  .stage{padding-top:84px;align-items:flex-start}
-  .hero{padding-bottom:90px}
-  .rail{display:none}
-  .scrollcue{display:none}
-  .station{align-items:center}
-  .station[data-side=right]{justify-content:flex-start}
-  .trk{grid-template-columns:1fr;justify-items:start}
+.nav-btns{position:relative;display:flex;align-items:center;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;
+  padding:9px 20px;border-radius:999px;
+  font-family:inherit;font-weight:800;font-size:14px;
+  text-decoration:none;border:0;cursor:pointer;
+  transition:transform .18s,box-shadow .18s;
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  h1 .w,.lede,.hero .picker,.scrollcue{opacity:1!important;transform:none!important}
-  .reveal{opacity:1;transform:none}
-  .fc{opacity:1}
-  .days li{opacity:1}
+.btn-pri{background:linear-gradient(135deg,#7AE582,#2E8857);color:#121C18;box-shadow:0 8px 24px -8px rgba(122,229,130,.5)}
+.btn-pri:hover{transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(122,229,130,.7)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(159,255,203,.32)}
+.btn-ghost:hover{background:rgba(159,255,203,.07);border-color:rgba(159,255,203,.55)}
+@media(max-width:500px){.nav-btns .btn-ghost{display:none}}
+
+/* page */
+.page{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:100px clamp(18px,5vw,56px) 56px;
+  text-align:center;
 }
 
-/* ---------- account sign-in (profile slot, modal, toast) ---------- */
-.dates-note{margin:14px auto 0;max-width:640px;font-size:11.5px;line-height:1.55;color:var(--dim)}
-.profslot{display:flex;gap:8px;align-items:center}
-.profslot .btn{padding:9px 15px;font-size:13.5px}
-.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line)}
-.btn.gold{background:linear-gradient(135deg,#FEDE6D,#E59101);color:#2a1700}
-.profbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;padding:4px 14px 4px 4px;font-weight:800;font-size:13.5px;color:var(--ink);cursor:pointer}
-.profbtn .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#7AE582,#2E8857);color:#121C18;display:grid;place-items:center;font-weight:800;font-size:14px}
-.profbtn:hover{border-color:var(--mint)}
-.modal{position:fixed;inset:0;background:rgba(3,12,10,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:60;padding:16px}
-.modal .panel{max-width:440px;width:100%;background:#06282a;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 40px 90px -30px #000}
-.modal h2{font-size:24px;margin:0 0 6px;letter-spacing:-.02em;font-weight:800}
-.modal .eyebrow{display:block;padding:0;border:0;background:none;border-radius:0;font-size:12px;letter-spacing:.08em;color:var(--lime)}
-.modal .eyebrow i{display:none}
-.modal .muted{color:var(--mut)}
-.modal :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.modal label.fld{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12px 0 4px}
-.modal input[type=text],.modal input[type=tel],.modal input[type=email],.modal input[type=password],.modal select{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);border-radius:10px;padding:9px 11px;font:inherit}
-.modal select option{background:#06282a;color:var(--ink)}
-.modal .btn{background:linear-gradient(135deg,#7AE582,#2E8857);color:#121C18;justify-content:center;border-radius:12px}
-.modal .btn.ghost{background:rgba(255,255,255,.06);color:var(--mint);border:1px solid var(--line)}
-.modal .btn.gold{background:linear-gradient(135deg,#FEDE6D,#E59101);color:#2a1700}
-.modal .btn.danger{background:#E57560;color:#fff}
-.modal .btn[disabled]{opacity:.45;cursor:not-allowed}
-.linkbtn{border:none;background:none;color:var(--mint);font-weight:700;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}
-.leadgate{text-align:center;padding:30px 28px!important}
-.leadgate .logo{width:44px;height:44px;margin:0 auto 14px;border-radius:12px;object-fit:cover;display:block}
-.leadgate .eyebrow{margin-bottom:2px}
-.leadgate p.muted{margin:0 0 22px}
-.leadgate form{text-align:left}
-.leadgate .fld{margin:14px 0 4px}
-.leadgate .fld:first-of-type{margin-top:0}
-.leadgate .lead-err{font-size:12px;color:#FF9A86;min-height:16px;margin-top:4px;text-align:left}
-.leadgate .btn{width:100%;padding:12px 14px;font-size:15.5px;margin-top:18px}
-.acctmodal{overflow-y:auto;align-items:start}
-.acctmodal .panel{margin:24px auto}
-.acct h2{font-size:23px;text-align:center}
-.acct form>p.muted{margin:0 0 18px;text-align:center}
-.acct .lead-err,.acct .acc-hint,.acct .acc-top{text-align:left}
-.acct form .acc-f{margin-bottom:2px}
-.acc-tabs{display:flex;gap:4px;background:rgba(255,255,255,.06);border-radius:12px;padding:4px;margin:14px 0 18px}
-.acc-tabs button{flex:1;border:none;background:none;border-radius:9px;padding:9px 6px;font-weight:800;font-size:13.5px;color:var(--mut);cursor:pointer}
-.acc-tabs button[aria-selected="true"]{background:var(--mint);color:#121C18}
-.acc-hint{font-size:12.5px;color:var(--mut);margin-top:4px;text-align:left}
-.acc-pw{display:flex;gap:6px}
-.acc-pw input{flex:1;min-width:0}
-.acc-eye{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:10px;padding:0 12px;font-weight:800;font-size:13px;color:var(--mint);cursor:pointer}
-.acc-phone{display:flex;gap:6px}
-.acc-phone select{flex:0 0 42%;min-width:0;border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:10px;padding:8px 6px;font-size:13.5px}
-.acc-phone input{flex:1;min-width:0}
-.acc-f.has-err input,.acc-f.has-err select{border-color:#FF9A86}
-.acc-sugg{display:inline-flex;gap:12px;flex-wrap:wrap;margin-top:4px}
-.acc-sugg .linkbtn{font-size:12.5px}
-input.acc-code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:24px;letter-spacing:8px;text-align:center;padding:10px}
-input.acc-code:placeholder-shown{font-family:inherit;font-size:16px;letter-spacing:normal}
-.acc-top{font-size:13.5px;text-align:left;margin-top:14px;padding:10px 12px;border-radius:10px;background:rgba(229,117,96,.16);color:#FFB3A3}
-.acc-top.info{background:rgba(122,229,130,.14);color:var(--leaf)}
-.acc-top .linkbtn{font-size:13.5px}
-.acc-small{font-size:13.5px;color:var(--mut);margin:12px 0 0}
-.acc-small .linkbtn{font-size:13.5px}
-.acc-ok{font-size:13.5px;color:var(--leaf);font-weight:700;margin:14px 0 0}
-.acct p.muted.acc-sub{margin:-2px 0 16px;text-align:center}
-.acc-av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#7AE582,#2E8857);color:#121C18;display:grid;place-items:center;font-weight:800;font-size:28px;margin:6px auto 10px}
-.acc-status{font-size:13px;color:var(--leaf);background:rgba(122,229,130,.14);border-radius:10px;padding:8px 10px;margin:0 0 14px;text-align:center}
-.acc-menu{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left}
-.acc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:none;border-top:1px solid var(--line);background:rgba(255,255,255,.04);padding:13px 14px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;cursor:pointer}
-.acc-row:first-child{border-top:none}
-.acc-row:hover{background:rgba(255,255,255,.09)}
-.acc-row span{color:var(--mut);font-size:18px;line-height:1}
-.acc-row.acc-go{color:var(--mint)}
-.acc-row.acc-out{color:#FF9A86}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(120px);background:#F2F9F6;color:#121C18;padding:10px 16px;border-radius:12px;font-weight:800;transition:transform .3s;z-index:70;max-width:calc(100% - 32px)}
-.toast.show{transform:translateX(-50%) translateY(0)}
-@media (max-width:600px){.profbtn .pn{display:none}.profbtn{padding:4px}#profsignup{display:none}.nav .btn-pri{display:none}}
-.nav .btn,.brand span{white-space:nowrap}
+/* eyebrow */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 14px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(3,44,46,.75);
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:600;
+  margin-bottom:20px;
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:ping 2.2s infinite;flex:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(177,220,103,.7)}70%,100%{box-shadow:0 0 0 8px rgba(177,220,103,0)}}
+
+/* heading */
+h1{
+  font-weight:800;
+  font-size:clamp(34px,5vw,66px);
+  line-height:1.05;letter-spacing:-.04em;
+  margin-bottom:14px;
+  text-shadow:0 4px 32px rgba(0,0,0,.45);
+}
+h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,#FEDE6D,#E59101 55%,#FEDE6D);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lede{
+  font-size:clamp(15px,1.3vw,17px);line-height:1.6;
+  color:var(--mut);max-width:460px;margin:0 auto 40px;
+}
+
+/* cards */
+.cards{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:18px;width:100%;max-width:780px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:30px 26px 26px;
+  text-decoration:none;color:var(--ink);
+  text-align:left;
+  position:relative;overflow:hidden;
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+  box-shadow:0 20px 60px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.card::after{
+  content:"";position:absolute;inset:0;
+  opacity:0;transition:opacity .28s;border-radius:inherit;
+}
+.card.ca::after{background:linear-gradient(140deg,rgba(122,229,130,.09),transparent 55%)}
+.card.cs::after{background:linear-gradient(140deg,rgba(254,222,109,.09),transparent 55%)}
+.card:hover{transform:translateY(-6px)}
+.card.ca:hover{border-color:rgba(122,229,130,.45);box-shadow:0 32px 70px -20px rgba(0,0,0,.8),0 0 0 1px rgba(122,229,130,.1)}
+.card.cs:hover{border-color:rgba(254,222,109,.38);box-shadow:0 32px 70px -20px rgba(0,0,0,.8),0 0 0 1px rgba(254,222,109,.1)}
+.card:hover::after{opacity:1}
+
+.card-icon{
+  width:50px;height:50px;border-radius:14px;
+  display:grid;place-items:center;
+  font-weight:800;font-size:17px;letter-spacing:-.02em;
+  margin-bottom:18px;
+}
+.card.ca .card-icon{background:linear-gradient(135deg,rgba(122,229,130,.2),rgba(46,136,87,.3));color:var(--leaf);border:1px solid rgba(122,229,130,.22)}
+.card.cs .card-icon{background:linear-gradient(135deg,rgba(254,222,109,.18),rgba(229,145,1,.26));color:var(--gold);border:1px solid rgba(254,222,109,.2)}
+
+.card h2{font-size:clamp(18px,2vw,22px);font-weight:800;letter-spacing:-.03em;margin-bottom:8px;line-height:1.1}
+.card-sub{font-size:13px;color:var(--mut);line-height:1.6;margin-bottom:20px}
+.card-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.tag{
+  font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:9px;
+  background:rgba(255,255,255,.07);color:var(--dim);
+  border:1px solid rgba(255,255,255,.08);letter-spacing:.02em;
+}
+.card-cta{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:13px;font-weight:800;letter-spacing:.01em;
+}
+.card.ca .card-cta{color:var(--leaf)}
+.card.cs .card-cta{color:var(--gold)}
+.cta-arr{
+  width:28px;height:28px;border-radius:50%;
+  border:1.5px solid currentColor;
+  display:grid;place-items:center;font-size:13px;
+  transition:background .2s,color .2s,transform .2s;
+}
+.card:hover .cta-arr{transform:translateX(4px)}
+.card.ca:hover .cta-arr{background:var(--leaf);color:#121C18;border-color:var(--leaf)}
+.card.cs:hover .cta-arr{background:var(--gold);color:#2a1700;border-color:var(--gold)}
+
+/* footer note */
+.foot{margin-top:32px;font-size:11.5px;color:var(--dim);letter-spacing:.04em}
+
+@media(max-width:620px){
+  .cards{grid-template-columns:1fr;gap:14px;max-width:420px}
+  h1{font-size:30px}
+}
 </style>
-<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","y7vd9a7zc9");</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
 </head>
 <body>
-<div id="sky"></div>
-<canvas id="gl" aria-hidden="true"></canvas>
-<div id="fallback" aria-hidden="true">
-  <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
-    <defs><linearGradient id="fr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7AE582" stop-opacity=".9"/><stop offset="1" stop-color="#2E8857" stop-opacity=".1"/></linearGradient></defs>
-    <path d="M300 600 C420 430 520 380 560 300 S 600 190 610 150 L 622 150 C 632 190 650 300 640 330 S 760 440 900 600 Z" fill="url(#fr)" opacity=".5"/>
-    <path d="M610 150 L616 120" stroke="#FEDE6D" stroke-width="3"/><circle cx="616" cy="112" r="8" fill="#FEDE6D"/>
-  </svg>
-</div>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Rank Road home">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#032C2E"/><path d="M13 35 L18.5 14 H21.5 L27 35 Z" fill="#2E8857"/><path d="M20 33 V28 M20 24 V20 M20 17 V14" stroke="#FEDE6D" stroke-width="1.8" stroke-linecap="round"/><path d="M20 12.5 l1.6 3.2 3.5.5-2.5 2.4.6 3.4-3.2-1.7-3.2 1.7.6-3.4-2.5-2.4 3.5-.5z" transform="translate(0 -8) scale(1)" fill="#FEDE6D" opacity="0"/><circle cx="20" cy="9" r="3.2" fill="#FEDE6D"/></svg>
+  <a class="brand" href="#" aria-label="Rank Road home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#032C2E"/><path d="M13 35 L18.5 14 H21.5 L27 35 Z" fill="#2E8857"/><path d="M20 33 V28 M20 24 V20 M20 17 V14" stroke="#FEDE6D" stroke-width="1.8" stroke-linecap="round"/><circle cx="20" cy="9" r="3.2" fill="#FEDE6D"/></svg>
     <span><b>Rank Road</b><small>by ArivuPro</small></span>
   </a>
-  <nav class="navr" aria-label="Primary">
-    <a class="l" href="#plan">How it works</a>
-    <a class="l" href="#picker" data-focus-picker>All roadmaps</a>
-    <a class="btn btn-pri" href="#picker" data-focus-picker>Find my roadmap</a>
-    <div class="profslot" id="profslot"></div>
-  </nav>
+  <div class="nav-btns" id="profslot">
+    <a class="btn btn-ghost" href="#">Log in</a>
+    <a class="btn btn-pri" href="#">Sign up</a>
+  </div>
 </header>
 
-<nav class="rail" aria-label="Page sections">
-  <button data-go="0" class="on"><span>Start</span></button>
-  <button data-go="1"><span>Plan</span></button>
-  <button data-go="2"><span>Track</span></button>
-  <button data-go="3"><span>Test</span></button>
-  <button data-go="4"><span>Summit</span></button>
-</nav>
+<div class="page">
+  <span class="eyebrow"><i></i>Day-wise study roadmaps</span>
+  <h1>Your road to <em>rank,</em><br>mapped day by day.</h1>
+  <p class="lede">Pick your exam and get a dated plan to your attempt, chapter by chapter.</p>
 
-<div class="gate" data-g="0"><div><b>01</b><span class="nm">&nbsp;&nbsp;Foundation</span></div></div>
-<div class="gate" data-g="1"><div><b>02</b><span class="nm">&nbsp;&nbsp;Intermediate</span></div></div>
-<div class="gate" data-g="2"><div><b>03</b><span class="nm">&nbsp;&nbsp;Final</span></div></div>
-<div class="gate sum" data-g="3"><div><b>THE SUMMIT</b>Your rank</div></div>
-
-<main id="top">
-  <!-- 0 · HERO -->
-  <section class="stage hero in" data-side="left" id="hero">
-    <div class="hero-in">
-      <span class="eyebrow mono"><i></i>Day-wise study roadmaps</span>
-      <h1 aria-label="Your road to rank, mapped day by day.">
-        <span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">road</span> <span class="w" style="--i:2">to</span> <span class="w" style="--i:3"><em>rank,</em></span><br>
-        <span class="w" style="--i:4">mapped</span> <span class="w" style="--i:5">day</span> <span class="w" style="--i:6">by</span> <span class="w" style="--i:7">day.</span>
-      </h1>
-      <p class="lede">Pick your exam and get a dated plan to your attempt, chapter by chapter. Tick off each card, take the quiz, and watch the road behind you light up.</p>
-
-      <section class="picker" id="picker" aria-label="Choose your roadmap">
-        <div class="pk-head">
-          <span class="pk-title">Where are you headed?</span>
-          <div class="tabs" role="tablist" aria-label="Programme">
-            <button role="tab" data-tab="CA" aria-selected="true">CA</button>
-            <button role="tab" data-tab="CS" aria-selected="false">CS</button>
-            <button role="tab" data-tab="CMA" aria-selected="false">CMA</button>
-          </div>
-        </div>
-        <div id="pkLevelsWrap"><div class="pk-lab mono" id="pkLevelLab">Level</div><div class="pk-row" id="pkLevels"></div></div>
-        <div id="pkGroupsWrap"><div class="pk-lab mono">Papers</div><div class="pk-row" id="pkGroups"></div></div>
-        <a class="pk-result" id="pkResult" href="#" aria-live="polite"></a>
-      </section>
-    </div>
-
-    <div class="hero-art" id="heroArt" aria-hidden="true">
-      <div class="fc fc-a"><div class="k mono">Today · Day 42</div>
-        <ul><li><b>✓</b>Ratio &amp; Proportion</li><li><b>✓</b>Indices &amp; Logarithms</li><li class="o"><b></b>Quiz · 10 questions</li></ul></div>
-      <div class="fc fc-b"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26" pathLength="100"/><circle class="fg" cx="32" cy="32" r="26" pathLength="100"/></svg><div><div class="k mono">Syllabus covered</div><b>68%</b></div></div>
-      <div class="fc fc-c"><span class="dot"></span><div><b>On track</b><small class="mono">Day 42 of 180</small></div></div>
-      <div class="fc fc-d"><svg class="st" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.1 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><div><b>Rank-ready</b><small class="mono">keep the streak</small></div></div>
-    </div>
-    <div class="scrollcue mono"><i></i>Scroll to walk the road</div>
-  </section>
-
-  <!-- 1 · PLAN -->
-  <section class="stage station" id="plan" data-side="right">
-    <div class="panel">
-      <div class="kick mono reveal">01 · Map</div>
-      <h2 class="reveal d1">A plan with a <em>date</em> on it.</h2>
-      <p class="t reveal d1">Your syllabus is cut into daily cards, counted back from your attempt. No more "where do I start today?"</p>
-      <ol class="days reveal d2" aria-label="Sample plan">
-        <li class="dn" style="--k:0"><span class="mono">Day 1</span>Ratio &amp; Proportion<em>✓</em></li>
-        <li class="dn" style="--k:1"><span class="mono">Day 2</span>Indices &amp; Logarithms<em>✓</em></li>
-        <li class="dn" style="--k:2"><span class="mono">Day 3</span>Equations<em>✓</em></li>
-        <li class="td" style="--k:3"><span class="mono">Day 4</span>Linear Inequalities<em>▶</em></li>
-        <li style="--k:4"><span class="mono">Day 5</span>Time Value of Money<em></em></li>
-      </ol>
-      <div class="cap mono reveal d2">SAMPLE · CA FOUNDATION · QUANTITATIVE APTITUDE</div>
-    </div>
-  </section>
-
-  <!-- 2 · TRACK -->
-  <section class="stage station" id="track" data-side="left">
-    <div class="panel">
-      <div class="kick mono reveal">02 · Track</div>
-      <h2 class="reveal d1">Tick it off. See the road <em>light up.</em></h2>
-      <p class="t reveal d1">Every finished card moves you forward. Your progress, your streak and your next step are always one glance away.</p>
-      <div class="trk reveal d2">
-        <div class="ring"><svg viewBox="0 0 128 128"><circle class="bg" cx="64" cy="64" r="54" pathLength="100"/><circle class="fg" cx="64" cy="64" r="54" pathLength="100"/></svg><div class="pct">68<small>%</small></div></div>
-        <div>
-          <div class="heat" id="heat" aria-hidden="true"></div>
-          <div class="heat-k mono">LAST 28 DAYS · EVERY SQUARE IS A STUDY DAY</div>
-        </div>
+  <div class="cards">
+    <a class="card ca" href="ca/">
+      <div class="card-icon">CA</div>
+      <h2>Chartered Accountancy</h2>
+      <p class="card-sub">Foundation · Intermediate · Final<br>ICAI — Jan, May &amp; Sept attempts</p>
+      <div class="card-tags">
+        <span class="tag">Foundation</span>
+        <span class="tag">Inter</span>
+        <span class="tag">Final</span>
       </div>
-    </div>
-  </section>
-
-  <!-- 3 · TEST -->
-  <section class="stage station" id="test" data-side="right">
-    <div class="panel">
-      <div class="kick mono reveal">03 · Test</div>
-      <h2 class="reveal d1">Finish a card. Face the <em>quiz.</em></h2>
-      <p class="t reveal d1">A short MCQ check after your study card tells you what stuck, before the exam does.</p>
-      <div class="quiz reveal d2">
-        <div class="qh mono">QUICK CHECK · RATIO &amp; PROPORTION</div>
-        <p>If a : b = 2 : 3 and b : c = 4 : 5, then a : b : c is…</p>
-        <ul><li>6 : 9 : 10</li><li class="ok">8 : 12 : 15</li><li>2 : 3 : 5</li></ul>
-        <div class="qf mono">CORRECT · CARD COMPLETE</div>
+      <div class="card-cta">Pick CA roadmap <span class="cta-arr">→</span></div>
+    </a>
+    <a class="card cs" href="cs/">
+      <div class="card-icon">CS</div>
+      <h2>Company Secretary</h2>
+      <p class="card-sub">CSEET · Executive · Professional<br>ICSI — Feb &amp; Jun attempts</p>
+      <div class="card-tags">
+        <span class="tag">CSEET</span>
+        <span class="tag">Executive</span>
+        <span class="tag">Professional</span>
       </div>
-    </div>
-  </section>
+      <div class="card-cta">Pick CS roadmap <span class="cta-arr">→</span></div>
+    </a>
+  </div>
 
-  <!-- 4 · SUMMIT -->
-  <section class="stage station summit" id="summit" data-side="center">
-    <div class="panel">
-      <div class="kick mono reveal">04 · Summit</div>
-      <h2 class="reveal d1">A rank isn't one lucky day.<br>It's a road you <em>walk daily.</em></h2>
-      <p class="t reveal d1">Choose your exam and take the first step. Day 1 starts when you do.</p>
-      <div class="row reveal d2">
-        <a class="btn btn-gold" href="#picker" data-focus-picker>Choose my roadmap →</a>
-        <a class="btn btn-ghost" href="#top">Back to the start</a>
-      </div>
-      <div class="foot mono reveal d2">RANK ROAD · ARIVUPRO ACADEMY</div>
-      <p class="dates-note reveal d2">CA January 2027 dates as per ICAI Announcement No. 13-CA(EXAM)/JANUARY/2027 dated 23 September 2026. May and September 2027 CA Inter/Final dates are estimates — verify at icai.org. CS June 2027 dates are tentative — verify at icsi.edu. CMA June 2027 dates are tentative and December 2027 / June 2028 are estimates — verify at icmai.in.</p>
-    </div>
-  </section>
-</main>
+  <p class="foot">RANK ROAD · ARIVUPRO ACADEMY</p>
+</div>
 
-<script type="module">
-/* =====================================================================
-   1) DATA + COURSE PICKER  (works before the 3D scene loads)
-   ---------------------------------------------------------------------
-   hrefs are the real roadmap folders (relative, so they work under any base path).
-   ===================================================================== */
-const ATT = {ca:'Jan · May · Sept 2027', caf:'May · Nov 2027', cma:'Jun · Dec 2027 · Jun 2028'};
-const DATA = {
-  CA:{label:'Level', levels:[
-    {name:'Foundation', groups:[{g:'All 4 papers', t:'CA Foundation', n:4, d:'Accounting, Business Laws, Quantitative Aptitude, Business Economics.', a:ATT.ca, h:'foundation/'}]},
-    {name:'Intermediate', groups:[
-      {g:'Group I', t:'CA Inter · Group I', n:3, d:'Advanced Accounting, Corporate & Other Laws, Taxation.', a:ATT.ca, h:'inter-group1/'},
-      {g:'Group II', t:'CA Inter · Group II', n:3, d:'Cost & Management Accounting, Auditing & Ethics, FM & SM.', a:ATT.ca, h:'inter-group2/'},
-      {g:'Both groups', t:'CA Inter · Both Groups', n:6, d:'All six Intermediate papers on one plan.', a:ATT.ca, h:'inter-both/'}]},
-    {name:'Final', groups:[
-      {g:'Group I', t:'CA Final · Group I', n:3, d:'Financial Reporting, Advanced FM & Economics, Auditing & Ethics.', a:ATT.caf, h:'ca-final-group1/'},
-      {g:'Group II', t:'CA Final · Group II', n:3, d:'Direct Tax Laws & International Tax, Indirect Tax Laws, Integrated Business Solutions.', a:ATT.caf, h:'ca-final-group2/'},
-      {g:'Both groups', t:'CA Final · Both Groups', n:6, d:'All six Final papers on one integrated plan, eligible for ICAI All-India Rank.', a:ATT.caf, h:'ca-final-both/'}]}
-  ], def:[1,2]},
-  CS:{label:'Level', levels:[
-    {name:'CSEET', groups:[{g:'All 4 papers', t:'CS · CSEET', n:4, d:'Business Communication, Legal Aptitude, Economic & Business Environment, Current Affairs.', a:'Feb 2027', h:'cseet/'}]},
-    {name:'Executive', groups:[
-      {g:'Module I', t:'CS Executive · Module I', n:4, d:'Jurisprudence, Company Law, Setting up of Business, Financial & Strategic Management.', a:'Jun 2027', h:'cs-executive-group1/'},
-      {g:'Module II', t:'CS Executive · Module II', n:4, d:'Corporate & Mgmt Accounting, Securities Laws, Economic, Commercial & IP Laws, Tax Laws.', a:'Jun 2027', h:'cs-executive-group2/'},
-      {g:'Both modules', t:'CS Executive · Both Modules', n:8, d:'All eight Executive papers on one plan.', a:'Jun 2027', h:'cs-executive-both/'}]},
-    {name:'Professional', groups:[
-      {g:'Module I', t:'CS Professional · Module I', n:3, d:'Governance, Risk & Compliance, Advanced Tax Laws, Drafting, Pleadings & Appearances.', a:'Jun 2027', h:'cs-professional-group1/'},
-      {g:'Module II', t:'CS Professional · Module II', n:3, d:'Corporate Restructuring, Resolution of Corporate Disputes, Corporate Funding & Listings.', a:'Jun 2027', h:'cs-professional-group2/'},
-      {g:'Both modules', t:'CS Professional · Both Modules', n:6, d:'All six Professional papers on one plan.', a:'Jun 2027', h:'cs-professional-both/'}]}
-  ], def:[1,2]},
-  CMA:{label:'Level', levels:[
-    {name:'Foundation', groups:[{g:'All 4 papers', t:'CMA Foundation', n:4, d:'Business Laws & Communication, Financial & Cost Accounting, Business Maths & Statistics, Business Economics & Management.', a:ATT.cma, h:'cma-foundation/'}]},
-    {name:'Intermediate', groups:[
-      {g:'Group I', t:'CMA Inter · Group I', n:4, d:'Business Laws & Ethics, Financial Accounting, Direct & Indirect Taxation, Cost Accounting.', a:ATT.cma, h:'cma-inter-group1/'},
-      {g:'Group II', t:'CMA Inter · Group II', n:4, d:'Operations & Strategic Management, Corporate Accounting & Auditing, Financial Management & Data Analytics, Management Accounting.', a:ATT.cma, h:'cma-inter-group2/'},
-      {g:'Both groups', t:'CMA Inter · Both Groups', n:8, d:'All eight Intermediate papers on one plan.', a:ATT.cma, h:'cma-inter-both/'}]},
-    {name:'Final', groups:[
-      {g:'Group III', t:'CMA Final · Group III', n:4, d:'Corporate & Economic Laws, Strategic Financial Management, Direct Tax & International Taxation, Strategic Cost Management.', a:ATT.cma, h:'cma-final-group3/'},
-      {g:'Group IV', t:'CMA Final · Group IV', n:4, d:'Cost & Management Audit, Corporate Financial Reporting, Indirect Tax Laws & Practice, plus your elective (20A, 20B or 20C).', a:ATT.cma, h:'cma-final-group4-spmbv/'},
-      {g:'Both groups', t:'CMA Final · Both Groups', n:8, d:'All eight Final papers on one integrated plan, with your elective.', a:ATT.cma, h:'cma-final-both-spmbv/'}]}
-  ], def:[1,2]}
-};
-const $ = (s,r=document)=>r.querySelector(s);
-const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
-const st = {tab:'CA', lv:DATA.CA.def[0], gp:DATA.CA.def[1]};
-const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","y7vd9a7zc9");</script>
 
-function chips(host, items, active, onPick){
-  host.innerHTML = items.map((x,i)=>`<button type="button" class="chip" aria-pressed="${i===active}" data-i="${i}">${esc(x)}</button>`).join('');
-  $$('.chip',host).forEach(b=>b.addEventListener('click',()=>onPick(+b.dataset.i)));
-}
-function renderPicker(){
-  const prog = DATA[st.tab], res = $('#pkResult');
-  $$('.tabs button').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===st.tab)));
-  const lvW=$('#pkLevelsWrap'), gpW=$('#pkGroupsWrap');
-  if(prog.soon){
-    lvW.hidden = gpW.hidden = true;
-    res.className='pk-result soon'; res.removeAttribute('href'); res.setAttribute('aria-disabled','true');
-    res.innerHTML=`<div><h3>CMA India · coming soon</h3><p>${esc(prog.msg)}</p></div><div class="go mono">SOON</div>`;
-    return;
-  }
-  lvW.hidden=false;
-  const lv = prog.levels[st.lv];
-  chips($('#pkLevels'), prog.levels.map(l=>l.name), st.lv, i=>{ st.lv=i; st.gp=prog.levels[i].groups.length>1?prog.levels[i].groups.length-1:0; renderPicker(); });
-  gpW.hidden = lv.groups.length<2;
-  if(lv.groups.length>1) chips($('#pkGroups'), lv.groups.map(g=>g.g), st.gp, i=>{ st.gp=i; renderPicker(); });
-  const g = lv.groups[Math.min(st.gp, lv.groups.length-1)];
-  res.className='pk-result'; res.removeAttribute('aria-disabled'); res.href=g.h;
-  const meta = [g.n?`${g.n} papers`:'', g.a].filter(Boolean).join('  ·  ');
-  res.innerHTML=`<div><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p>${meta?`<div class="meta mono">${esc(meta)}</div>`:''}</div><div class="go" aria-hidden="true">→</div>`;
-}
-$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
-  st.tab=b.dataset.tab; const p=DATA[st.tab]; if(!p.soon){ st.lv=p.def[0]; st.gp=p.def[1]; } renderPicker();
-}));
-renderPicker();
-$$('[data-focus-picker]').forEach(a=>a.addEventListener('click',e=>{
-  e.preventDefault(); scrollTo({top:0,behavior:'smooth'});
-  setTimeout(()=>{ const c=$('#pkLevels .chip[aria-pressed=true]')||$('.tabs button[aria-selected=true]'); c&&c.focus({preventScroll:true}); },650);
-}));
-
-/* heat strip (28 days) */
-(function(){
-  const h=$('#heat'); if(!h) return;
-  const pattern='ffxfff2ffxfffffxf2ffffxffff2t'.split('');
-  const cls={f:'f',x:'',2:'f2',t:'t'};
-  h.innerHTML = Array.from({length:28},(_,i)=>`<i class="${cls[pattern[i]]||''}" style="--k:${i}"></i>`).join('');
-})();
-
-/* =====================================================================
-   2) SCROLL UI: reveal, rail, shared state for the 3D scene
-   ===================================================================== */
-const S = {mx:0,my:0,side:'left',idx:0};
-const stages = $$('.stage');
-const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); }),{threshold:.3});
-stages.forEach(s=>io.observe(s));
-requestAnimationFrame(()=>$('#heroArt')?.classList.add('on'));
-
-const railBtns = $$('.rail button');
-railBtns.forEach(b=>b.addEventListener('click',()=>{ stages[+b.dataset.go].scrollIntoView({behavior:'smooth',block:'start'}); }));
-let ticking=false;
-function onScroll(){
-  if(ticking) return; ticking=true;
-  requestAnimationFrame(()=>{
-    ticking=false;
-    const mid = innerHeight*0.5; let best=0, bd=1e9;
-    stages.forEach((s,i)=>{ const r=s.getBoundingClientRect(); const d=Math.abs((r.top+r.bottom)/2-mid); if(d<bd){bd=d;best=i;} });
-    document.body.classList.toggle('scrolled',scrollY>40);
-    S.idx=best; S.side=stages[best].dataset.side||'left';
-    railBtns.forEach((b,i)=>b.classList.toggle('on',i===best));
-  });
-}
-addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
-addEventListener('pointermove',e=>{ S.mx=(e.clientX/innerWidth-.5)*2; S.my=(e.clientY/innerHeight-.5)*2; },{passive:true});
-
-/* =====================================================================
-   3) THREE.JS SCENE (lazy, light: ~10 draw calls, no post-processing)
-   ===================================================================== */
-const idle = window.requestIdleCallback || (f=>setTimeout(f,80));
-if (document.readyState==='complete') idle(start3D); else addEventListener('load',()=>idle(start3D),{once:true});
-
-async function start3D(){
-  const root=document.documentElement;
-  let THREE;
-  try{ THREE = await import('three'); }catch(err){ console.warn('three.js failed to load',err); root.classList.add('no-gl'); return; }
-  const canvas=$('#gl'); let renderer;
-  try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'}); }
-  catch(err){ console.warn('WebGL unavailable',err); root.classList.add('no-gl'); return; }
-
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DPR_MAX = Math.min(devicePixelRatio||1, 1.5);
-  let dpr = DPR_MAX; renderer.setPixelRatio(dpr); renderer.setClearColor(0x000000,0);
-  const scene=new THREE.Scene();
-  scene.fog=new THREE.Fog(0x0b4a3b,70,360);
-  const camera=new THREE.PerspectiveCamera(56,1,0.5,900);
-
-  /* ---- world functions (twin of the GLSL below) ---- */
-  const pathX=z=>14*Math.sin(z*0.011)+7*Math.sin(z*0.027+1.3);
-  const ramp=(z,a,b)=>Math.min(1,Math.max(0,(z-a)/(b-a)));
-  const gH=z=>{let t=ramp(z,-210,-372); t=t*t*(3-2*t); return 48*t;};
-  const clamp01=x=>Math.min(1,Math.max(0,x));
-  const sstep=(a,b,x)=>{const t=clamp01((x-a)/(b-a)); return t*t*(3-2*t);};
-  const SUM={x:pathX(-372),y:gH(-372),z:-372};
-  const COMMON=`
-    float pathX(float z){ return 14.0*sin(z*0.011)+7.0*sin(z*0.027+1.3); }
-    float ramp(float z,float a,float b){ return clamp((z-a)/(b-a),0.0,1.0); }
-    float gH(float z){ float t=ramp(z,-210.0,-372.0); t=t*t*(3.0-2.0*t); return 48.0*t; }`;
-
-  /* ---- terrain: topographic contour map ---- */
-  const tg=new THREE.PlaneGeometry(420,440,168,200); tg.rotateX(-Math.PI/2); tg.translate(0,0,-205);
-  const terrain=new THREE.Mesh(tg,new THREE.ShaderMaterial({
-    transparent:true,depthWrite:true,
-    vertexShader:COMMON+`
-      varying float vH; varying vec3 vW; varying float vDist;
-      float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
-      float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);
-        return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y); }
-      float fbm(vec2 p){ float a=0.5,s=0.0; for(int i=0;i<4;i++){ s+=a*vn(p); p*=2.03; a*=0.5; } return s; }
-      void main(){
-        vec3 p=position;
-        float d=abs(p.x-pathX(p.z));
-        float valley=smoothstep(5.0,34.0,d);
-        float side=smoothstep(16.0,95.0,d);
-        float n=fbm(p.xz*0.035);
-        float rg=1.0-abs(2.0*fbm(p.xz*0.021+7.3)-1.0);
-        float calm=1.0-ramp(p.z,-230.0,-350.0)*0.85;
-        float h=gH(p.z)*(0.22+0.78*exp(-d*d/4600.0))+valley*n*7.0+side*(10.0+26.0*rg*rg)*calm;
-        h=mix(h,6.0+10.0*n,ramp(p.z,-376.0,-408.0));
-        p.y=h; vH=h; vW=p;
-        vec4 mv=modelViewMatrix*vec4(p,1.0); vDist=length(mv.xyz);
-        gl_Position=projectionMatrix*mv;
-      }`,
-    fragmentShader:`
-      varying float vH; varying vec3 vW; varying float vDist;
-      void main(){
-        float c=vH*0.5+0.27, fw=max(fwidth(c),1e-4);
-        float l1=1.0-min(abs(fract(c-0.5)-0.5)/(fw*1.3),1.0);
-        float c5=vH*0.1+0.31, fw5=max(fwidth(c5),1e-4);
-        float l5=1.0-min(abs(fract(c5-0.5)-0.5)/(fw5*1.5),1.0);
-        vec2 gp=vW.xz/24.0, gf=max(fwidth(gp),vec2(1e-4));
-        vec2 gl=1.0-min(abs(fract(gp-0.5)-0.5)/(gf*1.2),vec2(1.0));
-        float grid=max(gl.x,gl.y);
-        float hk=clamp(vH/48.0,0.0,1.0);
-        float alias=1.0-smoothstep(0.35,0.9,fw);
-        vec3 base=mix(vec3(0.020,0.060,0.052),vec3(0.012,0.173,0.180),hk);
-        vec3 lc=mix(vec3(0.36,0.88,0.64),vec3(1.0,0.80,0.36),smoothstep(0.5,1.0,hk));
-        float a=(l1*0.30+l5*0.62+grid*0.07)*alias;
-        vec3 col=mix(base,lc,clamp(a,0.0,1.0));
-        float fog=smoothstep(170.0,520.0,vDist);
-        float edge=1.0-smoothstep(130.0,205.0,abs(vW.x));
-        gl_FragColor=vec4(col,(1.0-fog*0.92)*edge);
-      }`
-  }));
-  terrain.frustumCulled=false; scene.add(terrain);
-
-  /* ---- road ribbon (+ soft glow) ---- */
-  function ribbon(width,seg,yOff){
-    const pos=[],uv=[],idx=[], z0=22, z1=-372;
-    for(let i=0;i<=seg;i++){
-      const z=z0+(z1-z0)*i/seg, k=(pathX(z+0.5)-pathX(z-0.5)), n=Math.sqrt(1+k*k);
-      const rx=1/n, rz=-k/n, cx=pathX(z), y=gH(z)+yOff, hw=width/2;
-      pos.push(cx-rx*hw,y,z-rz*hw, cx+rx*hw,y,z+rz*hw);
-      uv.push(0,z,1,z);
-      if(i<seg){const a=i*2; idx.push(a,a+1,a+2,a+1,a+3,a+2);}
-    }
-    const g=new THREE.BufferGeometry();
-    g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
-    g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-    g.setIndex(idx); return g;
-  }
-  const roadVS=`varying vec2 vUv; varying float vZ; varying float vDist;
-    void main(){ vUv=uv; vZ=position.z; vec4 mv=modelViewMatrix*vec4(position,1.0); vDist=length(mv.xyz); gl_Position=projectionMatrix*mv; }`;
-  const uTime={value:0}, uOrb={value:30};
-  const road=new THREE.Mesh(ribbon(7,320,0.12),new THREE.ShaderMaterial({
-    transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,
-    uniforms:{uTime,uOrb},vertexShader:roadVS,
-    fragmentShader:`
-      uniform float uTime,uOrb; varying vec2 vUv; varying float vZ; varying float vDist;
-      void main(){
-        float e=abs(vUv.x-0.5)*2.0;
-        float done=smoothstep(uOrb-2.0,uOrb+2.0,vZ);
-        float edge=smoothstep(0.84,0.90,e)*(1.0-smoothstep(0.95,1.0,e));
-        float dash=step(0.5,fract((vZ-uTime*3.0)*0.10))*(1.0-smoothstep(0.010,0.026,abs(vUv.x-0.5)));
-        float cv=fract(vZ*0.045+e*0.9-uTime*0.45);
-        float chev=smoothstep(0.0,0.05,cv)*(1.0-smoothstep(0.05,0.12,cv))*(1.0-smoothstep(0.55,0.8,e))*0.5;
-        vec3 col=mix(vec3(0.015,0.075,0.075),vec3(0.03,0.20,0.15),done);
-        col=mix(col,mix(vec3(0.18,0.62,0.40),vec3(0.62,1.0,0.80),done),edge);
-        col+=vec3(0.30,0.95,0.70)*chev*(0.25+0.5*done);
-        col=mix(col,mix(vec3(0.85,0.82,0.70),vec3(1.0,0.87,0.42),done),dash*0.95);
-        float fog=smoothstep(140.0,470.0,vDist);
-        gl_FragColor=vec4(col,0.97-fog*0.9);
-      }`
-  }));
-  road.renderOrder=2; road.frustumCulled=false; scene.add(road);
-  const glow=new THREE.Mesh(ribbon(19,160,0.08),new THREE.ShaderMaterial({
-    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-    uniforms:{uOrb},vertexShader:roadVS,
-    fragmentShader:`
-      uniform float uOrb; varying vec2 vUv; varying float vZ; varying float vDist;
-      void main(){
-        float e=abs(vUv.x-0.5)*2.0, done=smoothstep(uOrb-2.0,uOrb+2.0,vZ);
-        float g=pow(1.0-e,2.2);
-        vec3 col=mix(vec3(0.16,0.55,0.35),vec3(0.55,1.0,0.75),done)*g*(0.16+0.34*done);
-        gl_FragColor=vec4(col*(1.0-smoothstep(140.0,420.0,vDist)),1.0);
-      }`
-  }));
-  glow.renderOrder=1; glow.frustumCulled=false; scene.add(glow);
-
-  /* ---- glow sprite helper (billboard, additive) ---- */
-  function glowQuad(size,r,g,b,alpha,pow){
-    const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShaderMaterial({
-      transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-      uniforms:{uC:{value:new THREE.Vector3(r,g,b)},uA:{value:alpha},uP:{value:pow}},
-      vertexShader:`varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-      fragmentShader:`uniform vec3 uC; uniform float uA,uP; varying vec2 vUv;
-        void main(){ float r=length(vUv-0.5)*2.0; float a=pow(max(1.0-r,0.0),uP)*uA; gl_FragColor=vec4(uC,a); }`
-    }));
-    m.frustumCulled=false; return m;
-  }
-
-  /* ---- you (orb) ---- */
-  const orb=new THREE.Group();
-  orb.add(new THREE.Mesh(new THREE.SphereGeometry(0.34,16,12),new THREE.MeshBasicMaterial({color:0xFEDE6D})));
-  const orbGlow=glowQuad(6,1.0,0.78,0.30,0.9,2.0); orb.add(orbGlow); scene.add(orb);
-
-  /* ---- checkpoint rings ---- */
-  const RZ=[-70,-155,-240];
-  const rings=RZ.map(z=>{
-    const grp=new THREE.Group();
-    const tm=new THREE.MeshBasicMaterial({color:0x9FFFCB});
-    grp.add(new THREE.Mesh(new THREE.TorusGeometry(6.2,0.12,10,72),tm));
-    const dm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
-      uniforms:{uC:{value:new THREE.Color(0.3,1.0,0.7)}},
-      vertexShader:`varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-      fragmentShader:`uniform vec3 uC; varying vec2 vUv; void main(){ float r=length(vUv-0.5)*2.0; float a=0.035+0.20*smoothstep(0.55,1.0,r); gl_FragColor=vec4(uC,a*(1.0-step(1.0,r))); }`});
-    const disc=new THREE.Mesh(new THREE.CircleGeometry(6.1,40),dm); grp.add(disc);
-    const k=pathX(z+0.5)-pathX(z-0.5);
-    grp.position.set(pathX(z),gH(z)+4.4,z); grp.rotation.y=Math.atan2(k,1);
-    scene.add(grp); return {grp,tm,dm,z};
-  });
-  const MINT=new THREE.Color(0x9FFFCB), GOLD=new THREE.Color(0xFEDE6D), DMINT=new THREE.Color(0.3,1.0,0.7), DGOLD=new THREE.Color(1.0,0.8,0.3);
-
-  /* ---- summit: beacon, flag, crown ---- */
-  const beam=new THREE.Mesh(new THREE.CylinderGeometry(0.2,1.8,110,20,1,true),new THREE.ShaderMaterial({
-    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{uTime},
-    vertexShader:`varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-    fragmentShader:`uniform float uTime; varying vec2 vUv; void main(){ float a=pow(1.0-vUv.y,1.5)*(0.42+0.08*sin(uTime*2.0)); gl_FragColor=vec4(mix(vec3(1.0,0.80,0.35),vec3(0.55,1.0,0.8),vUv.y),a); }`}));
-  beam.position.set(SUM.x,SUM.y+55,SUM.z); scene.add(beam);
-  const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,10,6),new THREE.MeshBasicMaterial({color:0xF9EDD7}));
-  pole.position.set(SUM.x,SUM.y+5,SUM.z); scene.add(pole);
-  const flag=new THREE.Mesh(new THREE.PlaneGeometry(4.4,2.6,12,1),new THREE.ShaderMaterial({
-    side:THREE.DoubleSide,uniforms:{uTime},
-    vertexShader:`uniform float uTime; varying float vX; void main(){ vec3 p=position; float w=(p.x+2.2)/4.4; p.y+=sin(p.x*2.0-uTime*4.0)*0.18*w; p.z+=sin(p.x*1.6-uTime*3.0)*0.22*w; vX=w; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0); }`,
-    fragmentShader:`varying float vX; void main(){ gl_FragColor=vec4(mix(vec3(1.0,0.87,0.42),vec3(0.9,0.57,0.02),vX),1.0); }`}));
-  flag.position.set(SUM.x+2.2,SUM.y+8.6,SUM.z); scene.add(flag);
-  const crown=new THREE.Mesh(new THREE.OctahedronGeometry(1,0),new THREE.MeshBasicMaterial({color:0xFEDE6D}));
-  crown.scale.set(1.5,2.6,1.5); crown.position.set(SUM.x,SUM.y+16,SUM.z); scene.add(crown);
-  const crownEdges=new THREE.LineSegments(new THREE.EdgesGeometry(crown.geometry),new THREE.LineBasicMaterial({color:0x8a4b00})); crown.add(crownEdges);
-  const halo=glowQuad(260,1.0,0.66,0.2,0.42,1.7); halo.position.set(SUM.x,SUM.y+22,SUM.z-30); scene.add(halo);
-  const crownGlow=glowQuad(26,1.0,0.85,0.4,0.55,2.4); crownGlow.position.copy(crown.position); scene.add(crownGlow);
-
-  /* ---- floating crystals (instanced) ---- */
-  scene.add(new THREE.AmbientLight(0xa8f0d8,1.0));
-  const sun=new THREE.DirectionalLight(0xffe0a8,2.6); sun.position.set(40,70,-120); scene.add(sun);
-  const NC=44, cr=new THREE.InstancedMesh(new THREE.OctahedronGeometry(1,0),new THREE.MeshLambertMaterial({flatShading:true}),NC);
-  const cd=[]; const pal=[0x9FFFCB,0xB1DC67,0x7AE582,0xFEDE6D,0xE59101,0xD7F4EA];
-  const rnd=(a,b)=>a+Math.random()*(b-a);
-  for(let i=0;i<NC;i++){
-    const z=rnd(10,-345), s=Math.random()<.5?-1:1, off=s*rnd(8,24);
-    cd.push({x:pathX(z)+off,y:gH(z)+rnd(2,15),z,sc:rnd(.3,.95),sp:rnd(.4,1.1),ph:rnd(0,6.28),rx:rnd(.2,.8),ry:rnd(.2,.8)});
-    cr.setColorAt(i,new THREE.Color(pal[i%pal.length]));
-  }
-  cr.instanceMatrix.setUsage(THREE.DynamicDrawUsage); cr.frustumCulled=false; scene.add(cr);
-
-  /* ---- floating study cards (instanced planes, canvas texture) ---- */
-  const cv=document.createElement('canvas'); cv.width=512; cv.height=340; const cx=cv.getContext('2d');
-  (function(){
-    const rr=(x,y,w,h,r)=>{cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();};
-    rr(6,6,500,328,34); cx.fillStyle='rgba(4,36,36,0.94)'; cx.fill(); cx.lineWidth=4; cx.strokeStyle='rgba(159,255,203,0.7)'; cx.stroke();
-    cx.fillStyle='rgba(159,255,203,0.9)'; rr(40,36,150,16,8); cx.fill();
-    for(let i=0;i<3;i++){
-      const y=96+i*70; cx.beginPath(); cx.arc(64,y+14,18,0,6.283);
-      if(i<2){cx.fillStyle='#9FFFCB';cx.fill(); cx.strokeStyle='#021a1c';cx.lineWidth=5;cx.beginPath();cx.moveTo(55,y+14);cx.lineTo(62,y+22);cx.lineTo(75,y+6);cx.stroke();}
-      else{cx.strokeStyle='rgba(255,255,255,0.4)';cx.lineWidth=4;cx.stroke();}
-      cx.fillStyle=i<2?'rgba(255,255,255,0.85)':'rgba(255,255,255,0.35)'; rr(100,y+4,[300,250,330][i],20,10); cx.fill();
-    }
-    cx.fillStyle='rgba(255,255,255,0.1)'; rr(40,304,432,10,5); cx.fill(); cx.fillStyle='#FEDE6D'; rr(40,304,290,10,5); cx.fill();
-  })();
-  const tex=new THREE.CanvasTexture(cv); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=4;
-  const NK=14, cards=new THREE.InstancedMesh(new THREE.PlaneGeometry(3.0,2.0),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.DoubleSide}),NK);
-  const kd=[]; const tint=[0xffffff,0xd8fff0,0xfff2c8];
-  for(let i=0;i<NK;i++){
-    const z=12-i*(350/NK)-rnd(0,10), s=i%2?-1:1, off=s*rnd(9,22);
-    kd.push({x:pathX(z)+off,y:gH(z)+rnd(4,11),z,ph:rnd(0,6.28),s,sc:rnd(.9,1.5)});
-    cards.setColorAt(i,new THREE.Color(tint[i%3]));
-  }
-  cards.instanceMatrix.setUsage(THREE.DynamicDrawUsage); cards.frustumCulled=false; cards.renderOrder=3; scene.add(cards);
-
-  /* ---- stars + drifting light motes (Points) ---- */
-  const ptVS=(extra,body)=>`uniform float uTime,uScale; varying float vA; varying vec3 vC; ${extra} void main(){ ${body} }`;
-  const NS=650, sp=new Float32Array(NS*3), ss=new Float32Array(NS), sph=new Float32Array(NS);
-  for(let i=0;i<NS;i++){
-    const u=Math.random()*6.283, v=Math.pow(Math.random(),.7)*0.96+0.04, r=Math.sqrt(1-v*v)*700;
-    sp.set([Math.cos(u)*r,v*700,Math.sin(u)*r],i*3); ss[i]=rnd(1.2,3.0); sph[i]=Math.random();
-  }
-  const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.BufferAttribute(sp,3)); sg.setAttribute('aS',new THREE.BufferAttribute(ss,1)); sg.setAttribute('aP',new THREE.BufferAttribute(sph,1));
-  const uScale={value:dpr};
-  const stars=new THREE.Points(sg,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uTime,uScale},
-    vertexShader:ptVS('attribute float aS,aP;',`vec4 mv=modelViewMatrix*vec4(position,1.0); gl_Position=projectionMatrix*mv; gl_PointSize=aS*uScale; vA=(0.5+0.5*sin(uTime*(0.7+aP)+aP*40.0))*smoothstep(0.02,0.3,position.y/700.0); vC=vec3(0.8,1.0,0.92);`),
-    fragmentShader:`varying float vA; varying vec3 vC; void main(){ float r=length(gl_PointCoord-0.5)*2.0; gl_FragColor=vec4(vC,smoothstep(1.0,0.0,r)*vA); }`}));
-  stars.frustumCulled=false; stars.renderOrder=-1; scene.add(stars);
-
-  const NM=520, mp=new Float32Array(NM*3), md=new Float32Array(NM*4);
-  for(let i=0;i<NM;i++){
-    const z=rnd(24,-350), off=rnd(-34,34);
-    mp.set([pathX(z)+off,gH(z)+rnd(.5,16),z],i*3); md.set([Math.random(),rnd(.6,1.6),rnd(.8,2.2),rnd(.4,1.8)],i*4);
-  }
-  const mg=new THREE.BufferGeometry(); mg.setAttribute('position',new THREE.BufferAttribute(mp,3)); mg.setAttribute('aD',new THREE.BufferAttribute(md,4));
-  const motes=new THREE.Points(mg,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uTime,uScale},
-    vertexShader:ptVS('attribute vec4 aD;',`vec3 p=position; float cyc=fract(aD.x+uTime*aD.y*0.02); p.y+=cyc*9.0; p.x+=sin(uTime*0.4+aD.x*30.0)*aD.w; p.z+=cos(uTime*0.33+aD.x*20.0)*aD.w; vec4 mv=modelViewMatrix*vec4(p,1.0); gl_Position=projectionMatrix*mv; gl_PointSize=aD.z*uScale*(46.0/-mv.z); vA=sin(cyc*3.14159)*(1.0-smoothstep(110.0,300.0,-mv.z)); vC=aD.x>0.82?vec3(1.0,0.86,0.42):(aD.x>0.5?vec3(0.72,0.92,0.42):vec3(0.62,1.0,0.8));`),
-    fragmentShader:`varying float vA; varying vec3 vC; void main(){ float r=length(gl_PointCoord-0.5)*2.0; gl_FragColor=vec4(vC,pow(max(1.0-r,0.0),1.6)*vA); }`}));
-  motes.frustumCulled=false; scene.add(motes);
-
-  /* ---- DOM labels projected from 3D ---- */
-  const gates=$$('.gate'), v3=new THREE.Vector3();
-  function place(el,x,y,z,showNear,showFar){
-    v3.set(x,y,z); const d=camera.position.distanceTo(v3); v3.project(camera);
-    const behind=v3.z>1; let o=behind?0:(sstep(showNear,showNear*2.2,d)*(1-sstep(showFar*.75,showFar,d)));
-    const px=(v3.x*.5+.5)*innerWidth, py=(-v3.y*.5+.5)*innerHeight;
-    el.classList.toggle('c',d>115&&!el.classList.contains('sum')); el.style.opacity=o.toFixed(3); el.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0)`;
-  }
-
-  /* ---- sizing ---- */
-  let W=1,H=1, offX=0;
-  function resize(){
-    W=innerWidth; H=innerHeight; renderer.setSize(W,H,false);
-    camera.aspect=W/H; camera.setViewOffset(W,H,offX,0,W,H); camera.updateProjectionMatrix();
-  }
-  addEventListener('resize',resize); resize();
-
-  /* ---- frame ---- */
-  const dummy=new THREE.Object3D(), look=new THREE.Vector3();
-  let spr=0, orbZ=-12, last=performance.now(), avg=0.016, frames=0, running=true, raf=0;
-  const heroArt=$('#heroArt');
-  function update(dt,t){
-    const maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-    const target=clamp01(scrollY/maxS);
-    spr = reduce ? target : spr+(target-spr)*(1-Math.exp(-dt*4.2));
-    const cz=12-spr*330, wide=W>820;
-    const sx=S.smx=(S.smx||0)+((S.mx)-(S.smx||0))*Math.min(1,dt*3), sy=S.smy=(S.smy||0)+((S.my)-(S.smy||0))*Math.min(1,dt*3);
-    camera.position.set(pathX(cz)*0.92+sx*1.5, gH(cz)+3.0+Math.sin(t*0.9)*0.07-sy*0.4, cz);
-    const lz=cz-30, rise=sstep(0.80,1.0,spr);
-    const ay=gH(lz)+1.8;
-    look.set(pathX(lz)*0.92+(SUM.x-pathX(lz)*0.92)*rise, ay+(SUM.y+4-ay)*rise, lz+(SUM.z-lz)*rise); camera.lookAt(look);
-    camera.rotateY(-sx*0.05); camera.rotateX(-sy*0.03);
-
-    const wantOff = wide ? (S.side==='left'?-0.15:S.side==='right'?0.15:0)*W : 0;
-    offX += (wantOff-offX)*(1-Math.exp(-dt*3));
-    camera.setViewOffset(W,H,offX,0,W,H);
-
-    uTime.value=t;
-    orbZ += ((cz-24)-orbZ)*(1-Math.exp(-dt*3)); uOrb.value=orbZ;
-    orb.position.set(pathX(orbZ),gH(orbZ)+1.0+Math.sin(t*2)*0.14,orbZ);
-    orbGlow.quaternion.copy(camera.quaternion);
-    for(const r of rings){
-      const passed=cz<r.z+4; const c=passed?GOLD:MINT;
-      r.tm.color.lerp(c,Math.min(1,dt*4)); r.dm.uniforms.uC.value.lerp(passed?DGOLD:DMINT,Math.min(1,dt*4));
-      const s=1+0.015*Math.sin(t*2+r.z); r.grp.scale.set(s,s,1);
-    }
-    beam.rotation.y=t*0.2; flag.visible=true; crown.rotation.y=t*0.9; crown.position.y=SUM.y+16+Math.sin(t*1.3)*0.5; crownGlow.position.y=crown.position.y;
-    halo.quaternion.copy(camera.quaternion); crownGlow.quaternion.copy(camera.quaternion);
-    stars.position.copy(camera.position);
-
-    for(let i=0;i<NC;i++){const c=cd[i]; dummy.position.set(c.x,c.y+Math.sin(t*c.sp+c.ph)*0.7,c.z); dummy.rotation.set(t*c.rx+c.ph,t*c.ry,0); dummy.scale.setScalar(c.sc); dummy.updateMatrix(); cr.setMatrixAt(i,dummy.matrix);}
-    cr.instanceMatrix.needsUpdate=true;
-    for(let i=0;i<NK;i++){const c=kd[i]; dummy.position.set(c.x,c.y+Math.sin(t*.8+c.ph)*0.5,c.z); dummy.rotation.set(0,Math.atan2(pathX(c.z)-c.x,6)*0.9+c.s*0.5+Math.sin(t*.4+c.ph)*0.18,Math.sin(t*.6+c.ph)*0.07); dummy.scale.setScalar(c.sc); dummy.updateMatrix(); cards.setMatrixAt(i,dummy.matrix);}
-    cards.instanceMatrix.needsUpdate=true;
-
-    place(gates[0],rings[0].grp.position.x,rings[0].grp.position.y+7.2,rings[0].z,10,330);
-    place(gates[1],rings[1].grp.position.x,rings[1].grp.position.y+7.2,rings[1].z,10,330);
-    place(gates[2],rings[2].grp.position.x,rings[2].grp.position.y+7.2,rings[2].z,10,330);
-    place(gates[3],SUM.x,SUM.y+30,SUM.z,12,520);
-
-    if(heroArt && scrollY<innerHeight*1.2 && !reduce){ heroArt.style.setProperty('--px',sx.toFixed(3)); heroArt.style.setProperty('--py',sy.toFixed(3)); }
-  }
-  function frame(now){
-    if(!running) return; raf=requestAnimationFrame(frame);
-    const dt=Math.min((now-last)/1000,0.05); last=now;
-    update(dt,reduce?3:now/1000); renderer.render(scene,camera);
-    avg=avg*0.95+dt*0.05; frames++;
-    if(frames>90 && frames%90===0){            /* adaptive resolution */
-      if(avg>0.028 && dpr>1){ dpr=1; renderer.setPixelRatio(dpr); uScale.value=dpr; resize(); }
-      else if(avg>0.040 && dpr>0.75){ dpr=0.75; renderer.setPixelRatio(dpr); uScale.value=dpr; resize(); }
-    }
-  }
-  if(reduce){
-    let pend=false; const rq=()=>{ if(pend) return; pend=true; requestAnimationFrame(()=>{pend=false; update(1,3); renderer.render(scene,camera);}); };
-    addEventListener('scroll',rq,{passive:true}); addEventListener('resize',rq); rq();
-  }else{
-    raf=requestAnimationFrame(frame);
-    document.addEventListener('visibilitychange',()=>{ if(document.hidden){running=false;cancelAnimationFrame(raf);} else if(!running){running=true;last=performance.now();raf=requestAnimationFrame(frame);} });
-  }
-  root.classList.add('gl-ready');
-  if(location.hash.includes('debug')) window.__rr={renderer,scene,camera,update,THREE};
-}
-</script>
-<div class="toast" id="toast" role="status"></div>
 <script>
+/* ---- homepage auth: show logged-in state or login/signup ---- */
+const SB_URL = "https://kwrtajyhifvlasqierkf.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3cnRhanloaWZ2bGFzcWllcmtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyNDAzMTgsImV4cCI6MjEwNTgxNjMxOH0.-JGBHqcLVLDv2XG70E16a0P3G9s7cZQJwEeoFjsopmw";
+const SB_SESSION = "sb-kwrtajyhifvlasqierkf-auth-token";
 const LEAD_KEY = "arivupro-rankroad-lead";
-const LEAD_URL = "https://script.google.com/macros/s/AKfycbwnI7kau0krWyqoa4Zc7Q-PmsEj7CWLJhLaGBaPex37O_e8Itj-2MgIR53_lJyqVtyo1A/exec";
-let S = {name:"", phone:"", email:"", leadSent:false};
-try{ const r = JSON.parse(localStorage.getItem(LEAD_KEY)); if(r) S = Object.assign(S, r); }catch(e){}
-if(!S.email){   // details typed on the old form but only kept inside a course's saved data
-  for(const k of ["foundation","g1","g2","both"].flatMap(c=>["arivupro-rankroad-"+c+"-jan27-v2", c==="foundation"?"arivupro-rankroad-jan27-v1":"arivupro-rankroad-"+c+"-jan27-v1"])){
-    try{ const o = JSON.parse(localStorage.getItem(k)); if(o && o.email && o.phone){ S = {name:o.name||"", phone:o.phone, email:o.email, leadSent:!!o.leadSent}; break; } }catch(e){}
+const FOLDER = {foundation:"foundation/",g1:"inter-group1/",g2:"inter-group2/",both:"inter-both/",cfg1:"ca-final-group1/",cfg2:"ca-final-group2/",cfboth:"ca-final-both/",cseet:"cseet/",csg1:"cs-executive-group1/",csg2:"cs-executive-group2/",csboth:"cs-executive-both/",cspg1:"cs-professional-group1/",cspg2:"cs-professional-group2/",cspboth:"cs-professional-both/"};
+
+let _sb = null;
+function getSB(){
+  if(_sb) return Promise.resolve(_sb);
+  return new Promise((ok,no)=>{
+    const s=document.createElement('script');
+    s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js";
+    s.onload=()=>{ _sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}); ok(_sb); };
+    s.onerror=no;
+    document.head.appendChild(s);
+  });
+}
+
+function getSession(){
+  try{ const s=JSON.parse(localStorage.getItem(SB_SESSION)); return (s&&(s.user||(s.currentSession&&s.currentSession.user)))||null; }catch(e){ return null; }
+}
+
+function renderNav(user){
+  const slot=document.getElementById('profslot'); if(!slot) return;
+  if(user){
+    const nm=(user.user_metadata&&user.user_metadata.name||user.email||'?').trim();
+    const initial=nm.charAt(0).toUpperCase();
+    const course=user.user_metadata&&user.user_metadata.course;
+    const folder=course&&FOLDER[course]||'foundation/';
+    slot.innerHTML=`
+      <a class="btn btn-ghost" href="${folder}" style="font-size:13px">My roadmap</a>
+      <button class="btn btn-pri" id="logoutBtn" style="font-size:13px">${initial} · Log out</button>`;
+    document.getElementById('logoutBtn').onclick=doLogout;
+  } else {
+    slot.innerHTML=`<a class="btn btn-ghost" href="#" id="navLogin">Log in</a><a class="btn btn-pri" href="#" id="navSignup">Sign up</a>`;
+    document.getElementById('navLogin').onclick=e=>{e.preventDefault();alert('Please go into a course page and log in from there.');};
+    document.getElementById('navSignup').onclick=e=>{e.preventDefault();alert('Please go into a course page and sign up from there.');};
   }
 }
-const $ = s=>document.querySelector(s);
-const esc = s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function toast(msg,ms){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove("show"),ms||2400); }
-function validEmail(v){ return /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/.test((v||"").trim()); }
-function sendLead(data){ return fetch(LEAD_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({ts:new Date().toISOString(),app:"landing"},data))}); }
-function saveSharedLead(d){ try{ localStorage.setItem(LEAD_KEY, JSON.stringify(d)); }catch(e){} }
+
+async function doLogout(){
+  try{
+    const sb=await getSB();
+    await sb.auth.signOut({scope:'local'});
+  }catch(e){}
+  try{ localStorage.removeItem(SB_SESSION); }catch(e){}
+  try{ localStorage.removeItem(LEAD_KEY); }catch(e){}
+  renderNav(null);
+}
+
+// init
+renderNav(getSession());
 </script>
-<script>
-/* ================= Rank Road accounts: sign up / log in, profile menu, and keeping progress in the student's account =================
-   Runs inside a course app (CFG defined) and on the home page. Progress is always saved on the device first; when logged in
-   it is also saved to Supabase a few seconds later.
-   App globals used: S, CFG, WIZ, flush, save, regen, show, refreshHeader, defaultDay, badgeList, prevBadges, selDay, sendProgress.
-   Shared globals (app + home page): S, LEAD_KEY, toast, esc, $, validEmail, sendLead, saveSharedLead.                        */
-const ACC = (() => {
-  const IN_APP = typeof CFG !== "undefined";
-  const COURSE = IN_APP ? CFG.id : null;
-  const ASSETS = IN_APP ? "../assets/" : "assets/";
-  const FOLDER = {foundation: "foundation/", g1: "inter-group1/", g2: "inter-group2/", both: "inter-both/", cfg1: "ca-final-group1/", cfg2: "ca-final-group2/", cfboth: "ca-final-both/", cseet: "cseet/", csg1: "cs-executive-group1/", csg2: "cs-executive-group2/", csboth: "cs-executive-both/", cspg1: "cs-professional-group1/", cspg2: "cs-professional-group2/", cspboth: "cs-professional-both/", "cma-foundation": "cma-foundation/", "cma-inter-g1": "cma-inter-group1/", "cma-inter-g2": "cma-inter-group2/", "cma-inter-both": "cma-inter-both/", "cma-final-g3": "cma-final-group3/", "cma-final-g4-spmbv": "cma-final-group4-spmbv/", "cma-final-both-spmbv": "cma-final-both-spmbv/", "cma-final-g4-rmbi": "cma-final-group4-rmbi/", "cma-final-both-rmbi": "cma-final-both-rmbi/", "cma-final-g4-ents": "cma-final-group4-ents/", "cma-final-both-ents": "cma-final-both-ents/"};
-  const COURSE_NAME = {foundation: "CA Foundation", g1: "CA Inter Group I", g2: "CA Inter Group II", both: "CA Inter Both Groups", cfg1: "CA Final Group I", cfg2: "CA Final Group II", cfboth: "CA Final Both Groups", cseet: "CS CSEET", csg1: "CS Executive Module I", csg2: "CS Executive Module II", csboth: "CS Executive Both Modules", cspg1: "CS Professional Module I", cspg2: "CS Professional Module II", cspboth: "CS Professional Both Modules", "cma-foundation": "CMA Foundation", "cma-inter-g1": "CMA Inter Group I", "cma-inter-g2": "CMA Inter Group II", "cma-inter-both": "CMA Inter Both Groups", "cma-final-g3": "CMA Final Group III", "cma-final-g4-spmbv": "CMA Final Group IV · SPMBV", "cma-final-both-spmbv": "CMA Final Both Groups · SPMBV", "cma-final-g4-rmbi": "CMA Final Group IV · RMBI", "cma-final-both-rmbi": "CMA Final Both Groups · RMBI", "cma-final-g4-ents": "CMA Final Group IV · ENTS", "cma-final-both-ents": "CMA Final Both Groups · ENTS"};
-  const SB_URL = "https://kwrtajyhifvlasqierkf.supabase.co";
-  const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3cnRhanloaWZ2bGFzcWllcmtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyNDAzMTgsImV4cCI6MjEwNTgxNjMxOH0.-JGBHqcLVLDv2XG70E16a0P3G9s7cZQJwEeoFjsopmw";
-  const SB_SESSION = "sb-kwrtajyhifvlasqierkf-auth-token";
-  const LIB_SB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1/dist/umd/supabase.js";
-  const LIB_PHONE = "https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.14/bundle/libphonenumber-min.js";
-  const COURSES = ["foundation", "g1", "g2", "both", "cfg1", "cfg2", "cfboth", "cseet", "csg1", "csg2", "csboth", "cspg1", "cspg2", "cspboth", "cma-foundation", "cma-inter-g1", "cma-inter-g2", "cma-inter-both", "cma-final-g3", "cma-final-g4-spmbv", "cma-final-both-spmbv", "cma-final-g4-rmbi", "cma-final-both-rmbi", "cma-final-g4-ents", "cma-final-both-ents"];
-  const keyOf = c => "arivupro-rankroad-" + c + "-jan27-v2";
-  const oldKeyOf = c => c === "foundation" ? "arivupro-rankroad-jan27-v1" : "arivupro-rankroad-" + c + "-jan27-v1";
-  const metaKey = c => keyOf(c) + "-sync";
-  const LATER = "arivupro-rankroad-acct-later";
-  const MIN_PW = 8;
-  const OFFLINE = "You're offline. Please connect to the internet and try again — your study plan still works offline.";
-  const PROFILE_MODES = ["profile", "name", "chgpw", "chgemail", "emailcode", "clear"];
-
-  let sb = null, sbP = null, phP = null, user = null, seq = 0, pushT = null, chain = Promise.resolve(), lastSaved = 0, lastErr = false;
-  let M = null, timer = null;
-
-  const ls = {
-    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
-    del(k) { try { localStorage.removeItem(k); } catch (e) {} },
-  };
-  function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
-  function client() {
-    if (sb) return Promise.resolve(sb);
-    if (!sbP) sbP = loadScript(LIB_SB).then(() => (sb = window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: false}})))
-      .catch(e => { sbP = null; throw e; });
-    return sbP;
-  }
-  function phoneLib() {
-    if (window.libphonenumber) return Promise.resolve(window.libphonenumber);
-    if (!phP) phP = loadScript(LIB_PHONE).then(() => window.libphonenumber).catch(() => { phP = null; return null; });
-    return phP;
-  }
-
-  /* ---------------- local copies of each course ---------------- */
-  const blank = () => ({name: "", phone: "", email: "", leadSent: false, days: {}, scores: {}, tests: {}, rating: {}, seenBadges: [], plan: null});
-  function readLocal(c) {
-    if (c === COURSE) return S;
-    const v2 = ls.get(keyOf(c)); if (v2) return v2;
-    const o = ls.get(oldKeyOf(c)); if (!o) return null;
-    const st = blank(); ["name", "phone", "email", "leadSent", "scores", "tests", "rating"].forEach(k => { if (o[k]) st[k] = o[k]; });
-    return st;
-  }
-  function currentTab() { const b = document.querySelector('nav.tabs button[aria-selected="true"]'); return (b && b.dataset.tab) || "today"; }
-  function writeLocal(c, st) {
-    if (c !== COURSE) { ls.set(keyOf(c), st); return; }
-    S = Object.assign(blank(), st); flush(); regen(); selDay = defaultDay();
-    prevBadges = new Set(badgeList().filter(b => b[3]).map(b => b[1]));
-    refreshHeader(); if (!WIZ) show(currentTab());
-  }
-  function persistProfile() {
-    if (IN_APP) flush();
-    saveSharedLead({name: S.name, phone: S.phone, email: S.email, leadSent: !!S.leadSent});
-  }
-  const hasData = st => !!st && (!!st.plan
-    || Object.values(st.days || {}).some(d => d && ((d.t && Object.keys(d.t).length) || d.note || d.hrs != null || d.focus))
-    || ["scores", "tests", "rating"].some(k => Object.values(st[k] || {}).some(v => v != null && v !== "" && v !== 0)));
-  const getMeta = c => ls.get(metaKey(c)) || {uid: null, rev: 0, dirty: false};
-  const setMeta = (c, m) => ls.set(metaKey(c), m);
-  const registered = () => !!(S.leadSent || (S.email && S.phone));
-  const myCourse = () => (IN_APP ? COURSE : (user && user.user_metadata && user.user_metadata.course)) || null;
-  /* the course this device has been used for most recently (or has the most progress in) */
-  function localCourse() {
-    let best = null, bestKey = [-1, -1];
-    for (const c of COURSES) {
-      const st = readLocal(c); if (!st) continue;
-      const activity = Object.values(st.days || {}).reduce((a, d) => a + Object.keys((d && d.t) || {}).length, 0)
-        + ["scores", "tests", "rating"].reduce((a, k) => a + Object.values(st[k] || {}).filter(v => v != null && v !== "").length, 0) + (st.plan ? 1 : 0);
-      const key = [st.savedAt || 0, activity];
-      if (key[0] > bestKey[0] || (key[0] === bestKey[0] && key[1] > bestKey[1])) { best = c; bestKey = key; }
-    }
-    return best;
-  }
-
-  /* two copies of the same course (this device + the account): ticks from both are kept, newest values win */
-  function merge(a, b) {
-    if (!b) return a; if (!a) return b;
-    const newer = (a.savedAt || 0) >= (b.savedAt || 0) ? a : b, older = newer === a ? b : a;
-    const out = JSON.parse(JSON.stringify(newer));
-    for (const k of ["scores", "tests", "rating"]) out[k] = Object.assign({}, older[k] || {}, newer[k] || {});
-    if (JSON.stringify(a.plan || null) === JSON.stringify(b.plan || null)) {
-      out.days = {};
-      for (const d of new Set([...Object.keys(a.days || {}), ...Object.keys(b.days || {})])) {
-        const n = (newer.days || {})[d] || {}, o = (older.days || {})[d] || {};
-        out.days[d] = Object.assign({}, o, n, {t: Object.assign({}, o.t || {}, n.t || {})});
-      }
-    }
-    for (const k of ["name", "phone", "email"]) if (!out[k]) out[k] = older[k] || "";
-    out.leadSent = !!(a.leadSent || b.leadSent);
-    out.seenBadges = [...new Set([...(a.seenBadges || []), ...(b.seenBadges || [])])];
-    return out;
-  }
-
-  /* ---------------- saving to / loading from the account ---------------- */
-  function push(c) { const p = chain.then(() => pushOnce(c)); chain = p.catch(() => {}); return p; }
-  async function pushOnce(c) {
-    if (!user || !navigator.onLine) return false;
-    try {
-      for (let i = 0; i < 4; i++) {
-        const m = getMeta(c), s0 = seq, st = readLocal(c);
-        if (!st) return true;
-        const {data, error} = await sb.rpc("save_progress", {p_course: c, p_state: st, p_base_rev: m.uid === user.id ? (m.rev || 0) : 0});
-        if (error) throw error;
-        if (data.ok) {
-          const still = c === COURSE && seq !== s0;
-          setMeta(c, {uid: user.id, rev: data.rev, dirty: still});
-          lastSaved = Date.now(); lastErr = false;
-          if (still) schedule();
-          return true;
-        }
-        writeLocal(c, merge(readLocal(c), data.state));
-        setMeta(c, {uid: user.id, rev: data.rev, dirty: true});
-      }
-      return false;
-    } catch (e) { lastErr = true; throw e; }
-    finally { statusRefresh(); }
-  }
-  function schedule() { clearTimeout(pushT); pushT = setTimeout(() => push(COURSE).catch(() => {}), 2500); }
-  function changed() {
-    seq++;
-    if (!user || !IN_APP) return;
-    const m = getMeta(COURSE); setMeta(COURSE, {uid: user.id, rev: m.uid === user.id ? m.rev : 0, dirty: true});
-    schedule(); statusRefresh();
-  }
-  async function pull(c) {
-    const {data, error} = await sb.from("progress").select("state,rev").eq("course", c).maybeSingle();
-    if (error) throw error;
-    const m = getMeta(c);
-    let local = readLocal(c);
-    if (local && hasData(local) && m.uid !== user.id && local.email && user.email && local.email.toLowerCase() !== user.email.toLowerCase()) {
-      ls.set(keyOf(c) + "-other-" + Date.now(), local);                  // someone else's progress on this device: keep it aside, don't mix it in
-      ls.del(oldKeyOf(c)); if (c !== COURSE) ls.del(keyOf(c)); else writeLocal(c, blank());
-      local = null;
-    }
-    if (!data) {
-      setMeta(c, {uid: user.id, rev: 0, dirty: !!(local && hasData(local))});
-      if (local && hasData(local)) await push(c);
-      return;
-    }
-    if (m.uid === user.id && !m.dirty) {
-      if (m.rev !== data.rev) { writeLocal(c, data.state); setMeta(c, {uid: user.id, rev: data.rev, dirty: false}); }
-      return;
-    }
-    if (m.uid === user.id && m.rev === data.rev) { await push(c); return; }
-    const mixed = local && hasData(local);
-    writeLocal(c, mixed ? merge(local, data.state) : data.state);
-    setMeta(c, {uid: user.id, rev: data.rev, dirty: !!mixed});
-    if (mixed) await push(c);
-  }
-  async function syncDirty() { for (const c of COURSES) { const m = getMeta(c); if (m.dirty && m.uid === user.id) await push(c).catch(() => {}); } }
-  function rememberCourse() {
-    if (IN_APP && user && (user.user_metadata || {}).course !== COURSE)
-      sb.auth.updateUser({data: {course: COURSE}}).then(r => { if (r && r.data && r.data.user) user = r.data.user; }).catch(() => {});
-  }
-
-  async function afterAccount(info) {
-    S.name = info.name; S.phone = info.phone; S.email = user.email; S.leadSent = true;
-    if (IN_APP) S.savedAt = Date.now();
-    persistProfile();
-    sendLead({name: S.name, phone: S.phone, email: S.email, country: info.country, source: info.kind === "upgrade" ? "Old form → account" : "New signup", account: "Yes"}).catch(() => {});
-    for (const c of COURSES) {                                            // everything this device has, for every course
-      const st = readLocal(c);
-      if (c !== COURSE && st && !ls.get(keyOf(c))) ls.set(keyOf(c), st);
-      if (st && hasData(st)) { setMeta(c, {uid: user.id, rev: 0, dirty: true}); await push(c).catch(() => {}); }
-      else setMeta(c, {uid: user.id, rev: 0, dirty: false});
-    }
-    if (typeof sendProgress === "function") sendProgress(false);
-  }
-  async function afterLogin(msg) {
-    let prof = null;
-    try { prof = (await sb.from("students").select("name,phone").eq("id", user.id).maybeSingle()).data; } catch (e) {}
-    if (IN_APP) { try { await pull(COURSE); } catch (e) {} }
-    if (prof) { S.name = prof.name || S.name; S.phone = prof.phone || S.phone; }
-    S.email = user.email; S.leadSent = true;
-    persistProfile();
-    const first = S.name ? ", " + S.name.split(" ")[0] : "";
-    if (!IN_APP) {
-      const c = myCourse() || localCourse();
-      if (c && FOLDER[c]) { closeModal(); toast("Welcome back" + first + " — opening your plan…", 3000); location.href = FOLDER[c]; return; }
-      closeModal(); headerBtn(); toast("Welcome back" + first + "! Pick your course below.", 4000); scrollToCourses(); return;
-    }
-    closeModal(); refreshHeader(); rememberCourse();
-    show(!S.plan && !hasData(S) ? "plan" : currentTab() === "plan" ? "today" : currentTab());
-    toast(msg || "Welcome back" + first + " — your progress is here.", 4000);
-    if (typeof sendProgress === "function") sendProgress(false);
-  }
-  function scrollToCourses() { const g = document.getElementById("picker"); if (g) g.scrollIntoView({behavior: "smooth", block: "start"}); }
-  async function logout(force) {
-    if (!force) {
-      await syncDirty();
-      if (COURSES.some(c => getMeta(c).dirty && hasData(readLocal(c)))) return "unsaved";
-    }
-    try { await sb.auth.signOut({scope: "local"}); } catch (e) {}
-    user = null;
-    for (const c of COURSES) { ls.del(keyOf(c)); ls.del(metaKey(c)); ls.del(oldKeyOf(c)); }
-    ls.del(LEAD_KEY);
-    closeModal();
-    if (IN_APP) { writeLocal(COURSE, blank()); show("today"); }
-    else { S = {name: "", phone: "", email: "", leadSent: false}; headerBtn(); }
-    toast("You're logged out. Your progress is safe in your account.", 3500);
-    if (IN_APP) openModal("login", {canLater: false});
-    return "ok";
-  }
-
-  /* ---------------- checking what students type ---------------- */
-  const POPULAR = ["gmail.com", "yahoo.com", "yahoo.in", "yahoo.co.in", "hotmail.com", "outlook.com", "live.com", "icloud.com", "rediffmail.com", "protonmail.com", "zoho.com", "ymail.com", "msn.com", "aol.com"];
-  const DISPOSABLE = ["mailinator.com", "10minutemail.com", "guerrillamail.com", "tempmail.com", "temp-mail.org", "yopmail.com", "trashmail.com", "sharklasers.com", "getnada.com", "dispostable.com", "maildrop.cc", "throwawaymail.com", "fakeinbox.com", "mintemail.com", "emailondeck.com", "mohmal.com", "tempmailo.com", "moakt.com", "tempail.com", "burnermail.io"];
-  function lev(a, b) {
-    const d = Array.from({length: a.length + 1}, (_, i) => [i]);
-    for (let j = 1; j <= b.length; j++) d[0][j] = j;
-    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    return d[a.length][b.length];
-  }
-  function suggest(email) {
-    const [u, dom] = email.split("@");
-    if (!dom || POPULAR.includes(dom)) return null;
-    let best = null;
-    for (const p of POPULAR) { const k = lev(dom, p); if (k <= 2 && (!best || k < best.k)) best = {p, k}; }
-    if (!best && /\.(con|cmo|comm|cm|om|vom|xom)$/.test(dom)) return u + "@" + dom.replace(/\.[a-z]+$/, ".com");
-    return best ? u + "@" + best.p : null;
-  }
-  async function domainOk(dom) {
-    const q = async type => {
-      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 3500);
-      try { return await (await fetch("https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(dom) + "&type=" + type, {headers: {accept: "application/dns-json"}, signal: ctl.signal})).json(); }
-      finally { clearTimeout(t); }
-    };
-    try {
-      const mx = await q("MX");
-      if (mx.Status === 3) return false;
-      if ((mx.Answer || []).some(a => a.type === 15)) return true;
-      return ((await q("A")).Answer || []).length > 0;
-    } catch (e) { return true; }                                           // can't check right now: don't block the student
-  }
-  async function checkEmail(full) {
-    const e = (M.email || "").trim().toLowerCase(); M.email = e;
-    if (!e) { M.err.email = "Please type your email."; return false; }
-    if (!validEmail(e)) { M.err.email = "That doesn't look like an email. Example: <b>name@gmail.com</b>"; return false; }
-    if (!full) return true;
-    const dom = e.split("@")[1];
-    if (DISPOSABLE.includes(dom)) { M.err.email = "Please use your personal email, like Gmail. You'll need it if you ever forget your password."; return false; }
-    const s = suggest(e);
-    if (s && M.noSugg !== e) {
-      M.err.email = `Did you mean <b>${esc(s)}</b>? <span class="acc-sugg"><button type="button" class="linkbtn" data-act="sugg-yes" data-v="${esc(s)}">Yes, fix it</button> <button type="button" class="linkbtn" data-act="sugg-no">No, my email is correct</button></span>`;
-      return false;
-    }
-    if (!(await domainOk(dom))) { M.err.email = "We can't find this email provider. Please check the spelling after the @."; return false; }
-    return true;
-  }
-
-  const TOP = [["IN", "India", 91], ["AE", "United Arab Emirates", 971], ["SA", "Saudi Arabia", 966], ["QA", "Qatar", 974], ["OM", "Oman", 968], ["KW", "Kuwait", 965], ["BH", "Bahrain", 973], ["NP", "Nepal", 977], ["LK", "Sri Lanka", 94], ["BD", "Bangladesh", 880], ["SG", "Singapore", 65], ["MY", "Malaysia", 60], ["GB", "United Kingdom", 44], ["US", "United States", 1], ["CA", "Canada", 1], ["AU", "Australia", 61]];
-  let regionNames = null; try { regionNames = new Intl.DisplayNames(["en"], {type: "region"}); } catch (e) {}
-  const countryName = cc => { const t = TOP.find(x => x[0] === cc); return t ? t[1] : (regionNames ? regionNames.of(cc) : cc); };
-  const callingCode = cc => { const t = TOP.find(x => x[0] === cc); if (t) return String(t[2]); try { return window.libphonenumber.getCountryCallingCode(cc); } catch (e) { return ""; } };
-  function countryOptions() {
-    const opt = ([cc, nm, code]) => `<option value="${cc}" ${cc === M.cc ? "selected" : ""}>${esc(nm)} (+${code})</option>`;
-    let h = TOP.map(opt).join("");
-    const lib = window.libphonenumber;
-    if (lib) {
-      const rest = lib.getCountries().filter(cc => !TOP.some(t => t[0] === cc)).map(cc => [cc, countryName(cc), lib.getCountryCallingCode(cc)]).sort((a, b) => a[1].localeCompare(b[1]));
-      h += `<option disabled>──────────</option>` + rest.map(opt).join("");
-    }
-    return h;
-  }
-  function splitPhone(p) {
-    const s = String(p || ""), d = s.replace(/\D/g, "");
-    if (/^\+91\d{10}$/.test(s.replace(/\s/g, ""))) return {cc: "IN", national: d.slice(2), valid: /^[6-9]/.test(d.slice(2))};
-    if (/^[6-9]\d{9}$/.test(d)) return {cc: "IN", national: d, valid: true};
-    if (s.startsWith("+") && window.libphonenumber) {
-      const x = window.libphonenumber.parsePhoneNumberFromString(s);
-      if (x && x.country) return {cc: x.country, national: x.nationalNumber, valid: x.isValid()};
-    }
-    return {cc: "IN", national: d, valid: false};
-  }
-  function phoneCheck(cc, raw) {
-    let d = String(raw || "").replace(/\D/g, "");
-    const nm = countryName(cc), code = callingCode(cc);
-    if (!d) return {err: "Please type your mobile number."};
-    if (cc === "IN") {
-      d = d.replace(/^0+/, ""); if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
-      if (d.length !== 10) return {err: `Indian mobile numbers have 10 digits. You've typed ${d.length}.`};
-      if (!/^[6-9]/.test(d)) return {err: "Indian mobile numbers start with 6, 7, 8 or 9."};
-      return {e164: "+91" + d, country: "IN"};
-    }
-    const lib = window.libphonenumber;
-    if (lib) {
-      let p = lib.parsePhoneNumberFromString(d, cc);
-      if (!(p && p.isValid())) { const p2 = lib.parsePhoneNumberFromString("+" + d); if (p2 && p2.isValid() && p2.country === cc) p = p2; }
-      if (p && p.isValid()) return {e164: p.number, country: cc};
-      const L = lib.validatePhoneNumberLength(d, cc);
-      if (L === "TOO_SHORT") return {err: `This number is too short for ${nm}. Please check it.`};
-      if (L === "TOO_LONG") return {err: `This number is too long for ${nm}. Please check it.`};
-      return {err: `This doesn't look like a ${nm} mobile number. Please check it.`};
-    }
-    d = d.replace(/^0+/, "");
-    if (d.length < 6 || d.length > 14) return {err: "Please check your mobile number."};
-    return {e164: "+" + code + d, country: cc};
-  }
-  function authMsg(e, ctx) {
-    const m = String((e && (e.message || e.error_description)) || "");
-    if (!navigator.onLine || /failed to fetch|networkerror|network request|load failed/i.test(m)) return "We couldn't reach the internet. Please check your connection and try again.";
-    if (/rate limit|too many|security purposes/i.test(m)) return "Too many tries in a short time. Please wait a minute and try again.";
-    if (ctx === "code" && /token|otp|expired|invalid/i.test(m)) return "That code isn't right, or it has expired. Check the latest email from us, or tap “send a new code”.";
-    if (/already registered|already been registered|already exists/i.test(m)) return ctx === "chgemail" ? "Another account already uses this email." : existsMsg();
-    if (/invalid login/i.test(m)) return "Email or password is not correct. Try again, or tap “Forgot password?”";
-    if (/password/i.test(m) && /different|same/i.test(m)) return "Please choose a different password from your old one.";
-    if (/password/i.test(m)) return "Please choose a stronger password — at least 8 characters, with letters and numbers.";
-    if (/sending|smtp|email/i.test(m)) return "We couldn't send the email just now. Please try again in a few minutes.";
-    return "Something went wrong. Please try again.";
-  }
-  const existsMsg = () => `You already have an account with this email. <button type="button" class="linkbtn" data-act="mode" data-m="login">Log in instead</button>`;
-
-  /* ---------------- the account window ---------------- */
-  function openModal(mode, opt = {}) {
-    closeModal();
-    const old = splitPhone(S.phone);
-    M = {mode, prev: mode, name: S.name || "", email: (S.email || "").trim(), cc: old.cc, phone: old.national, pw: "", pw0: "", code: "", err: {}, top: "", tone: "", busy: false, showPw: false,
-         canLater: opt.canLater != null ? opt.canLater : registered(), askPhone: mode !== "upgrade" || !old.valid, askName: mode === "upgrade" && !S.name, resendAt: 0};
-    if (mode === "chgemail") M.email = "";
-    const el = document.createElement("div"); el.className = "modal acctmodal"; document.body.appendChild(el);
-    el.addEventListener("click", onClick); el.addEventListener("input", onInput); el.addEventListener("change", onInput); el.addEventListener("submit", e => { e.preventDefault(); submit(); });
-    render(true);
-    phoneLib().then(lib => { if (lib && M && $("#acc-cc")) { $("#acc-cc").innerHTML = countryOptions(); if (M.mode === "upgrade" && !M.askPhone && !splitPhone(S.phone).valid) { M.askPhone = true; render(); } } });
-    timer = setInterval(resendLabel, 1000);
-  }
-  function closeModal() { const el = document.querySelector(".acctmodal"); if (el) el.remove(); M = null; clearInterval(timer); }
-  const wrap = (f, inner) => `<div class="acc-f ${M.err[f] ? "has-err" : ""}" data-for="${f}">${inner}<div class="lead-err">${M.err[f] || ""}</div></div>`;
-  function field(f, label, type, o = {}) {
-    return wrap(f, `<label class="fld" for="acc-${f}">${label}</label>
-      <input id="acc-${f}" data-f="${f}" type="${type}" value="${esc(M[f] || "")}" placeholder="${esc(o.ph || "")}" ${o.attrs || ""}>
-      ${o.hint ? `<div class="acc-hint">${o.hint}</div>` : ""}`);
-  }
-  function pwField(label, hint, auto, f = "pw") {
-    return wrap(f, `<label class="fld" for="acc-${f}">${label}</label>
-      <div class="acc-pw"><input id="acc-${f}" data-f="${f}" type="${M.showPw ? "text" : "password"}" value="${esc(M[f] || "")}" autocomplete="${auto}"><button type="button" class="acc-eye" data-act="eye" data-for="${f}">${M.showPw ? "Hide" : "Show"}</button></div>
-      ${hint ? `<div class="acc-hint">${hint}</div>` : ""}`);
-  }
-  function phoneField() {
-    return wrap("phone", `<label class="fld" for="acc-phone">Mobile number</label>
-      <div class="acc-phone"><select id="acc-cc" data-f="cc" aria-label="Country code">${countryOptions()}</select><input id="acc-phone" data-f="phone" type="tel" inputmode="numeric" autocomplete="tel-national" value="${esc(M.phone || "")}" placeholder="${M.cc === "IN" ? "10-digit mobile number" : "Mobile number"}"></div>`);
-  }
-  const small = h => `<p class="acc-small">${h}</p>`;
-  const act = (a, label, extra = "") => `<button type="button" class="linkbtn" data-act="${a}" ${extra}>${label}</button>`;
-  const first = () => (S.name || M.name || "").trim().split(" ")[0];
-  const back = small(act("mode", "Back", 'data-m="profile"'));
-  const emailAttrs = 'autocomplete="email" inputmode="email"';
-  const codeAttrs = 'inputmode="numeric" autocomplete="one-time-code" maxlength="10" class="acc-code"';
-  function codeHelp() { return small(`Didn't get it? Check your <b>Spam</b> or <b>Promotions</b> folder, or <button type="button" class="linkbtn" data-act="resend" id="acc-resend"></button>`); }
-  function render(focusFirst) {
-    const el = document.querySelector(".acctmodal"); if (!el || !M) return;
-    const m = M.mode, pwHint = "At least 8 characters — something you'll remember.";
-    let body = "", go = "", goCls = "gold", foot = "";
-    if (m === "signup") {
-      body = `<h2 id="acc-title">Start your Rank Road</h2><p class="muted">Create your free account. Your progress is saved safely, and you can open it on any phone or laptop.</p>
-        ${field("name", "Full name", "text", {ph: "e.g. Ananya Sharma", attrs: 'autocomplete="name"'})}
-        ${field("email", "Email", "email", {ph: "you@gmail.com", attrs: emailAttrs})}
-        ${phoneField()}${pwField("Create a password", pwHint, "new-password")}`;
-      go = "Create my account";
-      foot = small("Already have an account? " + act("mode", "Log in", 'data-m="login"'));
-    } else if (m === "login") {
-      body = `<h2 id="acc-title">Welcome back!</h2><p class="muted">Log in with the email and password you used before.</p>
-        ${field("email", "Email", "email", {ph: "you@gmail.com", attrs: emailAttrs})}${pwField("Password", "", "current-password")}`;
-      go = "Log in";
-      foot = small(act("mode", "Forgot password?", 'data-m="forgot"')) + small("New here? " + act("mode", "Create an account", `data-m="${registered() ? "upgrade" : "signup"}"`));
-    } else if (m === "upgrade") {
-      body = `<h2 id="acc-title">Good news${first() ? ", " + esc(first()) : ""}!</h2>
-        <p class="muted">You can now open Rank Road on <b>any phone or laptop</b> — and your progress is always safe. Just create a password. It takes 30 seconds.</p>
-        ${M.askName ? field("name", "Full name", "text", {ph: "e.g. Ananya Sharma", attrs: 'autocomplete="name"'}) : ""}
-        ${field("email", "Your email", "email", {hint: "Please check this is correct — we'll send you a code here.", attrs: emailAttrs})}
-        ${M.askPhone ? phoneField() : ""}${pwField("Create a password", pwHint, "new-password")}`;
-      go = "Save my progress";
-      foot = `<p class="acc-ok">✓ Everything you've done so far stays exactly as it is.</p>` + small("Already made an account on another phone? " + act("mode", "Log in", 'data-m="login"'));
-    } else if (m === "code") {
-      body = `<h2 id="acc-title">Check your email</h2><p class="muted">We've sent a 6-digit code to <b>${esc(M.email)}</b>. Type it below.</p>
-        ${field("code", "Your code", "text", {ph: "6-digit code", attrs: codeAttrs})}`;
-      go = "Confirm";
-      foot = codeHelp() + small("Wrong email? " + act("change", "Change it"));
-    } else if (m === "forgot") {
-      body = `<h2 id="acc-title">Forgot your password? No problem.</h2><p class="muted">Type your email and we'll send you a 6-digit code.</p>
-        ${field("email", "Email", "email", {ph: "you@gmail.com", attrs: emailAttrs})}`;
-      go = "Send me a code";
-      foot = small(act("mode", "Back to log in", 'data-m="login"'));
-    } else if (m === "reset") {
-      body = `<h2 id="acc-title">Set a new password</h2><p class="muted">If <b>${esc(M.email)}</b> has a Rank Road account, we've sent it a 6-digit code. Type the code, then choose a new password.</p>
-        ${field("code", "Your code", "text", {ph: "6-digit code", attrs: codeAttrs})}${pwField("New password", pwHint, "new-password")}`;
-      go = "Save new password";
-      foot = codeHelp() + small(act("mode", "Back to log in", 'data-m="login"'));
-    } else if (m === "profile") {
-      const nm = S.name || "Your profile", c = myCourse();
-      body = `<div class="acc-av" aria-hidden="true">${esc((S.name || (user && user.email) || "?").trim().charAt(0).toUpperCase())}</div>
-        <h2 id="acc-title">${esc(nm)}</h2><p class="muted acc-sub">${esc(user ? user.email : "")}</p>
-        ${IN_APP ? `<div class="acc-status" id="acctstatus">${esc(statusText())}</div>` : ""}
-        <div class="acc-menu">
-          ${!IN_APP && c ? `<a class="acc-row acc-go" href="${FOLDER[c]}">Go to my plan · ${esc(COURSE_NAME[c])}<span>›</span></a>` : ""}
-          ${IN_APP ? `<a class="acc-row" href="../?courses">Switch course<span>›</span></a>` : ""}
-          <button type="button" class="acc-row" data-act="mode" data-m="name">Change your name<span>›</span></button>
-          <button type="button" class="acc-row" data-act="mode" data-m="chgemail">Change email<span>›</span></button>
-          <button type="button" class="acc-row" data-act="mode" data-m="chgpw">Change password<span>›</span></button>
-          ${IN_APP ? `<button type="button" class="acc-row" data-act="mode" data-m="clear">Clear my progress<span>›</span></button>` : ""}
-          <button type="button" class="acc-row acc-out" data-act="logout">Log out<span>›</span></button>
-        </div>`;
-      go = null;
-      foot = small(act("close", "Close"));
-    } else if (m === "name") {
-      body = `<h2 id="acc-title">Change your name</h2><p class="muted">This is the name shown on your plan.</p>${field("name", "Full name", "text", {attrs: 'autocomplete="name"'})}`;
-      go = "Save name"; foot = back;
-    } else if (m === "chgpw") {
-      body = `<h2 id="acc-title">Change your password</h2><p class="muted">Type your current password first, then choose a new one.</p>
-        ${pwField("Current password", "", "current-password", "pw0")}${pwField("New password", pwHint, "new-password")}`;
-      go = "Save new password"; foot = small(act("mode", "Forgot your current password?", 'data-m="forgot"')) + back;
-    } else if (m === "chgemail") {
-      body = `<h2 id="acc-title">Change your email</h2><p class="muted">Your email now is <b>${esc(user ? user.email : "")}</b>. We'll send a code to the new email to check it's yours.</p>
-        ${field("email", "New email", "email", {ph: "you@gmail.com", attrs: emailAttrs})}${pwField("Your password", "", "current-password", "pw0")}`;
-      go = "Send me a code"; foot = back;
-    } else if (m === "emailcode") {
-      body = `<h2 id="acc-title">Check your new email</h2><p class="muted">We've sent a 6-digit code to <b>${esc(M.email)}</b>. Type it below to finish changing your email.</p>
-        ${field("code", "Your code", "text", {ph: "6-digit code", attrs: codeAttrs})}`;
-      go = "Confirm"; foot = codeHelp() + small(act("mode", "Use a different email", 'data-m="chgemail"')) + back;
-    } else if (m === "clear") {
-      body = `<h2 id="acc-title">Clear your progress?</h2><p class="muted">This clears every tick, score and note in <b>${esc(IN_APP ? CFG.title : "")}</b> — on this device and in your account. Your account and your plan settings stay. This can't be undone.</p>`;
-      go = "Yes, clear my progress"; goCls = "danger"; foot = back;
-    }
-    if (M.canLater && !PROFILE_MODES.includes(m) && m !== "code") foot += small(act("later", m === "upgrade" ? "Not now, remind me later" : "Not now"));
-    const tabs = (m === "signup" || m === "login") && !registered() ? `<div class="acc-tabs" role="tablist"><button type="button" role="tab" data-act="mode" data-m="signup" aria-selected="${m === "signup"}">I'm new here</button><button type="button" role="tab" data-act="mode" data-m="login" aria-selected="${m === "login"}">I already have an account</button></div>` : "";
-    el.innerHTML = `<div class="panel leadgate acct" role="dialog" aria-modal="true" aria-labelledby="acc-title">
-      ${m === "profile" ? "" : `<img class="logo" src="${ASSETS}arivupro-icon.webp" alt="ArivuPro"><div class="eyebrow">ArivuPro Academy · Rank Road</div>`}${tabs}
-      <form novalidate>${body}${M.top ? `<div class="acc-top ${M.tone}">${M.top}</div>` : ""}
-      ${go ? `<button class="btn ${goCls}" type="submit" ${M.busy ? "disabled" : ""}>${M.busy ? "Please wait…" : go}</button>` : ""}</form>${foot}</div>`;
-    resendLabel();
-    const focusEl = el.querySelector(".acc-f.has-err input") || (focusFirst && [...el.querySelectorAll("form input")].find(i => !i.value));
-    if (focusEl && !M.busy) setTimeout(() => focusEl.focus(), 30);
-  }
-  function resendLabel() {
-    const b = document.getElementById("acc-resend"); if (!b || !M) return;
-    const s = Math.ceil((M.resendAt - Date.now()) / 1000);
-    b.textContent = s > 0 ? `send a new code (in ${s} s)` : "send a new code";
-    b.disabled = s > 0;
-  }
-  function onInput(e) {
-    const f = e.target.dataset && e.target.dataset.f; if (!f || !M) return;
-    M[f] = e.target.value;
-    const key = f === "cc" ? "phone" : f, box = e.target.closest(".acc-f");
-    if (M.err[key] && !(f === "email" && e.type === "change")) { M.err[key] = ""; if (box) { box.classList.remove("has-err"); box.querySelector(".lead-err").innerHTML = ""; } }
-    if (f === "cc") { const ph = $("#acc-phone"); if (ph) ph.placeholder = M.cc === "IN" ? "10-digit mobile number" : "Mobile number"; }
-  }
-  function setMode(mode) {
-    M.mode = mode; M.err = {}; M.top = ""; M.tone = ""; M.pw = ""; M.pw0 = ""; M.code = ""; M.verified = null; M.busy = false;
-    if (mode === "upgrade") M.askPhone = !splitPhone(S.phone).valid;
-    if (mode === "chgemail") M.email = "";
-    if (mode === "name") M.name = S.name || "";
-    if (mode === "forgot" && user) M.email = user.email;
-    render(true);
-  }
-  async function onClick(e) {
-    if (e.target.classList.contains("acctmodal") && M && PROFILE_MODES.includes(M.mode) && !M.busy) return closeModal();   // tap outside closes the profile menu
-    const b = e.target.closest("[data-act]"); if (!b || !M || M.busy) return;
-    const a = b.dataset.act;
-    if (a === "mode") setMode(b.dataset.m);
-    else if (a === "eye") { M.showPw = !M.showPw; render(); const i = document.getElementById("acc-" + (b.dataset.for || "pw")); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
-    else if (a === "later") { try { sessionStorage.setItem(LATER, "1"); } catch (x) {} closeModal(); }
-    else if (a === "close") closeModal();
-    else if (a === "change") setMode(M.prev === "login" ? "login" : M.prev);
-    else if (a === "sugg-yes") { M.email = b.dataset.v; M.err.email = ""; render(); }
-    else if (a === "sugg-no") { M.noSugg = M.email; M.err.email = ""; render(); }
-    else if (a === "logout" || a === "logout-force") {
-      busy(true);
-      const r = await logout(a === "logout-force");
-      if (r === "unsaved" && M) { M.busy = false; M.tone = ""; M.top = `Some changes aren't saved to your account yet (no internet). <button type="button" class="linkbtn" data-act="logout-force">Log out anyway</button>`; render(); }
-    }
-    else if (a === "resend") {
-      if (Date.now() < M.resendAt) return;
-      M.resendAt = Date.now() + 60000; resendLabel();
-      try {
-        await client();
-        const {error} = M.mode === "reset" ? await sb.auth.resetPasswordForEmail(M.email)
-          : M.mode === "emailcode" ? await sb.auth.resend({type: "email_change", email: M.email})
-          : await sb.auth.resend({type: "signup", email: M.email});
-        if (error) throw error;
-        M.verified = null;
-        M.top = "We've sent you a new code — please use the newest one. In Gmail it may appear inside the earlier email."; M.tone = "info";
-      } catch (x) { M.top = authMsg(x, "resend"); M.tone = ""; }
-      render();
-    }
-  }
-  function busy(v) { M.busy = v; render(); }
-  function fail(msg) { M.top = msg; M.tone = ""; M.busy = false; render(); }
-  async function submit() {
-    if (!M || M.busy) return;
-    M.err = {}; M.top = ""; M.tone = "";
-    const fn = {signup: doSignup, upgrade: doSignup, login: doLogin, code: doVerify, forgot: doForgot, reset: doReset,
-                name: doName, chgpw: doChangePassword, chgemail: doChangeEmail, emailcode: doEmailCode, clear: doClear}[M.mode];
-    if (!fn) return;
-    try { await fn(); }
-    catch (e) { if (M) fail(authMsg(e, ["code", "reset", "emailcode"].includes(M.mode) ? "code" : M.mode)); }
-  }
-  async function doSignup() {
-    const kind = M.mode;
-    const name = (M.askName || kind === "signup" ? M.name : S.name || M.name || "").trim();
-    if ((M.askName || kind === "signup") && !name) M.err.name = "Please type your name.";
-    let ph = null;
-    if (M.askPhone) { const r = phoneCheck(M.cc, M.phone); if (r.err) M.err.phone = r.err; else ph = r; }
-    else { const o = splitPhone(S.phone); ph = {e164: o.cc === "IN" ? "+91" + o.national : S.phone, country: o.cc}; }
-    if ((M.pw || "").length < MIN_PW) M.err.pw = "Please use at least 8 characters.";
-    if (!navigator.onLine) return fail(OFFLINE);
-    busy(true);
-    const ok = await checkEmail(true);
-    if (!ok || Object.values(M.err).some(Boolean)) return busy(false);
-    await client();
-    const meta = {name, phone: ph.e164, country: ph.country, source: kind === "upgrade" ? "old-form" : "signup"};
-    if (COURSE) meta.course = COURSE;
-    const {data, error} = await sb.auth.signUp({email: M.email, password: M.pw, options: {data: meta}});
-    if (error) return fail(authMsg(error, "signup"));
-    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) { M.err.email = existsMsg(); return busy(false); }
-    M.info = {kind, name, phone: ph.e164, country: ph.country};
-    if (data.session) { user = data.session.user; return finishAccount(); }
-    M.prev = kind; M.mode = "code"; M.code = ""; M.next = "account"; M.resendAt = Date.now() + 60000;
-    busy(false);
-  }
-  async function doVerify() {
-    const code = (M.code || "").replace(/\D/g, "");
-    if (code.length < 6) { M.err.code = "Please type the 6-digit code from the email."; return render(); }
-    if (!navigator.onLine) return fail(OFFLINE);
-    busy(true); await client();
-    let r = await sb.auth.verifyOtp({email: M.email, token: code, type: "email"});
-    if (r.error) { const r2 = await sb.auth.verifyOtp({email: M.email, token: code, type: "signup"}); if (!r2.error) r = r2; }
-    if (r.error) return fail(authMsg(r.error, "code"));
-    user = (r.data.session && r.data.session.user) || r.data.user;
-    if (M.next === "account") return finishAccount();
-    return afterLogin();
-  }
-  async function finishAccount() {
-    const i = M.info;
-    await afterAccount(i);
-    closeModal(); headerBtn();
-    const nm = S.name.split(" ")[0] || "friend";
-    if (!IN_APP) {
-      const c = i.kind === "upgrade" ? localCourse() : null;
-      if (c && FOLDER[c]) {
-        try { const r = await sb.auth.updateUser({data: {course: c}}); if (r && r.data && r.data.user) user = r.data.user; } catch (e) {}
-        toast("Done! Your progress is saved. Opening your plan…", 3000); location.href = FOLDER[c]; return;
-      }
-      toast("All set, " + nm + "! Now pick your course below.", 4500); scrollToCourses(); return;
-    }
-    refreshHeader();
-    if (i.kind === "upgrade") { rememberCourse(); show(currentTab()); toast("Done! Your progress is saved. On a new phone, just log in with your email and password.", 5000); }
-    else { show(S.plan ? currentTab() : "plan"); toast("All set, " + nm + "! Now let's plan your exam.", 4000); }
-  }
-  async function doLogin() {
-    const ok = await checkEmail(false);
-    if (!M.pw) M.err.pw = "Please type your password.";
-    if (!ok || M.err.pw) return render();
-    if (!navigator.onLine) return fail(OFFLINE);
-    busy(true); await client();
-    const {data, error} = await sb.auth.signInWithPassword({email: M.email, password: M.pw});
-    if (error) {
-      if (/not confirmed/i.test(error.message || "")) {
-        try { await sb.auth.resend({type: "signup", email: M.email}); } catch (x) {}
-        M.prev = "login"; M.mode = "code"; M.next = "login"; M.code = ""; M.resendAt = Date.now() + 60000;
-        M.top = "Your email isn't confirmed yet — we've sent you a new code."; M.tone = "info";
-        return busy(false);
-      }
-      return fail(authMsg(error, "login"));
-    }
-    user = data.user;
-    return afterLogin();
-  }
-  async function doForgot() {
-    if (!(await checkEmail(false))) return render();
-    if (!navigator.onLine) return fail(OFFLINE);
-    busy(true); await client();
-    const {error} = await sb.auth.resetPasswordForEmail(M.email);
-    if (error) return fail(authMsg(error, "forgot"));
-    M.mode = "reset"; M.prev = "forgot"; M.code = ""; M.pw = ""; M.resendAt = Date.now() + 60000;
-    busy(false);
-  }
-  async function doReset() {
-    const code = (M.code || "").replace(/\D/g, "");
-    if (code.length < 6) M.err.code = "Please type the 6-digit code from the email.";
-    if ((M.pw || "").length < MIN_PW) M.err.pw = "Please use at least 8 characters.";
-    if (M.err.code || M.err.pw) return render();
-    if (!navigator.onLine) return fail(OFFLINE);
-    busy(true); await client();
-    if (M.verified !== code) {                                           // a code works once; if only the password was rejected, don't re-send the code
-      const r = await sb.auth.verifyOtp({email: M.email, token: code, type: "recovery"});
-      if (r.error) return fail(authMsg(r.error, "code"));
-      user = (r.data.session && r.data.session.user) || r.data.user;
-      M.verified = code;
-    }
-    const u = await sb.auth.updateUser({password: M.pw});
-    if (u.error) return fail(authMsg(u.error, "reset"));
-    return afterLogin("Your new password is saved. Welcome back" + (S.name ? ", " + S.name.split(" ")[0] : "") + "!");
-  }
-
-  /* ---------------- profile actions ---------------- */
-  async function checkCurrentPassword() {
-    if (!M.pw0) { M.err.pw0 = "Please type your current password."; return false; }
-    const {error} = await sb.auth.signInWithPassword({email: user.email, password: M.pw0});
-    if (error) { M.err.pw0 = /invalid login/i.test(error.message || "") ? "Your current password is not correct." : authMsg(error, "login"); return false; }
-    return true;
-  }
-  async function doName() {
-    const name = (M.name || "").trim();
-    if (!name) { M.err.name = "Please type your name."; return render(); }
-    S.name = name;
-    if (IN_APP) save(); persistProfile();
-    if (user && navigator.onLine) {
-      sb.from("students").update({name}).eq("id", user.id).then(() => {}, () => {});
-      sb.auth.updateUser({data: {name}}).then(r => { if (r && r.data && r.data.user) user = r.data.user; }, () => {});
-    }
-    if (IN_APP) refreshHeader(); else headerBtn();
-    setMode("profile"); toast("Your name is saved.");
-  }
-  async function doChangePassword() {
-    if ((M.pw || "").length < MIN_PW) M.err.pw = "Please use at least 8 characters.";
-    if (!M.pw0) M.err.pw0 = "Please type your current password.";
-    if (M.err.pw || M.err.pw0) return render();
-    if (!navigator.onLine) return fail(OFFLINE);
-    busy(true); await client();
-    if (!(await checkCurrentPassword())) return busy(false);
-    const u = await sb.auth.updateUser({password: M.pw});
-    if (u.error) return fail(authMsg(u.error, "reset"));
-    setMode("profile"); toast("Your password is changed.", 3500);
-  }
-  async function doChangeEmail() {
-    if (!navigator.onLine) return fail(OFFLINE);
-    busy(true); await client();
-    const ok = await checkEmail(true);
-    if (ok && user && M.email === (user.email || "").toLowerCase()) M.err.email = "That's already your email.";
-    if (!M.pw0) M.err.pw0 = "Please type your password.";
-    if (!ok || M.err.email || M.err.pw0) return busy(false);
-    if (!(await checkCurrentPassword())) return busy(false);
-    const {error} = await sb.auth.updateUser({email: M.email});
-    if (error) { if (/already|exists|registered/i.test(error.message || "")) { M.err.email = "Another account already uses this email."; return busy(false); } return fail(authMsg(error, "chgemail")); }
-    M.mode = "emailcode"; M.code = ""; M.resendAt = Date.now() + 60000;
-    busy(false);
-  }
-  async function doEmailCode() {
-    const code = (M.code || "").replace(/\D/g, "");
-    if (code.length < 6) { M.err.code = "Please type the 6-digit code from the email."; return render(); }
-    if (!navigator.onLine) return fail(OFFLINE);
-    busy(true); await client();
-    const r = await sb.auth.verifyOtp({email: M.email, token: code, type: "email_change"});
-    if (r.error) return fail(authMsg(r.error, "code"));
-    user = r.data.user || (r.data.session && r.data.session.user) || (await sb.auth.getUser()).data.user;
-    S.email = user.email || M.email; persistProfile();
-    if (IN_APP) save();
-    sb.from("students").update({email: S.email}).eq("id", user.id).then(() => {}, () => {});
-    sendLead({name: S.name, phone: S.phone, email: S.email, account: "Yes"}).catch(() => {});
-    setMode("profile"); toast("Your email is now " + S.email + ".", 4000);
-  }
-  function doClear() {
-    if (!IN_APP) return;
-    S = {name: S.name, phone: S.phone, email: S.email, leadSent: S.leadSent, days: {}, scores: {}, tests: {}, rating: {}, seenBadges: [],
-         plan: S.plan ? {settings: S.plan.settings, from: null, remain: {}, mocksDone: 0, frozen: []} : null};
-    save(); flush(); regen(); selDay = defaultDay();
-    prevBadges = new Set(badgeList().filter(b => b[3]).map(b => b[1]));
-    closeModal(); refreshHeader(); show(currentTab()); toast("Your progress is cleared.");
-  }
-
-  /* ---------------- header button ---------------- */
-  function statusText() {
-    if (!navigator.onLine) return "You're offline — your changes will be saved to your account when you're back online.";
-    if (IN_APP && getMeta(COURSE).dirty) return lastErr ? "Couldn't save to your account just now — we'll keep trying." : "Saving to your account…";
-    return "✓ Your progress is saved to your account" + (lastSaved ? " (last saved " + new Date(lastSaved).toLocaleTimeString("en-IN", {hour: "numeric", minute: "2-digit"}) + ")." : ".");
-  }
-  function statusRefresh() { const el = document.getElementById("acctstatus"); if (el) el.textContent = statusText(); }
-  function headerBtn() {
-    const slot = document.getElementById("profslot"); if (!slot) return;
-    let h;
-    if (user) {
-      const nm = (S.name || user.email || "?").trim(), c = myCourse();
-      h = (!IN_APP && c ? `<a class="btn gold" href="${FOLDER[c]}">Go to my plan</a>` : "")
-        + `<button type="button" class="profbtn" id="profbtn" aria-label="Your profile" title="Your profile"><span class="av">${esc(nm.charAt(0).toUpperCase())}</span><span class="pn">${esc(nm.split(/[\s@]/)[0])}</span></button>`;
-    } else if (IN_APP) {
-      h = `<button type="button" class="btn ${registered() ? "gold" : "ghost"}" id="proflogin">${registered() ? "Save my progress" : "Log in"}</button>`;
-    } else {
-      h = `<button type="button" class="btn ghost" id="proflogin">Log in</button><button type="button" class="btn gold" id="profsignup">Sign up</button>`;
-    }
-    if (slot.innerHTML !== h) slot.innerHTML = h;
-    const pb = document.getElementById("profbtn"), pl = document.getElementById("proflogin"), ps = document.getElementById("profsignup");
-    if (pb) pb.onclick = () => openModal("profile", {canLater: true});
-    if (pl) pl.onclick = () => openModal(IN_APP && registered() ? "upgrade" : "login", {canLater: true});
-    if (ps) ps.onclick = () => openModal(registered() ? "upgrade" : "signup", {canLater: true});
-  }
-
-  /* ---------------- start ---------------- */
-  function maybePrompt() {
-    if (user || M || document.querySelector(".modal") || !navigator.onLine) return;
-    if (registered()) { let later = false; try { later = !!sessionStorage.getItem(LATER); } catch (e) {} if (!later) openModal("upgrade"); }
-    else if (IN_APP) openModal("signup");                              // new students sign up after choosing their course
-  }
-  function savedSessionCourse() {
-    try { const s = JSON.parse(localStorage.getItem(SB_SESSION)); const u = (s && (s.user || (s.currentSession && s.currentSession.user))) || null; return u && u.user_metadata && u.user_metadata.course; }
-    catch (e) { return null; }
-  }
-  async function boot() {
-    if (!IN_APP && !/[?&]courses\b/.test(location.search)) {           // logged-in student on the home page: go straight to their plan
-      const c = savedSessionCourse();
-      if (c && FOLDER[c]) { location.replace(FOLDER[c]); return; }
-    }
-    addEventListener("online", () => { if (user) syncDirty(); else maybePrompt(); statusRefresh(); });
-    addEventListener("offline", statusRefresh);
-    if (IN_APP) document.addEventListener("visibilitychange", () => {
-      if (!user) return;
-      if (document.visibilityState === "hidden" && getMeta(COURSE).dirty) push(COURSE).catch(() => {});
-      if (document.visibilityState === "visible") pull(COURSE).catch(() => {});
-    });
-    headerBtn();
-    let hasSession = false; try { hasSession = !!localStorage.getItem(SB_SESSION); } catch (e) {}
-    if (!hasSession) { if (navigator.onLine) client().catch(() => {}); maybePrompt(); return; }
-    try { await client(); const {data} = await sb.auth.getSession(); user = data.session ? data.session.user : null; } catch (e) { return; }
-    headerBtn();
-    if (!user) { maybePrompt(); return; }
-    sb.auth.onAuthStateChange((ev, s) => { if (ev === "SIGNED_OUT") { user = null; headerBtn(); } else if (s) user = s.user; });
-    if (!IN_APP) return;
-    rememberCourse();
-    try { await pull(COURSE); await syncDirty(); } catch (e) {}
-    statusRefresh();
-  }
-  return {boot, changed, headerBtn, open: openModal, loggedIn: () => !!user, _merge: merge, _phoneCheck: phoneCheck, _suggest: suggest};
-})();
-
-ACC.boot();
-</script>
-<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body>
 </html>

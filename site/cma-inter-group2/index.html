@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1F4E3D">
 <meta name="description" content="CMA Inter Group II June 2027 day-wise study tracker">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="icon" href="../assets/icon-192.png">
+<link rel="icon" href="https://arivupro.com/favicon.ico">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -2027,7 +2027,7 @@ function otherCoursePlans(){
   if(!INTER_PLANS[CFG.id]) return [];
   const out=[];
   for(const id in INTER_PLANS){ if(id===CFG.id) continue;
-    try{ const o=JSON.parse(localStorage.getItem("arivupro-rankroad-"+id+"-"+_ek+"-v2")); if(!o) continue;
+    try{ const o=JSON.parse(localStorage.getItem("arivupro-rankroad-"+id+"-jan27-v2")); if(!o) continue;
       const used=!!o.plan || Object.values(o.days||{}).some(d=>d&&d.t&&Object.keys(d.t).length);
       if(used) out.push({id, name:INTER_PLANS[id], attempt:(o.plan&&o.plan.settings&&o.plan.settings.attempt)||null}); }catch(e){}
   }
@@ -2082,7 +2082,7 @@ const COURSE_URLS=_SIB?{[_SIB.g1]:_SIB.urlG1,[_SIB.g2]:_SIB.urlG2,[_SIB.both]:_S
 const COURSE_NAMES={[_SIB&&_SIB.g1]:(_SIB&&_SIB.n1)||"Group I",[_SIB&&_SIB.g2]:(_SIB&&_SIB.n2)||"Group II",[_SIB&&_SIB.both]:"Both Groups"};
 function switchCoursePlan(targetId,url,name,subjects){
   const targetSubjects=subjects||COURSE_SUBJECTS[targetId]||[];
-  const targetKey="arivupro-rankroad-"+targetId+"-"+_ek+"-v2";
+  const targetKey="arivupro-rankroad-"+targetId+"-jan27-v2";
   const myRemain=started()?replanOpts(TODAY).remain:{};
   const targetRemain={};
   for(const uid in myRemain){
@@ -3258,6 +3258,9 @@ const ACC = (() => {
       const nm = (S.name || user.email || "?").trim(), c = myCourse();
       h = (!IN_APP && c ? `<a class="btn gold" href="${FOLDER[c]}">Go to my plan</a>` : "")
         + `<button type="button" class="profbtn" id="profbtn" aria-label="Your profile" title="Your profile"><span class="av">${esc(nm.charAt(0).toUpperCase())}</span><span class="pn">${esc(nm.split(/[\s@]/)[0])}</span></button>`;
+    } else if (IN_APP && S.name) {
+      const nm = S.name.trim();
+      h = `<button type="button" class="profbtn" id="profbtn" aria-label="Your profile" title="Your profile"><span class="av">${esc(nm.charAt(0).toUpperCase())}</span><span class="pn">${esc(nm.split(/[\s@]/)[0])}</span></button>`;
     } else if (IN_APP) {
       h = `<button type="button" class="btn gold" id="proflogin">Log in</button>`;
     } else {
@@ -3293,10 +3296,11 @@ const ACC = (() => {
       if (document.visibilityState === "hidden" && getMeta(COURSE).dirty) push(COURSE).catch(() => {});
       if (document.visibilityState === "visible") pull(COURSE).catch(() => {});
     });
-    headerBtn();
     let hasSession = false; try { hasSession = !!localStorage.getItem(SB_SESSION); } catch (e) {}
     if (!hasSession) { tagVisit(); if (navigator.onLine) client().catch(() => {}); maybePrompt(); return; }
-    try { await client(); const {data} = await sb.auth.getSession(); user = data.session ? data.session.user : null; } catch (e) { return; }
+    try { const _s = JSON.parse(localStorage.getItem(SB_SESSION)); user = (_s && (_s.user || (_s.currentSession && _s.currentSession.user))) || null; } catch (e) {}
+    headerBtn();
+    try { await client(); const {data} = await sb.auth.getSession(); if (data.session) user = data.session.user; } catch (e) {}
     headerBtn(); tagVisit();
     if (!user) { maybePrompt(); return; }
     sb.auth.onAuthStateChange((ev, s) => { if (ev === "SIGNED_OUT") { user = null; headerBtn(); } else if (s) user = s.user; });
@@ -3309,7 +3313,7 @@ const ACC = (() => {
 })();
 
 let startTab="today"; try{ startTab=sessionStorage.getItem(KEY+"-tab")||"today"; }catch(e){}
-refreshHeader(); show(S.plan?(VIEWS[startTab]?startTab:"today"):"plan"); ACC.boot(); sendProgress(false);
+ACC.headerBtn(); refreshHeader(); show(S.plan?(VIEWS[startTab]?startTab:"today"):"plan"); ACC.boot(); sendProgress(false);
 if(S.plan && !tourSeen()) setTimeout(showWhatNewTour, 800);
 </script>
 

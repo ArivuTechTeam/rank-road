@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CS Roadmaps | CSEET · Executive · Professional | Rank Road</title>
+<meta name="description" content="Day-by-day study roadmaps for CS CSEET, CS Executive and CS Professional. Pick your level and attempt date.">
+<meta name="theme-color" content="#0A1411">
+<link rel="icon" href="https://arivupro.com/favicon.ico">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope/files/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/manrope/files/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/manrope/files/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/manrope/files/manrope-latin-800-normal.woff2) format("woff2")}
+
+:root{
+  --ink:#F2F9F6; --mut:rgba(242,249,246,.7); --dim:rgba(242,249,246,.45);
+  --green:#2E8857; --mint:#9FFFCB; --lime:#B1DC67; --leaf:#7AE582; --amber:#E59101; --gold:#FEDE6D;
+  --card:rgba(3,44,46,.86); --line:rgba(159,255,203,.2);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#0A1411;color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+button{font-family:inherit}
+
+#sky{position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(80% 50% at 70% 60%,rgba(229,145,1,.22) 0%,transparent 55%),
+    radial-gradient(60% 40% at 30% 30%,rgba(254,222,109,.10) 0%,transparent 55%),
+    linear-gradient(180deg,#0A1411 0%,#121C18 40%,#032C2E 70%,#0b4a3b 100%)}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,56px)}
+.nav::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,17,.9),rgba(10,20,17,0));pointer-events:none}
+.brand{position:relative;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brand svg{width:36px;height:36px;flex:none}
+.brand b{display:block;font-weight:800;font-size:18px;letter-spacing:-.01em;line-height:1.05}
+.brand small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:600;margin-top:2px}
+.nav-back{position:relative;display:inline-flex;align-items:center;gap:7px;color:var(--mut);text-decoration:none;font-weight:700;font-size:14px;border:1.5px solid rgba(159,255,203,.25);border-radius:999px;padding:8px 15px;transition:color .18s,border-color .18s}
+.nav-back:hover{color:var(--ink);border-color:rgba(159,255,203,.5)}
+
+main{position:relative;z-index:3;padding:106px clamp(18px,5vw,72px) 72px;max-width:1100px;margin:0 auto}
+
+.page-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(3,44,46,.78);font-size:11px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-family:"Manrope",sans-serif;font-weight:600;margin-bottom:18px}
+.page-eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(254,222,109,.7)}70%,100%{box-shadow:0 0 0 9px rgba(254,222,109,0)}}
+
+h1{font-weight:800;font-size:clamp(30px,4vw,52px);line-height:1.05;letter-spacing:-.04em;margin:0 0 10px}
+h1 em{font-style:normal;background:linear-gradient(100deg,#FEDE6D,#E59101 55%,#FEDE6D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-lede{font-size:clamp(14px,1.1vw,17px);line-height:1.6;color:var(--mut);margin:0 0 44px;max-width:560px}
+
+.level-block{margin-bottom:48px}
+.level-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:16px}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+
+.course-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 18px;text-decoration:none;color:var(--ink);transition:transform .22s,border-color .22s,box-shadow .22s;box-shadow:0 20px 50px -20px #000,inset 0 1px 0 rgba(255,255,255,.05);display:block;position:relative}
+.course-card:hover{transform:translateY(-3px);border-color:rgba(254,222,109,.4);box-shadow:0 28px 60px -20px #000}
+.course-card .cc-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:rgba(254,222,109,.12);border-radius:8px;padding:4px 9px;margin-bottom:12px}
+.course-card h3{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;padding-right:32px}
+.course-card .cc-desc{font-size:12.5px;color:var(--mut);line-height:1.55;margin:0 0 14px}
+.course-card .cc-meta{font-size:11px;color:var(--dim);letter-spacing:.06em;font-family:"Manrope",monospace}
+.course-card .cc-arr{position:absolute;right:16px;top:20px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.07);display:grid;place-items:center;font-size:15px;color:var(--mut);transition:background .22s,color .22s}
+.course-card:hover .cc-arr{background:var(--gold);color:#2a1700}
+
+.foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--dim)}
+.foot a{color:var(--dim);text-decoration:none;font-weight:700}
+.foot a:hover{color:var(--mint)}
+
+@media (max-width:600px){
+  .course-grid{grid-template-columns:1fr}
+  h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+
+<header class="nav">
+  <a class="brand" href="../" aria-label="Rank Road home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#032C2E"/><path d="M13 35 L18.5 14 H21.5 L27 35 Z" fill="#2E8857"/><path d="M20 33 V28 M20 24 V20 M20 17 V14" stroke="#FEDE6D" stroke-width="1.8" stroke-linecap="round"/><circle cx="20" cy="9" r="3.2" fill="#FEDE6D"/></svg>
+    <span><b>Rank Road</b><small>by ArivuPro</small></span>
+  </a>
+  <a class="nav-back" href="../">← All exams</a>
+</header>
+
+<main>
+  <span class="page-eyebrow"><i></i>Company Secretary</span>
+  <h1>Your <em>CS</em> roadmap starts here.</h1>
+  <p class="page-lede">Pick your level and module. Each roadmap gives you a dated, day-by-day plan from today to your attempt — chapter by chapter, with quizzes built in.</p>
+
+  <!-- CSEET -->
+  <div class="level-block">
+    <div class="level-label">01 · CSEET</div>
+    <div class="course-grid">
+      <a class="course-card" href="../cseet/">
+        <span class="cc-badge">CSEET</span>
+        <h3>CS · CSEET</h3>
+        <p class="cc-desc">Business Communication, Legal Aptitude, Economic &amp; Business Environment, Current Affairs — all 4 papers.</p>
+        <div class="cc-meta">4 papers · Feb 2027</div>
+        <span class="cc-arr" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Executive -->
+  <div class="level-block">
+    <div class="level-label">02 · Executive</div>
+    <div class="course-grid">
+      <a class="course-card" href="../cs-executive-group1/">
+        <span class="cc-badge">Executive</span>
+        <h3>CS Executive · Module I</h3>
+        <p class="cc-desc">Jurisprudence, Company Law, Setting up of Business, Financial &amp; Strategic Management — 4 papers.</p>
+        <div class="cc-meta">4 papers · Jun 2027</div>
+        <span class="cc-arr" aria-hidden="true">→</span>
+      </a>
+      <a class="course-card" href="../cs-executive-group2/">
+        <span class="cc-badge">Executive</span>
+        <h3>CS Executive · Module II</h3>
+        <p class="cc-desc">Corporate &amp; Mgmt Accounting, Securities Laws, Economic, Commercial &amp; IP Laws, Tax Laws — 4 papers.</p>
+        <div class="cc-meta">4 papers · Jun 2027</div>
+        <span class="cc-arr" aria-hidden="true">→</span>
+      </a>
+      <a class="course-card" href="../cs-executive-both/">
+        <span class="cc-badge">Executive</span>
+        <h3>CS Executive · Both Modules</h3>
+        <p class="cc-desc">All eight Executive papers on one integrated daily plan.</p>
+        <div class="cc-meta">8 papers · Jun 2027</div>
+        <span class="cc-arr" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Professional -->
+  <div class="level-block">
+    <div class="level-label">03 · Professional</div>
+    <div class="course-grid">
+      <a class="course-card" href="../cs-professional-group1/">
+        <span class="cc-badge">Professional</span>
+        <h3>CS Professional · Module I</h3>
+        <p class="cc-desc">Governance, Risk &amp; Compliance, Advanced Tax Laws, Drafting, Pleadings &amp; Appearances — 3 papers.</p>
+        <div class="cc-meta">3 papers · Jun 2027</div>
+        <span class="cc-arr" aria-hidden="true">→</span>
+      </a>
+      <a class="course-card" href="../cs-professional-group2/">
+        <span class="cc-badge">Professional</span>
+        <h3>CS Professional · Module II</h3>
+        <p class="cc-desc">Corporate Restructuring, Resolution of Corporate Disputes, Corporate Funding &amp; Listings — 3 papers.</p>
+        <div class="cc-meta">3 papers · Jun 2027</div>
+        <span class="cc-arr" aria-hidden="true">→</span>
+      </a>
+      <a class="course-card" href="../cs-professional-both/">
+        <span class="cc-badge">Professional</span>
+        <h3>CS Professional · Both Modules</h3>
+        <p class="cc-desc">All six Professional papers on one integrated plan.</p>
+        <div class="cc-meta">6 papers · Jun 2027</div>
+        <span class="cc-arr" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>Rank Road · ArivuPro Academy</span>
+    <a href="../">← Back to all exams</a>
+  </footer>
+</main>
+</body>
+</html>
