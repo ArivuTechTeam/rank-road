@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:#F3F6F2!important;color:#000!important}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 img{max-width:100%}[hidden]{display:none!important}
 </style>
 <title>Rank Road Inter Group II</title>
@@ -548,7 +548,7 @@ input.acc-code:placeholder-shown{font-family:var(--body);font-size:16px;letter-s
         <div class="lvlbar"><i id="lvlbar" style="width:0%"></i></div>
       </div>
     </div>
-    <div class="profslot" id="profslot"></div>
+    <button type="button" class="themebtn" id="themebtn" aria-label="Switch theme" title="Switch theme">☾</button><div class="profslot" id="profslot"></div>
   </header>
 
   <nav class="tabs" role="tablist">
@@ -3258,7 +3258,7 @@ const ACC = (() => {
       const nm = (S.name || user.email || "?").trim(), c = myCourse();
       h = (!IN_APP && c ? `<a class="btn gold" href="${FOLDER[c]}">Go to my plan</a>` : "")
         + `<button type="button" class="profbtn" id="profbtn" aria-label="Your profile" title="Your profile"><span class="av">${esc(nm.charAt(0).toUpperCase())}</span><span class="pn">${esc(nm.split(/[\s@]/)[0])}</span></button>`;
-    } else if (IN_APP && S.name) {
+    } else if (false) {
       const nm = S.name.trim();
       h = `<button type="button" class="profbtn" id="profbtn" aria-label="Your profile" title="Your profile"><span class="av">${esc(nm.charAt(0).toUpperCase())}</span><span class="pn">${esc(nm.split(/[\s@]/)[0])}</span></button>`;
     } else if (IN_APP) {
@@ -3318,5 +3318,6 @@ if(S.plan && !tourSeen()) setTimeout(showWhatNewTour, 800);
 </script>
 
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("../sw.js").catch(()=>{}));}</script>
+<script>(function(){var r=document.documentElement,k="arivupro-theme",t;try{t=localStorage.getItem(k)}catch(e){}if(t)r.dataset.theme=t;var b=document.getElementById("themebtn");if(!b)return;function p(){var d=r.dataset.theme==="dark";b.textContent=d?"☀":"☾";b.setAttribute("aria-label",d?"Switch to light theme":"Switch to dark theme")}b.onclick=function(){r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem(k,r.dataset.theme)}catch(e){}p()};p()})()</script>
 </body>
 </html>

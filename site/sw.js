@@ -1,5 +1,5 @@
 // Rank Road – offline support. Bump VERSION whenever you redeploy changed files.
-const VERSION = "rankroad-v4";
+const VERSION = "rankroad-v5";
 const CORE = ["./","index.html","manifest.webmanifest","assets/icon-192.png","assets/icon-512.png",
   "foundation/","inter-group1/","inter-group2/","inter-both/",
   "cma-foundation/","cma-inter-group1/","cma-inter-group2/","cma-inter-both/","cma-final-group3/","cma-final-group4-spmbv/","cma-final-both-spmbv/","cma-final-group4-rmbi/","cma-final-both-rmbi/","cma-final-group4-ents/","cma-final-both-ents/"];

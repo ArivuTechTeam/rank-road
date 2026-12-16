@@ -481,6 +481,7 @@ input.acc-code:placeholder-shown{font-family:var(--body);font-size:16px;letter-s
 .btn.danger{background:var(--bad);color:#fff}
 /* ---- profile button ---- */
 .profslot{display:flex;gap:8px;align-items:center}
+.themebtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;width:34px;height:34px;cursor:pointer;font-size:17px;line-height:1}
 .profbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px 4px 4px;font-weight:700;font-size:14px;color:var(--ink)}
 .profbtn .av{width:30px;height:30px;border-radius:50%;background:var(--btn-grad);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:14px}
 .profbtn:hover{border-color:var(--brand)}
@@ -530,7 +531,7 @@ input.acc-code:placeholder-shown{font-family:var(--body);font-size:16px;letter-s
         <div class="lvlbar"><i id="lvlbar" style="width:0%"></i></div>
       </div>
     </div>
-    <div class="profslot" id="profslot"></div>
+    <button type="button" class="themebtn" id="themebtn" aria-label="Switch theme" title="Switch theme">☾</button><div class="profslot" id="profslot"></div>
   </header>
 
   <nav class="tabs" role="tablist">
@@ -3240,9 +3241,6 @@ const ACC = (() => {
       const nm = (S.name || user.email || "?").trim(), c = myCourse();
       h = (!IN_APP && c ? `<a class="btn gold" href="${FOLDER[c]}">Go to my plan</a>` : "")
         + `<button type="button" class="profbtn" id="profbtn" aria-label="Your profile" title="Your profile"><span class="av">${esc(nm.charAt(0).toUpperCase())}</span><span class="pn">${esc(nm.split(/[\s@]/)[0])}</span></button>`;
-    } else if (IN_APP && S.name) {
-      const nm = S.name.trim();
-      h = `<button type="button" class="profbtn" id="profbtn" aria-label="Your profile" title="Your profile"><span class="av">${esc(nm.charAt(0).toUpperCase())}</span><span class="pn">${esc(nm.split(/[\s@]/)[0])}</span></button>`;
     } else if (IN_APP) {
       h = `<button type="button" class="btn gold" id="proflogin">Log in</button>`;
     } else {
@@ -3254,6 +3252,7 @@ const ACC = (() => {
     if (pl) pl.onclick = () => openModal(IN_APP && registered() ? "upgrade" : "login", {canLater: true});
     if (ps) ps.onclick = () => openModal(registered() ? "upgrade" : "signup", {canLater: true});
   }
+  function themeBoot(){ const root=document.documentElement, key="arivupro-theme"; let t=null; try{t=localStorage.getItem(key)}catch(e){} if(t) root.dataset.theme=t; const b=document.getElementById("themebtn"); if(!b)return; const paint=()=>{const dark=root.dataset.theme==="dark"; b.textContent=dark?"☀":"☾"; b.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");}; b.onclick=()=>{const n=root.dataset.theme==="dark"?"light":"dark"; root.dataset.theme=n; try{localStorage.setItem(key,n)}catch(e){} paint()}; paint(); }
   function tagVisit() {
     try { if (window.clarity) { clarity("set", "rr_page", COURSE || "home"); clarity("set", "rr_logged_in", user ? "yes" : "no"); } } catch (e) {}
   }
@@ -3295,6 +3294,6 @@ const ACC = (() => {
 })();
 
 let startTab="today"; try{ startTab=sessionStorage.getItem(KEY+"-tab")||"today"; }catch(e){}
-ACC.headerBtn(); refreshHeader(); show(S.plan?(VIEWS[startTab]?startTab:"today"):"plan"); ACC.boot(); sendProgress(false);
+ACC.headerBtn(); refreshHeader(); show(S.plan?(VIEWS[startTab]?startTab:"today"):"plan"); ACC.themeBoot(); ACC.boot(); sendProgress(false);
 if(S.plan && !tourSeen()) setTimeout(showWhatNewTour, 800);
 </script>
